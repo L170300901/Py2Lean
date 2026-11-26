@@ -1,0 +1,63 @@
+# Local credentials and editor state
+.env
+.env.*
+*.env
+!env.example
+/.aws/
+/.codex/
+/.agents/
+.idea/
+.vscode/
+.DS_Store
+
+# Python environments and caches
+.venv/
+.venvs/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local course handouts, backup archive and submission files with student IDs
+/Course_Project_Requirement.pdf
+/INSTRUCTIONS.md
+/Py2Lean_source.zip
+/draft/main.tex
+/draft/main.pdf
+/draft/Team9_Proposal.pdf
+
+# LaTeX build intermediates
+*.aux
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.bbl
+
+# Retain the reported runs. Newly generated experiments and reproduction logs are local.
+/results/*
+!/results/localization-v1/
+!/results/localization-v2/
+!/results/pilots/
+!/results/external/
+/results/localization-v*/.lock
+/results/pilots/*
+!/results/pilots/M01-formalization-jvwyk9gu/
+!/results/pilots/M01-formalization-z5ry7mgi/
+!/results/pilots/M01-gemini-4-neon-source-only.json
+!/results/pilots/M02-formalization-s7n_cn8o/
+/results/external/*
+!/results/external/VB01-gemini-4-neon-xmbghvyg/
+!/results/external/VB01-gemini-4-neon-k_e4u6wd/
+!/results/external/VB02-gemini-4-neon-dl3k2v7e/
+!/results/external/VB02-gemini-4-neon-6vsien2j/
+!/results/external/VB03-gemini-4-neon-ynqy1coo/
+!/results/external/VB03-gemini-4-neon-cyqmmc49/
+!/results/external/VC01-gemini-4-neon-7s0gufl5/
+!/results/external/VC01-gemini-4-neon-i0y36wuf/
