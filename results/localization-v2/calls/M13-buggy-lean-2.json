@@ -1,0 +1,30 @@
+{
+  "id": "M13-buggy-lean-2",
+  "status": "completed",
+  "usd": "0.017244",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Also return 'expr', a single Lean 4 expression for the OBSERVED behavior of the provided code on this scope, retaining any errors. The frozen expected expression is separate. Use only the named Rat inputs, integers, arithmetic, comparisons, ∧, ∨ and if/then/else. Use 1/1000000 for 1e-6. No definitions, tactics, casts or Markdown. \nInputs in order: x\nScope: Take x in {-100,-2,0,2,100} in float32, and y=torch.sigmoid(x) in float32. Return 1 if the computed log absolute Jacobian is finite, else 0.\nRequirement: The sigmoid log absolute derivative is finite for each finite input on this grid.\nExpected scalar observation: 1\nAPI description:\nTransform via the mapping :math:`y = \\frac{1}{1 + \\exp(-x)}` and :math:`x = \\text{logit}(y)`.\nNumbered Python:\n1  def log_abs_det_jacobian(self, x, y):\n2      return -(y.reciprocal() + (1 - y).reciprocal()).log()",
+  "answer": "{\"lines\": [2], \"reason\": \"Computing log_abs_det_jacobian from y via y.reciprocal() and (1 - y).reciprocal() produces -inf when y saturates to 0 or 1 in float32 at x = -100 and x = 100, instead of using a numerically stable formula in x.\", \"expr\": \"if x = -100 ∨ x = 100 then 0 else 1\"}",
+  "usage": {
+    "total_tokens": 1440,
+    "total_input_tokens": 363,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 363
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 103,
+    "output_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 103
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 974,
+    "initial_input_tokens": 363
+  },
+  "model": "gemini-4-neon",
+  "seconds": 11.876
+}

@@ -1,0 +1,7 @@
+{
+  "target": "Norm.backward",
+  "assumptions": "A one-element float32 vector [x], x in {-1,0,1}, p=2, dim=0, keepdim=True. The saved output is [abs(x)] and the upstream gradient is [grad], grad in {-1,0,1}. Return 1 if the resulting gradient is finite, otherwise 0.",
+  "property": "The norm uses the zero subgradient at the origin and has a finite derivative on every other input in this grid.",
+  "primitive_semantics": "CPU replay of the pinned implementation on the stated observation.",
+  "review": "draft"
+}

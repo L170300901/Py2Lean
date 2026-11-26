@@ -1,0 +1,9 @@
+{
+  "api": "torch.optim.lr_scheduler.LinearLR",
+  "scope": "Model only constructor validation. Input start is the start_factor; end_factor=1 and total_iters=5. Return 1 for accepted, 0 for the documented parameter error. Base scheduler bookkeeping is outside the slice.",
+  "api_documentation": "Decays the learning rate of each parameter group by linearly changing small multiplicative factor.\n\nThe multiplication is done until the number of epoch reaches a pre-defined milestone: total_iters.\nNotice that such decay can happen simultaneously with other changes to the learning rate\nfrom outside this scheduler. When last_epoch=-1, sets initial lr as lr.",
+  "documentation_version": "2.8.0",
+  "documentation_commit": "a1cb3cc05d46d198467bebbb6e8fba50a325d4e7",
+  "documentation_url": "https://docs.pytorch.org/docs/2.8/generated/torch.optim.lr_scheduler.LinearLR.html",
+  "source_sha256": "41481e6c2e4942a4b2149b2aebb31722f3b2de69f280505468c9cc6e1991ebb7"
+}

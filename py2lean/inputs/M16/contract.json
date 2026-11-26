@@ -1,0 +1,7 @@
+{
+  "target": "multi_margin_loss",
+  "assumptions": "Two logits [1,-1], target index in {0,1}, p=1, margin=1, no weights and reduction=none. batched=0 means input shape (2,) and scalar target. batched=1 means input shape (1,2) and target shape (1,). Return the number of dimensions of the unreduced loss.",
+  "property": "An unreduced multi-margin loss has the same shape as the target.",
+  "primitive_semantics": "CPU replay of the pinned implementation on the stated observation.",
+  "review": "draft"
+}

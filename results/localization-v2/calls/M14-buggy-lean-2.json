@@ -1,0 +1,30 @@
+{
+  "id": "M14-buggy-lean-2",
+  "status": "completed",
+  "usd": "0.02415",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Also return 'expr', a single Lean 4 expression for the OBSERVED behavior of the provided code on this scope, retaining any errors. The frozen expected expression is separate. Use only the named Rat inputs, integers, arithmetic, comparisons, ∧, ∨ and if/then/else. Use 1/1000000 for 1e-6. No definitions, tactics, casts or Markdown. \nInputs in order: negative magnitude\nScope: Build float32 x with sign flag negative in {0,1} and magnitude in {0,1/2,1}, preserving negative zero. Return the sign bit of the result, 1 for a negative sign and 0 otherwise.\nRequirement: Fractional part follows x minus trunc(x) in float32. On signed zero and integral inputs this gives positive zero.\nExpected scalar observation: if negative = 1 ∧ magnitude > 0 ∧ magnitude < 1 then 1 else 0\nAPI description:\nfrac(input, *, out=None) -> Tensor\n\nComputes the fractional portion of each element in :attr:`input`.\n\n.. math::\n    \\text{out}_{i} = \\text{input}_{i} - \\left\\lfloor |\\text{input}_{i}| \\right\\rfloor * \\operatorname{sgn}(\\text{input}_{i})\n\nExample::\n\n    >>> torch.frac(torch.tensor([1, 2.5, -3.2]))\n    tensor([ 0.0000,  0.5000, -0.2000])\nNumbered Python:\n1  def frac(x: TensorLikeType) -> TensorLikeType:\n2      trunc_x = torch.mul(torch.floor(torch.abs(x)), torch.sign(x))\n3      return torch.sub(x, trunc_x)",
+  "answer": "```json\n{\n  \"lines\": [3, 2],\n  \"reason\": \"For x = -0.0, torch.sign(-0.0) is +0.0 so trunc_x is +0.0, and torch.sub(-0.0, +0.0) returns -0.0 (sign bit 1) instead of +0.0.\",\n  \"expr\": \"if negative = 1 ∧ magnitude < 1 then 1 else 0\"\n}\n```",
+  "usage": {
+    "total_tokens": 2014,
+    "total_input_tokens": 505,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 505
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 112,
+    "output_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 112
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 1397,
+    "initial_input_tokens": 505
+  },
+  "model": "gemini-4-neon",
+  "seconds": 15.271
+}

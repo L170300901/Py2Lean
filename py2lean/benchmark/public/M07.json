@@ -1,0 +1,9 @@
+{
+  "api": "torch.nn.Threshold",
+  "scope": "Return 1 if the output dtype equals the incoming gradient dtype, else 0. integral=1 uses int64 and integral=0 uses float32, with input and gradient of matching type, incoming gradient 2, threshold 0. above=0 uses input 0, above=1 uses input 1.",
+  "api_documentation": "Thresholds each element of the input Tensor.\n\nThreshold is defined as:\n\n.. math::\n    y =\n    \\begin{cases}\n    x, &\\text{ if } x > \\text{threshold} \\\\\n    \\text{value}, &\\text{ otherwise }\n    \\end{cases}",
+  "documentation_version": "2.8.0",
+  "documentation_commit": "a1cb3cc05d46d198467bebbb6e8fba50a325d4e7",
+  "documentation_url": "https://docs.pytorch.org/docs/2.8/generated/torch.nn.Threshold.html",
+  "source_sha256": "7f895494b9e193fa69da69e3e2518370e4bb8ff9734539fc3312c6f4a3b18b55"
+}

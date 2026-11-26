@@ -1,0 +1,7 @@
+{
+  "target": "_fused_dropout_decomposition",
+  "assumptions": "CPU float32 one-element input [x], x in {-1,0,1}, no generator. Internal p is the KEEP probability keep in {0,1} (public dropout uses drop probability). Return 1 if the function returns a tensor pair and 0 for Python division by zero. Ignore tensor values and dtype-promotion wrappers for this float32 slice.",
+  "property": "The decomposition returns its output and mask at either endpoint of the keep probability.",
+  "primitive_semantics": "CPU replay of the pinned implementation on the stated observation.",
+  "review": "draft"
+}

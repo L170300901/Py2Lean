@@ -1,0 +1,30 @@
+{
+  "id": "M11-fixed-python-1",
+  "status": "completed",
+  "usd": "0.015945",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: x grad\nScope: A one-element float32 vector [x], x in {-1,0,1}, p=2, dim=0, keepdim=True. The saved output is [abs(x)] and the upstream gradient is [grad], grad in {-1,0,1}. Return 1 if the resulting gradient is finite, otherwise 0.\nRequirement: The norm uses the zero subgradient at the origin and has a finite derivative on every other input in this grid.\nExpected scalar observation: 1\nAPI description:\nlinalg.vector_norm(x, ord=2, dim=None, keepdim=False, *, dtype=None, out=None) -> Tensor\n\nComputes a vector norm.\n\nIf :attr:`x` is complex valued, it computes the norm of :attr:`x`\\ `.abs()`\n\nSupports input of float, double, cfloat and cdouble dtypes.\n\nThis function does not necessarily treat multidimensional :attr:`x` as a batch of\nvectors, instead:\n\n- If :attr:`dim`\\ `= None`, :attr:`x` will be flattened before the norm is computed.\n- If :attr:`dim` is an `int` or a `tuple`, the norm will be computed over these dimensions\n  and the other dimensions will be treated as batch dimensions.\n\nThis behavior is for consistency with :func:`torch.linalg.norm`.\n\n:attr:`ord` defines the vector norm that is computed. The following norms are supported:\n\n======================   ===============================\n:attr:`ord`              vector norm\n======================   ===============================\n`2` (default)            `2`-norm (see below)\n`inf`                    `max(abs(x))`\n`-inf`                   `min(abs(x))`\n`0`                      `sum(x != 0)`\nother `int` or `float`   `sum(abs(x)^{ord})^{(1 / ord)}`\n======================   ===============================\n\nwhere `inf` refers to `float('inf')`, NumPy's `inf` object, or any equivalent object.\n\n:attr:`dtype` may be used to perform the computation in a more precise dtype.\nIt is semantically equivalent to calling ``linalg.vector_norm(x.to(dtype))``\nbut it is faster in some cases.\n\n.. seealso::\n\n        :func:`torch.linalg.matrix_norm` computes a matrix norm.\nNumbered Python:\n1  def backward(ctx, grad_output):\n2      input, output = ctx.saved_variables\n3      if ctx.dim is not None and ctx.keepdim is False and input.dim() != 1:\n4          grad_output = grad_output.unsqueeze(ctx.dim)\n5          output = output.unsqueeze(ctx.dim)\n6  \n7      if ctx.p == 2:\n8          grad_input = input.mul(grad_output).div(output)\n9      else:\n10          input_pow = input.abs().pow(ctx.p - 2)\n11          output_pow = output.pow(ctx.p - 1)\n12          grad_input = input.mul(input_pow).mul(grad_output).div(output_pow)\n13  \n14      # Special case at 0 where we return a subgradient containing 0\n15      grad_input.masked_fill_(output == 0, 0)\n16  \n17      return grad_input, None, None, None",
+  "answer": "```json\n{\n  \"lines\": [],\n  \"reason\": \"For p=2, dim=0, keepdim=True on [x] with x in {-1, 0, 1} and grad in {-1, 0, 1}, line 8 produces finite values for x != 0 and NaN for x = 0, which line 15 replaces with 0 via masked_fill_(output == 0, 0). Thus the resulting gradient is always finite and equals 0 at the origin.\"\n}\n```",
+  "usage": {
+    "total_tokens": 1775,
+    "total_input_tokens": 890,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 890
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 118,
+    "output_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 118
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 767,
+    "initial_input_tokens": 890
+  },
+  "model": "gemini-4-neon",
+  "seconds": 15.173
+}

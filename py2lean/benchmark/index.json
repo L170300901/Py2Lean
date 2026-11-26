@@ -1,0 +1,630 @@
+{
+  "catalog": "evaluator/bugsindlls.json",
+  "catalog_rows": 144,
+  "catalog_candidates": 3,
+  "torch_version": "2.8.0+cu128",
+  "torch_commit": "a1cb3cc05d46d198467bebbb6e8fba50a325d4e7",
+  "generation_requests": 0,
+  "cases": [
+    {
+      "case": "M01",
+      "origin": "pytorch/pytorch",
+      "pr": "https://github.com/pytorch/pytorch/pull/81859",
+      "snapshots": {
+        "buggy": {
+          "commit": "58c330fcbb09f6a1d6b422a26bd631e0ececf830",
+          "file": "inputs/M01/source.py",
+          "first_line": 211,
+          "last_line": 244,
+          "url": "https://github.com/pytorch/pytorch/blob/58c330fcbb09f6a1d6b422a26bd631e0ececf830/torch/optim/sgd.py#L211-L244",
+          "excerpt_sha256": "f044cb06c5d4722aa906bc6adc482c4a3e7c2f7937f878ed7b08df04a6209584"
+        },
+        "fixed": {
+          "commit": "312ece7f65a0aa7e2a535adeed7e3ebcbd53344e",
+          "file": "reference/M01/source.py",
+          "first_line": 211,
+          "last_line": 243,
+          "url": "https://github.com/pytorch/pytorch/blob/312ece7f65a0aa7e2a535adeed7e3ebcbd53344e/torch/optim/sgd.py#L211-L243",
+          "excerpt_sha256": "a2a718b1698d3351843042c39810d3991869756a93c41cf7c6feccfd0487e3c7"
+        }
+      },
+      "public": "public/M01.json",
+      "public_sha256": "71dfaeeb6e638b59f557dceb7bdaed534a42c88477e09f5541d846df28e53d6d",
+      "observations": "evaluator/M01.csv",
+      "observations_sha256": "e6deea7cebe1f3a30b54efb775805d5a632ead907dd744b685813f80e2d9b5b7",
+      "inputs_tested": 81,
+      "original_fixed_differences": 24,
+      "runtime": "historical SGD update with CPU float64 tensor primitives",
+      "requirements_review": "draft"
+    },
+    {
+      "case": "M02",
+      "origin": "pytorch/pytorch",
+      "pr": "https://github.com/pytorch/pytorch/pull/179355",
+      "snapshots": {
+        "buggy": {
+          "commit": "6ea32ab60d74fbbc5cf4bb73823319eb1e5e6eca",
+          "file": "inputs/M02/source.py",
+          "first_line": 324,
+          "last_line": 339,
+          "url": "https://github.com/pytorch/pytorch/blob/6ea32ab60d74fbbc5cf4bb73823319eb1e5e6eca/torch/_decomp/decompositions.py#L324-L339",
+          "excerpt_sha256": "d2acab70b7966ba6f1e9789806bc620857a498ebae76f31da50388be1f394503"
+        },
+        "fixed": {
+          "commit": "d1cda234eb123e177a2ef065490b8eccd79815a0",
+          "file": "reference/M02/source.py",
+          "first_line": 324,
+          "last_line": 339,
+          "url": "https://github.com/pytorch/pytorch/blob/d1cda234eb123e177a2ef065490b8eccd79815a0/torch/_decomp/decompositions.py#L324-L339",
+          "excerpt_sha256": "14d1c961fdf702416e32539fb38d1d5f9d23febc718b592a6594da6c9e70c643"
+        }
+      },
+      "public": "public/M02.json",
+      "public_sha256": "986e889c3866c5ebe03b34285d6684b8f2bc62859a58128ddb4becceebc841ca",
+      "observations": "evaluator/M02.csv",
+      "observations_sha256": "d59a79938b5806f6262a1e3ac6a1de4147972c197c725b19f42eb936b679c98b",
+      "inputs_tested": 60,
+      "original_fixed_differences": 16,
+      "runtime": "historical backward operator with CPU float64 tensor primitives",
+      "requirements_review": "draft"
+    },
+    {
+      "case": "M03",
+      "origin": "pytorch/pytorch",
+      "pr": "https://github.com/pytorch/pytorch/pull/2949",
+      "snapshots": {
+        "buggy": {
+          "commit": "76a282d22880de9f37f17af31e40e18994fa9870",
+          "file": "inputs/M03/source.py",
+          "first_line": 19,
+          "last_line": 26,
+          "url": "https://github.com/pytorch/pytorch/blob/76a282d22880de9f37f17af31e40e18994fa9870/torch/autograd/_functions/blas.py#L19-L26",
+          "excerpt_sha256": "47d28079634c7fe48b1b34ef44ab5ecb0d72379c018165336e5f37a987b159ec"
+        },
+        "fixed": {
+          "commit": "6fbdf4028411a76c8ef6d72e6dcdc8106e448857",
+          "file": "reference/M03/source.py",
+          "first_line": 19,
+          "last_line": 21,
+          "url": "https://github.com/pytorch/pytorch/blob/6fbdf4028411a76c8ef6d72e6dcdc8106e448857/torch/autograd/_functions/blas.py#L19-L21",
+          "excerpt_sha256": "4736c6c856677d235da5ec0ba84a7b688018cb287f610c0fe18232ad193fbc1c"
+        }
+      },
+      "public": "public/M03.json",
+      "public_sha256": "b5eb0c94d1254786d9c3fb6ba88b99818f95b2854575ed9f903e5ab3a54b66c0",
+      "observations": "evaluator/M03.csv",
+      "observations_sha256": "cc0b997500721c80aa0a768e88db2b6acde6a42de21def6e30234e1a0bf36aed",
+      "inputs_tested": 288,
+      "original_fixed_differences": 144,
+      "runtime": "historical exporter with four-operation interpreter",
+      "requirements_review": "draft"
+    },
+    {
+      "case": "M04",
+      "origin": "pytorch/pytorch",
+      "pr": "https://github.com/pytorch/pytorch/pull/86695",
+      "snapshots": {
+        "buggy": {
+          "commit": "6ee94b572ac248b11a90558b7358c242ad9b56fa",
+          "file": "inputs/M04/source.py",
+          "first_line": 536,
+          "last_line": 547,
+          "url": "https://github.com/pytorch/pytorch/blob/6ee94b572ac248b11a90558b7358c242ad9b56fa/torch/optim/lr_scheduler.py#L536-L547",
+          "excerpt_sha256": "41481e6c2e4942a4b2149b2aebb31722f3b2de69f280505468c9cc6e1991ebb7"
+        },
+        "fixed": {
+          "commit": "7dcfbedce071c62d0ac40ca86c844b5cd4b4d9ef",
+          "file": "reference/M04/source.py",
+          "first_line": 536,
+          "last_line": 547,
+          "url": "https://github.com/pytorch/pytorch/blob/7dcfbedce071c62d0ac40ca86c844b5cd4b4d9ef/torch/optim/lr_scheduler.py#L536-L547",
+          "excerpt_sha256": "ff5d9542598ae5fd0ae33846c465329ac930d64c8c244f56f5a9fd7c7e57b921"
+        }
+      },
+      "public": "public/M04.json",
+      "public_sha256": "fb4aaac33360b7ebaf1c1cf9095e64477c75fe5aabff779fc8860a3925d1101b",
+      "observations": "evaluator/M04.csv",
+      "observations_sha256": "4c1ccf988a01bf8c1bb762ca809ea00ece79584dc8369addb16259780a0369e7",
+      "inputs_tested": 6,
+      "original_fixed_differences": 1,
+      "runtime": "constructor guard with base scheduler bookkeeping stubbed",
+      "requirements_review": "draft"
+    },
+    {
+      "case": "M05",
+      "origin": "pytorch/pytorch",
+      "pr": "https://github.com/pytorch/pytorch/pull/92551",
+      "snapshots": {
+        "buggy": {
+          "commit": "97f34e367dfbb9074b91e16f02343445e9af9ce3",
+          "file": "inputs/M05/source.py",
+          "first_line": 300,
+          "last_line": 365,
+          "url": "https://github.com/pytorch/pytorch/blob/97f34e367dfbb9074b91e16f02343445e9af9ce3/torch/optim/radam.py#L300-L365",
+          "excerpt_sha256": "cd2059cc0cec8170c62fe5b5c27934c5ec44fd60639a3ea186dd604feb311ffa"
+        },
+        "fixed": {
+          "commit": "3ba5eae72a0fa347abdee25d646d3fa1ad2c7417",
+          "file": "reference/M05/source.py",
+          "first_line": 300,
+          "last_line": 366,
+          "url": "https://github.com/pytorch/pytorch/blob/3ba5eae72a0fa347abdee25d646d3fa1ad2c7417/torch/optim/radam.py#L300-L366",
+          "excerpt_sha256": "14d774f0fab1d137454a6c67e3cb63924ac4bd2f383a58bcc70b5971d95d0e3d"
+        }
+      },
+      "public": "public/M05.json",
+      "public_sha256": "274531069e78b2e70ad6fab9c5ffa19d6e9bd115b7d19a079826f623bd8baa4b",
+      "observations": "evaluator/M05.csv",
+      "observations_sha256": "bf103177aa2ea46518a00e3c5064605e04d1cdd9d8877a9e527b913f32cbc841",
+      "inputs_tested": 9,
+      "original_fixed_differences": 1,
+      "runtime": "one rectified CPU float64 foreach update, parameter finiteness observed",
+      "requirements_review": "draft"
+    },
+    {
+      "case": "M06",
+      "origin": "pytorch/pytorch",
+      "pr": "https://github.com/pytorch/pytorch/pull/20401",
+      "snapshots": {
+        "buggy": {
+          "commit": "cdbc20677c95a3182ee126e4d63d0dd40f418637",
+          "file": "inputs/M06/source.py",
+          "first_line": 548,
+          "last_line": 613,
+          "url": "https://github.com/pytorch/pytorch/blob/cdbc20677c95a3182ee126e4d63d0dd40f418637/torch/optim/lr_scheduler.py#L548-L613",
+          "excerpt_sha256": "d5b040efaa22934dbd1a0910fc55197cbb564acbe09cba507b129e28f0a69c60"
+        },
+        "fixed": {
+          "commit": "fb9fbc009c9de3f4eb5fe49fc91fe73cbae51e0d",
+          "file": "reference/M06/source.py",
+          "first_line": 548,
+          "last_line": 613,
+          "url": "https://github.com/pytorch/pytorch/blob/fb9fbc009c9de3f4eb5fe49fc91fe73cbae51e0d/torch/optim/lr_scheduler.py#L548-L613",
+          "excerpt_sha256": "1ef943acb67586fe1fe7e0c92e2fcfa4d788004dc8f58a849e5988ddf164d43a"
+        }
+      },
+      "public": "public/M06.json",
+      "public_sha256": "9c2d511ea855833136698654af1fcba9ca2649d19db9aca3db684b5d2373438e",
+      "observations": "evaluator/M06.csv",
+      "observations_sha256": "ac3d744e32caaa8a14b799a3eced7fdc9c6322011405c4c754da5ddd2f81bcb7",
+      "inputs_tested": 4,
+      "original_fixed_differences": 1,
+      "runtime": "one CPU optimizer group and historical constructor with base scheduler bookkeeping stubbed",
+      "requirements_review": "draft"
+    },
+    {
+      "case": "M07",
+      "origin": "pytorch/pytorch",
+      "pr": "https://github.com/pytorch/pytorch/pull/110689",
+      "snapshots": {
+        "buggy": {
+          "commit": "756b4e9e0846c73ae89b4b2440bbb1752de6c2ea",
+          "file": "inputs/M07/source.py",
+          "first_line": 211,
+          "last_line": 212,
+          "url": "https://github.com/pytorch/pytorch/blob/756b4e9e0846c73ae89b4b2440bbb1752de6c2ea/torch/_decomp/decompositions.py#L211-L212",
+          "excerpt_sha256": "7f895494b9e193fa69da69e3e2518370e4bb8ff9734539fc3312c6f4a3b18b55"
+        },
+        "fixed": {
+          "commit": "7cc0020a80527207a1725e6d21ce7c326668fe0d",
+          "file": "reference/M07/source.py",
+          "first_line": 211,
+          "last_line": 212,
+          "url": "https://github.com/pytorch/pytorch/blob/7cc0020a80527207a1725e6d21ce7c326668fe0d/torch/_decomp/decompositions.py#L211-L212",
+          "excerpt_sha256": "ba72fce11622604ee35bc97b93ebe3ffe2baa93f5d2f6e2b099c49dd9da64339"
+        }
+      },
+      "public": "public/M07.json",
+      "public_sha256": "2bf60c94926e9a4f1f163ba8389ed906a60a212653b887037064aa40308dcdb3",
+      "observations": "evaluator/M07.csv",
+      "observations_sha256": "3d900aede81fd40427e0e720596b469589c91f021703002871de592fe11825a5",
+      "inputs_tested": 4,
+      "original_fixed_differences": 2,
+      "runtime": "CPU int64 and float32 gradient dtype observation",
+      "requirements_review": "draft"
+    },
+    {
+      "case": "M08",
+      "origin": "pytorch/pytorch",
+      "pr": "https://github.com/pytorch/pytorch/pull/425",
+      "snapshots": {
+        "buggy": {
+          "commit": "c9ec7fad520aee7d41c9e7c19da94516ef075c13",
+          "file": "inputs/M08/source.py",
+          "first_line": 361,
+          "last_line": 363,
+          "url": "https://github.com/pytorch/pytorch/blob/c9ec7fad520aee7d41c9e7c19da94516ef075c13/torch/autograd/_functions/tensor.py#L361-L363",
+          "excerpt_sha256": "6477b00d87841b960fd98c39a23d0472ede80fbbb628009f4e062a73936b6a07"
+        },
+        "fixed": {
+          "commit": "04f2bc9aa71544b610748b503fd8913a31011472",
+          "file": "reference/M08/source.py",
+          "first_line": 361,
+          "last_line": 363,
+          "url": "https://github.com/pytorch/pytorch/blob/04f2bc9aa71544b610748b503fd8913a31011472/torch/autograd/_functions/tensor.py#L361-L363",
+          "excerpt_sha256": "301c59dd2fa75eecfc23135562f0318112a6a2c1cfca15c340f4e9bde399960f"
+        }
+      },
+      "public": "public/M08.json",
+      "public_sha256": "f6b40c9ddfe8d094217b804e3297af136acb11af808efcb194c5b5665b65d868",
+      "observations": "evaluator/M08.csv",
+      "observations_sha256": "9aeb8de5cd82943ecdc327ede06f120f45cb0c034b6116f61016d23e6af4a336",
+      "inputs_tested": 18,
+      "original_fixed_differences": 6,
+      "runtime": "CPU squeeze backward on contiguous and transposed tensors, one output entry observed",
+      "requirements_review": "draft"
+    },
+    {
+      "case": "M09",
+      "origin": "pytorch/pytorch",
+      "pr": "https://github.com/pytorch/pytorch/pull/31954",
+      "snapshots": {
+        "buggy": {
+          "commit": "8ea49e7a0897b77a2cd6bf854efd80ef593acf02",
+          "file": "inputs/M09/source.py",
+          "first_line": 563,
+          "last_line": 615,
+          "url": "https://github.com/pytorch/pytorch/blob/8ea49e7a0897b77a2cd6bf854efd80ef593acf02/torch/functional.py#L563-L615",
+          "excerpt_sha256": "9f18c96e554f158b4aa6f9993ced67caadb173e75fd65c555593943c1843fca1"
+        },
+        "fixed": {
+          "commit": "b6f43afacaff516a8e1681afac367bb4cb15aa62",
+          "file": "reference/M09/source.py",
+          "first_line": 563,
+          "last_line": 617,
+          "url": "https://github.com/pytorch/pytorch/blob/b6f43afacaff516a8e1681afac367bb4cb15aa62/torch/functional.py#L563-L617",
+          "excerpt_sha256": "0ce9a3a7f9358dc6da684312f8b70e994bc7e285e744972b06c04339b617704c"
+        }
+      },
+      "public": "public/M09.json",
+      "public_sha256": "6a3c2f3a6ff6e2e575190969588da038503b718614ad75068ccde503ec4afb0d",
+      "observations": "evaluator/M09.csv",
+      "observations_sha256": "49f78928fa20ea60813a798146b3b1625c97fe25e291dfb1a9d6d7d123023759",
+      "inputs_tested": 5,
+      "original_fixed_differences": 2,
+      "runtime": "integer-count contraction of two CPU matrices, acceptance observed",
+      "requirements_review": "draft"
+    },
+    {
+      "case": "M10",
+      "origin": "pytorch/pytorch",
+      "pr": "https://github.com/pytorch/pytorch/pull/179364",
+      "snapshots": {
+        "buggy": {
+          "commit": "0924eaf773fd55a7f52052cf1d7079874dcbf709",
+          "file": "inputs/M10/source.py",
+          "first_line": 4200,
+          "last_line": 4211,
+          "url": "https://github.com/pytorch/pytorch/blob/0924eaf773fd55a7f52052cf1d7079874dcbf709/torch/_meta_registrations.py#L4200-L4211",
+          "excerpt_sha256": "3456d44cd8065c43788f885fb9810be8cf437ab5b96e51720ef6fe9c4daa87f7"
+        },
+        "fixed": {
+          "commit": "4314c292e819d864c22b0a3db8d763b3e991ad11",
+          "file": "reference/M10/source.py",
+          "first_line": 4200,
+          "last_line": 4219,
+          "url": "https://github.com/pytorch/pytorch/blob/4314c292e819d864c22b0a3db8d763b3e991ad11/torch/_meta_registrations.py#L4200-L4219",
+          "excerpt_sha256": "32d4fca229fde85fc21abf1e89d7b8993931875270c8a63a18ed284270b990e9"
+        }
+      },
+      "public": "public/M10.json",
+      "public_sha256": "45d70e06f553c15a446cce954dff548410ebf821e46528fdcbe6dc63f464c1e8",
+      "observations": "evaluator/M10.csv",
+      "observations_sha256": "9186ba11a60e969a7739d451f1eecf44b5287c41eb2612cff9f419dd8c2ba8ba",
+      "inputs_tested": 16,
+      "original_fixed_differences": 12,
+      "runtime": "historical shape checks on meta tensors, compatible two-size allocation",
+      "requirements_review": "draft"
+    },
+    {
+      "case": "M11",
+      "origin": "pytorch/pytorch",
+      "pr": "https://github.com/pytorch/pytorch/pull/2775",
+      "snapshots": {
+        "buggy": {
+          "commit": "16ddc863f45290dc453b9245557908509229022f",
+          "file": "inputs/M11/source.py",
+          "first_line": 241,
+          "last_line": 265,
+          "url": "https://github.com/pytorch/pytorch/blob/16ddc863f45290dc453b9245557908509229022f/torch/autograd/_functions/reduce.py#L241-L265",
+          "excerpt_sha256": "0ceddf6b75e3a5fcdd7ed12bb5c263cd965740aef2d679955bb98078111185fb"
+        },
+        "fixed": {
+          "commit": "2763bfc49ec6cb08838b7efab13c987b65f43cdb",
+          "file": "reference/M11/source.py",
+          "first_line": 240,
+          "last_line": 256,
+          "url": "https://github.com/pytorch/pytorch/blob/2763bfc49ec6cb08838b7efab13c987b65f43cdb/torch/autograd/_functions/reduce.py#L240-L256",
+          "excerpt_sha256": "271b34c66ff34478776807bd7d7301b06c08b4590899e7d3e93a2b11b191a8e7"
+        }
+      },
+      "public": "public/M11.json",
+      "public_sha256": "1b6665429d346e9c114d19508f10ec8541daabaafaa734590ed2f6a2fca5cc76",
+      "observations": "evaluator/M11.csv",
+      "observations_sha256": "6b2e94414e3b7c3b577aaafde3a5e972c0a75c470fbb85035789c0f6ae0c0261",
+      "inputs_tested": 9,
+      "original_fixed_differences": 3,
+      "runtime": "CPU PyTorch on the bounded inputs, with the scalar observation documented in replay_scope",
+      "requirements_review": "draft"
+    },
+    {
+      "case": "M12",
+      "origin": "pytorch/pytorch",
+      "pr": "https://github.com/pytorch/pytorch/pull/5358",
+      "snapshots": {
+        "buggy": {
+          "commit": "eeb90d9c95065e332c7f1545fa11e162f4ea3f62",
+          "file": "inputs/M12/source.py",
+          "first_line": 147,
+          "last_line": 148,
+          "url": "https://github.com/pytorch/pytorch/blob/eeb90d9c95065e332c7f1545fa11e162f4ea3f62/torch/distributions/constraints.py#L147-L148",
+          "excerpt_sha256": "30a8762e220400c98dbdca01f7a19d24f41414a31faf44ea6ba2caaa65810745"
+        },
+        "fixed": {
+          "commit": "7f864bbe52ad295b08f57fef7ad77226b303e492",
+          "file": "reference/M12/source.py",
+          "first_line": 147,
+          "last_line": 148,
+          "url": "https://github.com/pytorch/pytorch/blob/7f864bbe52ad295b08f57fef7ad77226b303e492/torch/distributions/constraints.py#L147-L148",
+          "excerpt_sha256": "de0a9f7c3abaac5d98d140d30cee4b151e5db5d5560994c139c289ff196ec9b2"
+        }
+      },
+      "public": "public/M12.json",
+      "public_sha256": "5d96d4cf4097474f255a0b3e05fd9df9ac91285f8f65f5611b28834e022f03fa",
+      "observations": "evaluator/M12.csv",
+      "observations_sha256": "7a846beb14b6d443c734da9775c6d8d8118d9b157438806e571f21887638d87f",
+      "inputs_tested": 9,
+      "original_fixed_differences": 3,
+      "runtime": "CPU PyTorch on the bounded inputs, with the scalar observation documented in replay_scope",
+      "requirements_review": "draft"
+    },
+    {
+      "case": "M13",
+      "origin": "pytorch/pytorch",
+      "pr": "https://github.com/pytorch/pytorch/pull/19802",
+      "snapshots": {
+        "buggy": {
+          "commit": "f8cab38578a99ad04d23256c2da877db4814f76f",
+          "file": "inputs/M13/source.py",
+          "first_line": 361,
+          "last_line": 362,
+          "url": "https://github.com/pytorch/pytorch/blob/f8cab38578a99ad04d23256c2da877db4814f76f/torch/distributions/transforms.py#L361-L362",
+          "excerpt_sha256": "8ccd67a3ad5166daa86df383272b30ea8c9ddc72ef77d7a4c79279895c46dd23"
+        },
+        "fixed": {
+          "commit": "c5d5d45f40969cbddbb7f87da343dfd422503c1c",
+          "file": "reference/M13/source.py",
+          "first_line": 362,
+          "last_line": 363,
+          "url": "https://github.com/pytorch/pytorch/blob/c5d5d45f40969cbddbb7f87da343dfd422503c1c/torch/distributions/transforms.py#L362-L363",
+          "excerpt_sha256": "e73dc1426a48a193298f09fc0e03d947b7197820a1ccbb9f0ec0cf59ce17f907"
+        }
+      },
+      "public": "public/M13.json",
+      "public_sha256": "f75eed5cc52fe5aca34cee8ec838652509b4c10bce066efdf1f20e32e8a02ad7",
+      "observations": "evaluator/M13.csv",
+      "observations_sha256": "612d9da58ed692e09c49c2091161fd533818b4c660ab8f031a043ac2eac86efe",
+      "inputs_tested": 5,
+      "original_fixed_differences": 2,
+      "runtime": "CPU PyTorch on the bounded inputs, with the scalar observation documented in replay_scope",
+      "requirements_review": "draft"
+    },
+    {
+      "case": "M14",
+      "origin": "pytorch/pytorch",
+      "pr": "https://github.com/pytorch/pytorch/pull/183640",
+      "snapshots": {
+        "buggy": {
+          "commit": "03bc486645b480f86e2ab1ea5bc2b75f95b1bee7",
+          "file": "inputs/M14/source.py",
+          "first_line": 773,
+          "last_line": 775,
+          "url": "https://github.com/pytorch/pytorch/blob/03bc486645b480f86e2ab1ea5bc2b75f95b1bee7/torch/_refs/__init__.py#L773-L775",
+          "excerpt_sha256": "faeac3fbf30b478aae79fb42bba0c5427a759f88c38372f54933b0f011d152e7"
+        },
+        "fixed": {
+          "commit": "581f3bfe426581e74540d864a61e90830e0a93df",
+          "file": "reference/M14/source.py",
+          "first_line": 773,
+          "last_line": 774,
+          "url": "https://github.com/pytorch/pytorch/blob/581f3bfe426581e74540d864a61e90830e0a93df/torch/_refs/__init__.py#L773-L774",
+          "excerpt_sha256": "9067db026ec4d8f755632f318c6f779c73027953bf70d44b92bc876719671aa3"
+        }
+      },
+      "public": "public/M14.json",
+      "public_sha256": "71be1510678c0dac04ccf45ee2d455e77ebdd24647a701dafff7775d76bb9049",
+      "observations": "evaluator/M14.csv",
+      "observations_sha256": "1f441e420c306ee8ebdbc3fa8458bc35b0297d288f5fa017df9abaf616ac3d9c",
+      "inputs_tested": 6,
+      "original_fixed_differences": 1,
+      "runtime": "CPU PyTorch on the bounded inputs, with the scalar observation documented in replay_scope",
+      "requirements_review": "draft"
+    },
+    {
+      "case": "M15",
+      "origin": "pytorch/pytorch",
+      "pr": "https://github.com/pytorch/pytorch/pull/23328",
+      "snapshots": {
+        "buggy": {
+          "commit": "be644d822b9912677c2cc7fa8b5f568f93728fe0",
+          "file": "inputs/M15/source.py",
+          "first_line": 102,
+          "last_line": 111,
+          "url": "https://github.com/pytorch/pytorch/blob/be644d822b9912677c2cc7fa8b5f568f93728fe0/torch/distributions/categorical.py#L102-L111",
+          "excerpt_sha256": "e6bac9a9cf85d8543d0e5af54ae548b653e27e15fc2276c9d237a320912828c8"
+        },
+        "fixed": {
+          "commit": "06762b47212d1a217684d30927e1e14f7de7b057",
+          "file": "reference/M15/source.py",
+          "first_line": 102,
+          "last_line": 108,
+          "url": "https://github.com/pytorch/pytorch/blob/06762b47212d1a217684d30927e1e14f7de7b057/torch/distributions/categorical.py#L102-L108",
+          "excerpt_sha256": "5222916379b45a23b5e6e873dcd310de46c61ca61b67dd44683b412446f6bc2a"
+        }
+      },
+      "public": "public/M15.json",
+      "public_sha256": "93f1e5e722865f193f35486294c9ce088c2e90fa74bc5d1c38d7c022e33727d0",
+      "observations": "evaluator/M15.csv",
+      "observations_sha256": "e418d2eefe5de57e759c9d9c0013ce048dfa4eeb389632a741f4e201876289ec",
+      "inputs_tested": 9,
+      "original_fixed_differences": 4,
+      "runtime": "CPU PyTorch on the bounded inputs, with the scalar observation documented in replay_scope",
+      "requirements_review": "draft"
+    },
+    {
+      "case": "M16",
+      "origin": "pytorch/pytorch",
+      "pr": "https://github.com/pytorch/pytorch/pull/204638",
+      "snapshots": {
+        "buggy": {
+          "commit": "66883589e4138d50c88c0672368c0ef83661b44d",
+          "file": "inputs/M16/source.py",
+          "first_line": 5804,
+          "last_line": 5848,
+          "url": "https://github.com/pytorch/pytorch/blob/66883589e4138d50c88c0672368c0ef83661b44d/torch/_decomp/decompositions.py#L5804-L5848",
+          "excerpt_sha256": "3ee6438518264ce2362bbb49ab7955b3bbc07963b895206837d56601f3adbe57"
+        },
+        "fixed": {
+          "commit": "492c99bef5d5c442977e5d0845b963068a365eda",
+          "file": "reference/M16/source.py",
+          "first_line": 5804,
+          "last_line": 5851,
+          "url": "https://github.com/pytorch/pytorch/blob/492c99bef5d5c442977e5d0845b963068a365eda/torch/_decomp/decompositions.py#L5804-L5851",
+          "excerpt_sha256": "bfeedddcf839098e11b649f0eee099ef5762edf7fd8459c0af13be030682fc95"
+        }
+      },
+      "public": "public/M16.json",
+      "public_sha256": "b9c32f284174865b9700ddb20e15329ee3cbeb3aa333bd3c13adfe147e2ad8b6",
+      "observations": "evaluator/M16.csv",
+      "observations_sha256": "77918f0e80d47f86218a5d1085202e60a7559ee0ed98d23d625b5f9f0da3e731",
+      "inputs_tested": 4,
+      "original_fixed_differences": 2,
+      "runtime": "CPU PyTorch on the bounded inputs, with the scalar observation documented in replay_scope",
+      "requirements_review": "draft"
+    },
+    {
+      "case": "M17",
+      "origin": "pytorch/pytorch",
+      "pr": "https://github.com/pytorch/pytorch/pull/184979",
+      "snapshots": {
+        "buggy": {
+          "commit": "5626fdca7af8043cf2095aaec6a12e7853031131",
+          "file": "inputs/M17/source.py",
+          "first_line": 2435,
+          "last_line": 2442,
+          "url": "https://github.com/pytorch/pytorch/blob/5626fdca7af8043cf2095aaec6a12e7853031131/torch/_decomp/decompositions.py#L2435-L2442",
+          "excerpt_sha256": "023e65227ffef8ee5e09f4abc731f5def5653b9c7a54b5cd26cd42991560ed04"
+        },
+        "fixed": {
+          "commit": "dd2a081e0f8e952bd5a56a77e846a19a877c8725",
+          "file": "reference/M17/source.py",
+          "first_line": 2434,
+          "last_line": 2446,
+          "url": "https://github.com/pytorch/pytorch/blob/dd2a081e0f8e952bd5a56a77e846a19a877c8725/torch/_decomp/decompositions.py#L2434-L2446",
+          "excerpt_sha256": "ab60a9c2fd311366b8a3d61d74d925c28cd1e1e9724d6ff386921838e95e4586"
+        }
+      },
+      "public": "public/M17.json",
+      "public_sha256": "0ce17d3a8c8fb66b3a1f0c49d172a87c2cf0f4d79cf52928c092b688b23614b1",
+      "observations": "evaluator/M17.csv",
+      "observations_sha256": "e3c75166b86b43f61e6c5d199235e1b3a65926f57c67e6c35fe3a94f802cb6e5",
+      "inputs_tested": 6,
+      "original_fixed_differences": 3,
+      "runtime": "CPU PyTorch on the bounded inputs, with the scalar observation documented in replay_scope",
+      "requirements_review": "draft"
+    },
+    {
+      "case": "M18",
+      "origin": "pytorch/pytorch",
+      "pr": "https://github.com/pytorch/pytorch/pull/68720",
+      "snapshots": {
+        "buggy": {
+          "commit": "8586f374bc5ddcf5450642b2c26669bad16593cb",
+          "file": "inputs/M18/source.py",
+          "first_line": 459,
+          "last_line": 468,
+          "url": "https://github.com/pytorch/pytorch/blob/8586f374bc5ddcf5450642b2c26669bad16593cb/torch/distributions/constraints.py#L459-L468",
+          "excerpt_sha256": "afbafb1edece59dc93b6d61cf0943f7d6d80a5cfd90ae3ee49c6e2fc74a7628c"
+        },
+        "fixed": {
+          "commit": "845a82b635c3e3deb54f2c8baf4f997731cea3ed",
+          "file": "reference/M18/source.py",
+          "first_line": 464,
+          "last_line": 500,
+          "url": "https://github.com/pytorch/pytorch/blob/845a82b635c3e3deb54f2c8baf4f997731cea3ed/torch/distributions/constraints.py#L464-L500",
+          "excerpt_sha256": "40a391cdbbb484f76d594201afa7c64930d01a129af860661f6e36fc1c78ecb4"
+        }
+      },
+      "public": "public/M18.json",
+      "public_sha256": "e8bfd16790bb9880e1ffff4e950c89bceb0cbd4ed1e715dfcb75c377ec10687e",
+      "observations": "evaluator/M18.csv",
+      "observations_sha256": "8530e8ba10579213e7b4f5847a4f81c1eec02c1df2a0f94809b1f69cef400212",
+      "inputs_tested": 9,
+      "original_fixed_differences": 4,
+      "runtime": "CPU PyTorch on the bounded inputs, with the scalar observation documented in replay_scope",
+      "requirements_review": "draft"
+    },
+    {
+      "case": "M19",
+      "origin": "pytorch/pytorch",
+      "pr": "https://github.com/pytorch/pytorch/pull/185840",
+      "snapshots": {
+        "buggy": {
+          "commit": "d825031afd4e0f1f0fae90c0aa624e4335ff030f",
+          "file": "inputs/M19/source.py",
+          "first_line": 209,
+          "last_line": 212,
+          "url": "https://github.com/pytorch/pytorch/blob/d825031afd4e0f1f0fae90c0aa624e4335ff030f/torch/_decomp/decompositions.py#L209-L212",
+          "excerpt_sha256": "d428a210687db63fc6c243e4c0a02bd7c24cbafb2e47896c1c9a7497998517df"
+        },
+        "fixed": {
+          "commit": "78b98dadd5f113aec4e7541fa1612a8fb3bfb80d",
+          "file": "reference/M19/source.py",
+          "first_line": 209,
+          "last_line": 217,
+          "url": "https://github.com/pytorch/pytorch/blob/78b98dadd5f113aec4e7541fa1612a8fb3bfb80d/torch/_decomp/decompositions.py#L209-L217",
+          "excerpt_sha256": "347f159c8beec94213b9f67341b31b46dcf86290fbad339e9b47f06f23d09f5a"
+        }
+      },
+      "public": "public/M19.json",
+      "public_sha256": "8cb2e0b62817b070a3e846e14411b311d1af991a5af778be9829841813d66922",
+      "observations": "evaluator/M19.csv",
+      "observations_sha256": "f1597f0f137821dc89a0cdc0cff92abb0974a93662f29e9d9acbfcc666004d99",
+      "inputs_tested": 9,
+      "original_fixed_differences": 2,
+      "runtime": "CPU PyTorch on the bounded inputs, with the scalar observation documented in replay_scope",
+      "requirements_review": "draft"
+    },
+    {
+      "case": "M20",
+      "origin": "pytorch/pytorch",
+      "pr": "https://github.com/pytorch/pytorch/pull/104501",
+      "snapshots": {
+        "buggy": {
+          "commit": "0347b36b523a8c79b2ba65252236b6f9f23c67ba",
+          "file": "inputs/M20/source.py",
+          "first_line": 560,
+          "last_line": 596,
+          "url": "https://github.com/pytorch/pytorch/blob/0347b36b523a8c79b2ba65252236b6f9f23c67ba/torch/distributions/transforms.py#L560-L596",
+          "excerpt_sha256": "65b6c21f9c1bb94c285f7b924e17a83840b9f8e40f502de8fffd2f831f255353"
+        },
+        "fixed": {
+          "commit": "5296c140945c4a8c0e1f3a4542459ab658ffaa31",
+          "file": "reference/M20/source.py",
+          "first_line": 560,
+          "last_line": 599,
+          "url": "https://github.com/pytorch/pytorch/blob/5296c140945c4a8c0e1f3a4542459ab658ffaa31/torch/distributions/transforms.py#L560-L599",
+          "excerpt_sha256": "86fd9246b4d05bcaf5e0651863f7019e5f69031c201347e9e544950bcc22011a"
+        }
+      },
+      "public": "public/M20.json",
+      "public_sha256": "97825baaa0d81fa1235cc3a8ce8eb9ec1aa51bc76e4d66c416d3a5bd10578eae",
+      "observations": "evaluator/M20.csv",
+      "observations_sha256": "178abe4e1897e744d8f8e6326da6634bba25ccbb9031d5874c3baf41e6041511",
+      "inputs_tested": 4,
+      "original_fixed_differences": 2,
+      "runtime": "CPU PyTorch on the bounded inputs, with the scalar observation documented in replay_scope",
+      "requirements_review": "draft"
+    }
+  ]
+}

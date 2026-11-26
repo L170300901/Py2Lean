@@ -1,0 +1,30 @@
+{
+  "id": "M07-fixed-lean-2",
+  "status": "completed",
+  "usd": "0.014823",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Also return 'expr', a single Lean 4 expression for the OBSERVED behavior of the provided code on this scope, retaining any errors. The frozen expected expression is separate. Use only the named Rat inputs, integers, arithmetic, comparisons, ∧, ∨ and if/then/else. Use 1/1000000 for 1e-6. No definitions, tactics, casts or Markdown. \nInputs in order: integral above\nScope: Return 1 if the output dtype equals the incoming gradient dtype, else 0. integral=1 uses int64 and integral=0 uses float32, with input and gradient of matching type, incoming gradient 2, threshold 0. above=0 uses input 0, above=1 uses input 1.\nRequirement: Return zero below or at the threshold and the upstream gradient above it, in the original gradient dtype.\nExpected scalar observation: 1\nAPI description:\nThresholds each element of the input Tensor.\n\nThreshold is defined as:\n\n.. math::\n    y =\n    \\begin{cases}\n    x, &\\text{ if } x > \\text{threshold} \\\\\n    \\text{value}, &\\text{ otherwise }\n    \\end{cases}\nNumbered Python:\n1  def threshold_backward(grad_output: Tensor, self: Tensor, threshold: float):\n2      return torch.where(self <= threshold, 0, grad_output)",
+  "answer": "```json\n{\n  \"lines\": [],\n  \"reason\": \"In PyTorch, torch.where promotes the Python integer scalar 0 to the dtype of grad_output for both int64 and float32 tensors, preserving the incoming gradient dtype.\",\n  \"expr\": \"1\"\n}\n```",
+  "usage": {
+    "total_tokens": 1321,
+    "total_input_tokens": 416,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 416
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 67,
+    "output_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 67
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 838,
+    "initial_input_tokens": 416
+  },
+  "model": "gemini-4-neon",
+  "seconds": 10.415
+}

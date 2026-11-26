@@ -1,0 +1,7 @@
+{
+  "target": "_GreaterThan.check",
+  "assumptions": "For scalar integer bound and scalar tensor x, both in {-1,0,1}, return 1 if the constraint accepts x and 0 otherwise.",
+  "property": "An open lower bound accepts values strictly greater than the bound.",
+  "primitive_semantics": "CPU replay of the pinned implementation on the stated observation.",
+  "review": "draft"
+}

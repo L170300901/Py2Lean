@@ -1,0 +1,30 @@
+{
+  "id": "M15-fixed-lean-3",
+  "status": "completed",
+  "usd": "0.017697",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Also return 'expr', a single Lean 4 expression for the OBSERVED behavior of the provided code on this scope, retaining any errors. The frozen expected expression is separate. Use only the named Rat inputs, integers, arithmetic, comparisons, ∧, ∨ and if/then/else. Use 1/1000000 for 1e-6. No definitions, tactics, casts or Markdown. \nInputs in order: draws batch\nScope: CPU one-hot probabilities of shape (1,batch,2), with batch in {1,2,3} and category 0 certain. draw shape is (draws,) with draws in {1,2,3}. _extended_shape prepends the draw axes to the batch shape. Return 1 for successful all-zero samples of shape (draws,1,batch), or 0 for an incompatible-view error.\nRequirement: Each requested sample has the requested draw and batch dimensions and the sole possible category.\nExpected scalar observation: 1\nAPI description:\nCreates a categorical distribution parameterized by either :attr:`probs` or\n:attr:`logits` (but not both).\n\n.. note::\n    It is equivalent to the distribution that :func:`torch.multinomial`\n    samples from.\n\nSamples are integers from :math:`\\{0, \\ldots, K-1\\}` where `K` is ``probs.size(-1)``.\n\nIf `probs` is 1-dimensional with length-`K`, each element is the relative probability\nof sampling the class at that index.\n\nIf `probs` is N-dimensional, the first N-1 dimensions are treated as a batch of\nrelative probability vectors.\n\n.. note:: The `probs` argument must be non-negative, finite and have a non-zero sum,\n          and it will be normalized to sum to 1 along the last dimension. :attr:`probs`\n          will return this normalized value.\n          The `logits` argument will be interpreted as unnormalized log probabilities\n          and can therefore be any real number. It will likewise be normalized so that\n          the resulting probabilities sum to 1 along the last dimension. :attr:`logits`\n          will return this normalized value.\n\nSee also: :func:`torch.multinomial`\n\nExample::\n\n    >>> # xdoctest: +IGNORE_WANT(\"non-deterministic\")\n    >>> m = Categorical(torch.tensor([ 0.25, 0.25, 0.25, 0.25 ]))\n    >>> m.sample()  # equal probability of 0, 1, 2, 3\n    tensor(3)\nNumbered Python:\n1  def sample(self, sample_shape=torch.Size()):\n2      sample_shape = self._extended_shape(sample_shape)\n3      param_shape = sample_shape + torch.Size((self._num_events,))\n4      probs = self.probs.expand(param_shape)\n5      probs_2d = probs.reshape(-1, self._num_events)\n6      sample_2d = torch.multinomial(probs_2d, 1, True)\n7      return sample_2d.reshape(sample_shape)",
+  "answer": "```json\n{\n  \"lines\": [],\n  \"reason\": \"The implementation uses reshape rather than view on the expanded probability tensor and sampled output, so it handles non-contiguous strides and returns all-zero samples of shape (draws, 1, batch) for all inputs in the scope.\",\n  \"expr\": \"1\"\n}\n```",
+  "usage": {
+    "total_tokens": 1823,
+    "total_input_tokens": 804,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 804
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 75,
+    "output_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 75
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 944,
+    "initial_input_tokens": 804
+  },
+  "model": "gemini-4-neon",
+  "seconds": 19.542
+}

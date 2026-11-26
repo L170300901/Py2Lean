@@ -1,0 +1,9 @@
+{
+  "api": "torch.nn.RReLU",
+  "scope": "One CPU float64 input equal to -1. Run backward in training mode, self_is_result=False, with upstream gradient g, positive bounds lo ≤ hi and saved training slope noise between them. Return the input gradient. The public documentation describes the forward operation.",
+  "api_documentation": "Applies the randomized leaky rectified linear unit function, element-wise.\n\nMethod described in the paper:\n`Empirical Evaluation of Rectified Activations in Convolutional Network <https://arxiv.org/abs/1505.00853>`_.\n\nThe function is defined as:\n\n.. math::\n    \\text{RReLU}(x) =\n    \\begin{cases}\n        x & \\text{if } x \\geq 0 \\\\\n        ax & \\text{ otherwise }\n    \\end{cases}\n\nwhere :math:`a` is randomly sampled from uniform distribution\n:math:`\\mathcal{U}(\\text{lower}, \\text{upper})` during training while during\nevaluation :math:`a` is fixed with :math:`a = \\frac{\\text{lower} + \\text{upper}}{2}`.",
+  "documentation_version": "2.8.0",
+  "documentation_commit": "a1cb3cc05d46d198467bebbb6e8fba50a325d4e7",
+  "documentation_url": "https://docs.pytorch.org/docs/2.8/generated/torch.nn.RReLU.html",
+  "source_sha256": "d2acab70b7966ba6f1e9789806bc620857a498ebae76f31da50388be1f394503"
+}

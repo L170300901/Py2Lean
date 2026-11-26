@@ -1,0 +1,164 @@
+{
+  "M01": {
+    "lines": [
+      15,
+      33
+    ],
+    "rationale": "The ascent sign is applied after weight decay instead of to the gradient.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/81859",
+    "source_sha256": "f044cb06c5d4722aa906bc6adc482c4a3e7c2f7937f878ed7b08df04a6209584"
+  },
+  "M02": {
+    "lines": [
+      10
+    ],
+    "rationale": "The training branch incorrectly tests the width of the interval.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/179355",
+    "source_sha256": "d2acab70b7966ba6f1e9789806bc620857a498ebae76f31da50388be1f394503"
+  },
+  "M03": {
+    "lines": [
+      1
+    ],
+    "rationale": "The historical caller passes beta then alpha; the formals reverse them.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/2949",
+    "source_sha256": "47d28079634c7fe48b1b34ef44ab5ecb0d72379c018165336e5f37a987b159ec"
+  },
+  "M04": {
+    "lines": [
+      3
+    ],
+    "rationale": "Boundary comparison in the starting-factor guard.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/86695",
+    "source_sha256": "41481e6c2e4942a4b2149b2aebb31722f3b2de69f280505468c9cc6e1991ebb7"
+  },
+  "M05": {
+    "lines": [
+      57,
+      59
+    ],
+    "rationale": "The square-root numerator or its use to form the denominator anchors the missing epsilon.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/92551",
+    "source_sha256": "cd2059cc0cec8170c62fe5b5c27934c5ec44fd60639a3ea186dd604feb311ffa"
+  },
+  "M06": {
+    "lines": [
+      63
+    ],
+    "rationale": "The unconditional group momentum read fails when optional cycling is disabled.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/20401",
+    "source_sha256": "d5b040efaa22934dbd1a0910fc55197cbb564acbe09cba507b129e28f0a69c60"
+  },
+  "M07": {
+    "lines": [
+      2
+    ],
+    "rationale": "The scalar zero passed to where determines dtype promotion.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/110689",
+    "source_sha256": "7f895494b9e193fa69da69e3e2518370e4bb8ff9734539fc3312c6f4a3b18b55"
+  },
+  "M08": {
+    "lines": [
+      3
+    ],
+    "rationale": "Resizing aliased gradient storage loses the logical order of a transposed view.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/425",
+    "source_sha256": "6477b00d87841b960fd98c39a23d0472ede80fbbb628009f4e062a73936b6a07"
+  },
+  "M09": {
+    "lines": [
+      51
+    ],
+    "rationale": "Insertion anchor before integer counts are converted to axis lists.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/31954",
+    "source_sha256": "9f18c96e554f158b4aa6f9993ced67caadb173e75fd65c555593943c1843fca1"
+  },
+  "M10": {
+    "lines": [
+      12
+    ],
+    "rationale": "The return is the insertion anchor for omitted inner-dimension and per-row scale checks.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/179364",
+    "source_sha256": "3456d44cd8065c43788f885fb9810be8cf437ab5b96e51720ef6fe9c4daa87f7"
+  },
+  "M11": {
+    "lines": [
+      21
+    ],
+    "rationale": "The return divides by a zero norm without replacing the undefined derivative.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/2775",
+    "source_sha256": "0ceddf6b75e3a5fcdd7ed12bb5c263cd965740aef2d679955bb98078111185fb"
+  },
+  "M12": {
+    "lines": [
+      2
+    ],
+    "rationale": "The non-strict comparison includes the endpoint.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/5358",
+    "source_sha256": "30a8762e220400c98dbdca01f7a19d24f41414a31faf44ea6ba2caaa65810745"
+  },
+  "M13": {
+    "lines": [
+      2
+    ],
+    "rationale": "Computing reciprocals of the rounded sigmoid and its complement loses finite tail values.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/19802",
+    "source_sha256": "8ccd67a3ad5166daa86df383272b30ea8c9ddc72ef77d7a4c79279895c46dd23"
+  },
+  "M14": {
+    "lines": [
+      2
+    ],
+    "rationale": "The emulated truncation loses the sign of negative zero.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/183640",
+    "source_sha256": "faeac3fbf30b478aae79fb42bba0c5427a759f88c38372f54933b0f011d152e7"
+  },
+  "M15": {
+    "lines": [
+      6
+    ],
+    "rationale": "view cannot flatten an expanded tensor with incompatible strides.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/23328",
+    "source_sha256": "e6bac9a9cf85d8543d0e5af54ae548b653e27e15fc2276c9d237a320912828c8"
+  },
+  "M16": {
+    "lines": [
+      45
+    ],
+    "rationale": "The unreduced branch returns a vector even when the original target was scalar.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/204638",
+    "source_sha256": "3ee6438518264ce2362bbb49ab7955b3bbc07963b895206837d56601f3adbe57"
+  },
+  "M17": {
+    "lines": [
+      7
+    ],
+    "rationale": "A Python scalar division raises at zero before the tensor result can be returned.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/184979",
+    "source_sha256": "023e65227ffef8ee5e09f4abc731f5def5653b9c7a54b5cd26cd42991560ed04"
+  },
+  "M18": {
+    "lines": [
+      10
+    ],
+    "rationale": "Cholesky reads one triangle and by itself cannot reject asymmetric inputs.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/68720",
+    "source_sha256": "afbafb1edece59dc93b6d61cf0943f7d6d80a5cfd90ae3ee49c6e2fc74a7628c"
+  },
+  "M19": {
+    "lines": [
+      4
+    ],
+    "rationale": "The comparison rounds the upper bound to bfloat16 before testing the boundary.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/185840",
+    "source_sha256": "d428a210687db63fc6c243e4c0a02bd7c24cbafb2e47896c1c9a7497998517df"
+  },
+  "M20": {
+    "lines": [
+      8
+    ],
+    "rationale": "A constant positive sign also labels decreasing powers as increasing.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/104501",
+    "source_sha256": "65b6c21f9c1bb94c285f7b924e17a83840b9f8e40f502de8fffd2f831f255353"
+  }
+}

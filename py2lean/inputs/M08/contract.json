@@ -1,0 +1,7 @@
+{
+  "target": "Squeeze.backward",
+  "assumptions": "Non-contiguous incoming gradient, original shape (1,2,2), matching element count.",
+  "property": "Restoring the squeezed dimension preserves each gradient's logical position.",
+  "primitive_semantics": "Requires indexing into a non-contiguous 2×2 view.",
+  "review": "draft"
+}

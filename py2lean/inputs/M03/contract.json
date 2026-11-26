@@ -1,0 +1,7 @@
+{
+  "target": "Addmm.symbolic",
+  "assumptions": "One row A of length two, a two-row one-column B, one bias entry C, finite small values, no in-place output. The exporter is called with beta then alpha as positional arguments.",
+  "property": "The single exported result is beta × C + alpha × (A[0] × B[0] + A[1] × B[1]).",
+  "primitive_semantics": "Interpret the historical exporter's Scale, Transpose, FC and Gemm operations. Scope is the Python export rule.",
+  "review": "draft"
+}

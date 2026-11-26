@@ -1,0 +1,30 @@
+{
+  "id": "M03-buggy-python-3",
+  "status": "completed",
+  "usd": "0.018942",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: bias a0 a1 b0 b1 beta alpha\nScope: Export the operation on a row [a0,a1], a column [[b0],[b1]], and one bias element. The historical caller passes beta then alpha positionally, with inplace=False. Return the sole output entry. Scale multiplies each entry, FC uses transposed weights and adds the bias, and Gemm uses its named scalar attributes.\nRequirement: The single exported result is beta × C + alpha × (A[0] × B[0] + A[1] × B[1]).\nExpected scalar observation: beta * bias + alpha * (a0*b0 + a1*b1)\nAPI description:\naddmm(input, mat1, mat2, out_dtype=None, *, beta=1, alpha=1, out=None) -> Tensor\n\nPerforms a matrix multiplication of the matrices :attr:`mat1` and :attr:`mat2`.\nThe matrix :attr:`input` is added to the final result.\n\nIf :attr:`mat1` is a :math:`(n \\times m)` tensor, :attr:`mat2` is a\n:math:`(m \\times p)` tensor, then :attr:`input` must be\n:ref:`broadcastable <broadcasting-semantics>` with a :math:`(n \\times p)` tensor\nand :attr:`out` will be a :math:`(n \\times p)` tensor.\n\n:attr:`alpha` and :attr:`beta` are scaling factors on matrix-vector product between\n:attr:`mat1` and :attr:`mat2` and the added matrix :attr:`input` respectively.\n\n.. math::\n    \\text{out} = \\beta\\ \\text{input} + \\alpha\\ (\\text{mat1}_i \\mathbin{@} \\text{mat2}_i)\n\nIf :attr:`beta` is 0, then the content of :attr:`input` will be ignored, and `nan` and `inf` in\nit will not be propagated.\n\nFor inputs of type `FloatTensor` or `DoubleTensor`, arguments :attr:`beta` and\n:attr:`alpha` must be real numbers, otherwise they should be integers.\n\nThis operation has support for arguments with :ref:`sparse layouts<sparse-docs>`. If\n:attr:`input` is sparse the result will have the same layout and if :attr:`out`\nis provided it must have the same layout as :attr:`input`.\n\n\n.. warning::\n    Sparse support is a beta feature and some layout(s)/dtype/device combinations may not be supported,\n    or may not have autograd support. If you notice missing functionality please\n    open a feature request.\n\nThis operator supports :ref:`TensorFloat32<tf32_on_ampere>`.\n\nOn certain ROCm devices, when using float16 inputs this module will use :ref:`different precision<fp16_on_mi200>` for backward.\nNumbered Python:\n1  def symbolic(g, add_matrix, matrix1, matrix2, alpha=1, beta=1, inplace=False):\n2      if alpha != 1:\n3          matrix1 = g.op(\"Scale\", matrix1, scale_f=alpha)\n4      if beta != 1:\n5          add_matrix = g.op(\"Scale\", add_matrix, scale_f=beta)\n6      # TODO: Talk to ONNX about why their FC involves a transpose\n7      matrix2_t = g.op(\"Transpose\", matrix2)\n8      return g.op(\"FC\", matrix1, matrix2_t, add_matrix)",
+  "answer": "```json\n{\n  \"lines\": [1],\n  \"reason\": \"The symbolic signature defines parameters in the order (alpha=1, beta=1) instead of (beta=1, alpha=1), so when the caller passes beta then alpha positionally, the scaling factors are swapped.\"\n}\n```",
+  "usage": {
+    "total_tokens": 1998,
+    "total_input_tokens": 919,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 919
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 68,
+    "output_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 68
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 1011,
+    "initial_input_tokens": 919
+  },
+  "model": "gemini-4-neon",
+  "seconds": 11.224
+}

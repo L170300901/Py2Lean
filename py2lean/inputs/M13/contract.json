@@ -1,0 +1,7 @@
+{
+  "target": "SigmoidTransform.log_abs_det_jacobian",
+  "assumptions": "Take x in {-100,-2,0,2,100} in float32, and y=torch.sigmoid(x) in float32. Return 1 if the computed log absolute Jacobian is finite, else 0.",
+  "property": "The sigmoid log absolute derivative is finite for each finite input on this grid.",
+  "primitive_semantics": "CPU replay of the pinned implementation on the stated observation.",
+  "review": "draft"
+}

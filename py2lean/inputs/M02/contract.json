@@ -1,0 +1,7 @@
+{
+  "target": "rrelu_with_noise_backward",
+  "assumptions": "One negative CPU input, self_is_result=False, training=True, finite positive lower ≤ upper, one supplied gradient and saved noise value in the slope interval.",
+  "property": "The input gradient equals the upstream gradient multiplied by the saved noise.",
+  "primitive_semantics": "Test the backward operator directly. In the evaluation branch on a negative input, leaky-ReLU multiplies the gradient by (lower+upper)/2.",
+  "review": "draft"
+}

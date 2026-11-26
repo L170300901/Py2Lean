@@ -1,0 +1,7 @@
+{
+  "target": "_single_tensor_sgd",
+  "assumptions": "One CPU scalar parameter and supplied gradient, single-tensor path, maximize=True, momentum=0, nonnegative learning rate and L2 weight decay.",
+  "property": "The next parameter is p − lr × (−g + weight_decay × p).",
+  "primitive_semantics": "One scalar gradient read and one parameter write. Treat tensor add with alpha as a scaled sum.",
+  "review": "draft"
+}

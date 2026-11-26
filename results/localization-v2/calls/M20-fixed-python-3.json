@@ -1,0 +1,30 @@
+{
+  "id": "M20-fixed-python-3",
+  "status": "completed",
+  "usd": "0.011457",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: exponent\nScope: Positive real inputs and scalar exponent in {-3,-1,1,3}. Observe the declared sign of the transform as an integer.\nRequirement: Raising a positive value to a negative exponent is decreasing and raising it to a positive exponent is increasing.\nExpected scalar observation: if exponent > 0 then 1 else -1\nAPI description:\nTransform via the mapping :math:`y = x^{\\text{exponent}}`.\nNumbered Python:\n1  class PowerTransform(Transform):\n2      r\"\"\"\n3      Transform via the mapping :math:`y = x^{\\text{exponent}}`.\n4      \"\"\"\n5      domain = constraints.positive\n6      codomain = constraints.positive\n7      bijective = True\n8  \n9      def __init__(self, exponent, cache_size=0):\n10          super().__init__(cache_size=cache_size)\n11          (self.exponent,) = broadcast_all(exponent)\n12  \n13      def with_cache(self, cache_size=1):\n14          if self._cache_size == cache_size:\n15              return self\n16          return PowerTransform(self.exponent, cache_size=cache_size)\n17  \n18      @lazy_property\n19      def sign(self):\n20          return self.exponent.sign()\n21  \n22      def __eq__(self, other):\n23          if not isinstance(other, PowerTransform):\n24              return False\n25          return self.exponent.eq(other.exponent).all().item()\n26  \n27      def _call(self, x):\n28          return x.pow(self.exponent)\n29  \n30      def _inverse(self, y):\n31          return y.pow(1 / self.exponent)\n32  \n33      def log_abs_det_jacobian(self, x, y):\n34          return (self.exponent * y / x).abs().log()\n35  \n36      def forward_shape(self, shape):\n37          return torch.broadcast_shapes(shape, getattr(self.exponent, \"shape\", ()))\n38  \n39      def inverse_shape(self, shape):\n40          return torch.broadcast_shapes(shape, getattr(self.exponent, \"shape\", ()))",
+  "answer": "```json\n{\n  \"lines\": [],\n  \"reason\": \"For scalar exponents in {-3, -1, 1, 3}, broadcast_all(exponent) creates a 0-d tensor and self.exponent.sign() returns -1 for negative exponents and 1 for positive exponents, matching the requirement.\"\n}\n```",
+  "usage": {
+    "total_tokens": 1295,
+    "total_input_tokens": 664,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 664
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 74,
+    "output_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 74
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 557,
+    "initial_input_tokens": 664
+  },
+  "model": "gemini-4-neon",
+  "seconds": 7.656
+}

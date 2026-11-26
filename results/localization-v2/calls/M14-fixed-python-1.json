@@ -1,0 +1,30 @@
+{
+  "id": "M14-fixed-python-1",
+  "status": "completed",
+  "usd": "0.012582",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: negative magnitude\nScope: Build float32 x with sign flag negative in {0,1} and magnitude in {0,1/2,1}, preserving negative zero. Return the sign bit of the result, 1 for a negative sign and 0 otherwise.\nRequirement: Fractional part follows x minus trunc(x) in float32. On signed zero and integral inputs this gives positive zero.\nExpected scalar observation: if negative = 1 ∧ magnitude > 0 ∧ magnitude < 1 then 1 else 0\nAPI description:\nfrac(input, *, out=None) -> Tensor\n\nComputes the fractional portion of each element in :attr:`input`.\n\n.. math::\n    \\text{out}_{i} = \\text{input}_{i} - \\left\\lfloor |\\text{input}_{i}| \\right\\rfloor * \\operatorname{sgn}(\\text{input}_{i})\n\nExample::\n\n    >>> torch.frac(torch.tensor([1, 2.5, -3.2]))\n    tensor([ 0.0000,  0.5000, -0.2000])\nNumbered Python:\n1  def frac(x: TensorLikeType) -> TensorLikeType:\n2      return torch.sub(x, torch.trunc(x))",
+  "answer": "```json\n{\n  \"lines\": [],\n  \"reason\": \"torch.sub(x, torch.trunc(x)) directly implements x - trunc(x) in float32, which produces +0.0 on +0.0, -0.0, +1.0, and -1.0, +0.5 on +0.5, and -0.5 on -0.5, matching the requirement on the entire specified domain.\"\n}\n```",
+  "usage": {
+    "total_tokens": 1162,
+    "total_input_tokens": 404,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 404
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 104,
+    "output_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 104
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 654,
+    "initial_input_tokens": 404
+  },
+  "model": "gemini-4-neon",
+  "seconds": 9.158
+}

@@ -1,0 +1,7 @@
+{
+  "target": "_PositiveDefinite",
+  "assumptions": "Test the single float32 matrix [[1,upper],[0,diagonal]] with upper in {-1,0,1} and diagonal in {-1,1,2}. Return the boolean membership value as 1 or 0, independent of the rank of the singleton result. Cholesky uses the lower triangle.",
+  "property": "A real positive-definite matrix in this constraint must be symmetric and have positive eigenvalues.",
+  "primitive_semantics": "CPU replay of the pinned implementation on the stated observation.",
+  "review": "draft"
+}

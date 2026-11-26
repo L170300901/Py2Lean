@@ -1,0 +1,7 @@
+{
+  "target": "frac",
+  "assumptions": "Build float32 x with sign flag negative in {0,1} and magnitude in {0,1/2,1}, preserving negative zero. Return the sign bit of the result, 1 for a negative sign and 0 otherwise.",
+  "property": "Fractional part follows x minus trunc(x) in float32. On signed zero and integral inputs this gives positive zero.",
+  "primitive_semantics": "CPU replay of the pinned implementation on the stated observation.",
+  "review": "draft"
+}

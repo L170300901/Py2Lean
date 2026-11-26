@@ -1,0 +1,7 @@
+{
+  "target": "tensordot",
+  "assumptions": "The dims argument is an integer. Inputs are small compatible dense matrices. Negative axis indices inside explicit lists are a separate API form.",
+  "property": "A negative count of contracted dimensions must be rejected.",
+  "primitive_semantics": "Model dimension-list construction and the validation branch, without a numerical kernel.",
+  "review": "draft"
+}

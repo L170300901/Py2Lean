@@ -1,0 +1,7 @@
+{
+  "target": "meta__weight_int8pack_mm",
+  "assumptions": "2-D activation [m,k], int8 weights [n,k2], floating point activation of a supported type and scale tensor.",
+  "property": "Accept only k = k2 and a scale vector of length n; the output then has shape [m,n].",
+  "primitive_semantics": "Only the Python meta function's shape checks are in scope. No packed data or hardware kernel is needed.",
+  "review": "draft"
+}

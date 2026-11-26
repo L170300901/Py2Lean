@@ -1,0 +1,84 @@
+{
+  "M01": {
+    "lines": [
+      15,
+      33
+    ],
+    "rationale": "The ascent sign is applied after weight decay instead of to the gradient.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/81859",
+    "source_sha256": "f044cb06c5d4722aa906bc6adc482c4a3e7c2f7937f878ed7b08df04a6209584"
+  },
+  "M02": {
+    "lines": [
+      10
+    ],
+    "rationale": "The training branch incorrectly tests the width of the interval.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/179355",
+    "source_sha256": "d2acab70b7966ba6f1e9789806bc620857a498ebae76f31da50388be1f394503"
+  },
+  "M03": {
+    "lines": [
+      1
+    ],
+    "rationale": "The historical caller passes beta then alpha; the formals reverse them.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/2949",
+    "source_sha256": "47d28079634c7fe48b1b34ef44ab5ecb0d72379c018165336e5f37a987b159ec"
+  },
+  "M04": {
+    "lines": [
+      3
+    ],
+    "rationale": "Boundary comparison in the starting-factor guard.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/86695",
+    "source_sha256": "41481e6c2e4942a4b2149b2aebb31722f3b2de69f280505468c9cc6e1991ebb7"
+  },
+  "M05": {
+    "lines": [
+      57,
+      59
+    ],
+    "rationale": "The square-root numerator or its use to form the denominator anchors the missing epsilon.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/92551",
+    "source_sha256": "cd2059cc0cec8170c62fe5b5c27934c5ec44fd60639a3ea186dd604feb311ffa"
+  },
+  "M06": {
+    "lines": [
+      63
+    ],
+    "rationale": "The unconditional group momentum read fails when optional cycling is disabled.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/20401",
+    "source_sha256": "d5b040efaa22934dbd1a0910fc55197cbb564acbe09cba507b129e28f0a69c60"
+  },
+  "M07": {
+    "lines": [
+      2
+    ],
+    "rationale": "The scalar zero passed to where determines dtype promotion.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/110689",
+    "source_sha256": "7f895494b9e193fa69da69e3e2518370e4bb8ff9734539fc3312c6f4a3b18b55"
+  },
+  "M08": {
+    "lines": [
+      3
+    ],
+    "rationale": "Resizing aliased gradient storage loses the logical order of a transposed view.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/425",
+    "source_sha256": "6477b00d87841b960fd98c39a23d0472ede80fbbb628009f4e062a73936b6a07"
+  },
+  "M09": {
+    "lines": [
+      51
+    ],
+    "rationale": "Insertion anchor before integer counts are converted to axis lists.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/31954",
+    "source_sha256": "9f18c96e554f158b4aa6f9993ced67caadb173e75fd65c555593943c1843fca1"
+  },
+  "M10": {
+    "lines": [
+      12
+    ],
+    "rationale": "The return is the insertion anchor for omitted inner-dimension and per-row scale checks.",
+    "pull_request": "https://github.com/pytorch/pytorch/pull/179364",
+    "source_sha256": "3456d44cd8065c43788f885fb9810be8cf437ab5b96e51720ef6fe9c4daa87f7"
+  }
+}

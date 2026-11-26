@@ -1,0 +1,7 @@
+{
+  "target": "LinearLR.__init__",
+  "assumptions": "One parameter group, valid end factor, positive total iterations, start factor in [0,1].",
+  "property": "Initialization succeeds exactly when the start factor is greater than zero.",
+  "primitive_semantics": "Restrict to the parameter guard at construction.",
+  "review": "draft"
+}

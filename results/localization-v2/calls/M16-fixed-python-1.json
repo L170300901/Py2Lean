@@ -1,0 +1,30 @@
+{
+  "id": "M16-fixed-python-1",
+  "status": "completed",
+  "usd": "0.015738",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: batched target\nScope: Two logits [1,-1], target index in {0,1}, p=1, margin=1, no weights and reduction=none. batched=0 means input shape (2,) and scalar target. batched=1 means input shape (1,2) and target shape (1,). Return the number of dimensions of the unreduced loss.\nRequirement: An unreduced multi-margin loss has the same shape as the target.\nExpected scalar observation: batched\nAPI description:\nCompute the multi margin loss, with optional weighting.\n\nSee :class:`~torch.nn.MultiMarginLoss` for details.\nNumbered Python:\n1  def multi_margin_loss(\n2      input: Tensor,\n3      target: Tensor,\n4      p: NumberType = 1,\n5      margin: NumberType = 1,\n6      weight: Tensor | None = None,\n7      reduction: int = Reduction.MEAN.value,\n8  ) -> Tensor:\n9      orig_target_shape = target.shape\n10      input = torch.atleast_2d(input)\n11      target = torch.atleast_1d(target)\n12      nframe = input.shape[0]\n13      dim = input.shape[1]\n14      torch._check(p == 1 or p == 2, lambda: \"only p == 1 and p == 2 supported\")\n15      torch._check(\n16          input.ndim == 2 and dim != 0,\n17          lambda: f\"Expected non-empty vector or matrix with optional 0-dim batch size, but got: {input.shape}\",\n18      )\n19      torch._check(\n20          target.ndim == 1 and target.numel() == nframe,\n21          lambda: f\"inconsistent target size, expected {nframe} but got {target.shape}\",\n22      )\n23      if weight is not None:\n24          weight = torch.atleast_1d(weight)\n25          torch._check(\n26              weight.ndim == 1 and weight.numel() == dim,  # type: ignore[union-attr]\n27              lambda: f\"inconsistent weight size, expected {dim} but got {weight.shape}\",  # type: ignore[union-attr]\n28          )\n29      # Keep 1D target for weight indexing\n30      target_1d = target\n31      target = target.unsqueeze(1)\n32      u = torch.gather(input, dim=1, index=target)\n33      z = margin - u + input\n34      z = z.clamp_min(0)\n35      z = z if p == 1 else z * z\n36      if weight is not None:\n37          # Use 1D indexing to avoid issues with advanced indexing in inductor\n38          z = z * weight[target_1d].unsqueeze(1)\n39      idx = torch.arange(dim, device=input.device)\n40      z = torch.where(idx != target, z, 0)\n41      if reduction == Reduction.MEAN.value:\n42          return z.mean()\n43      elif reduction == Reduction.SUM.value:\n44          return z.sum() / z.shape[1]\n45      else:\n46          # Like eager, an unreduced loss has the target's shape, so a 0-d\n47          # target gives a 0-d loss.\n48          return z.mean(dim=1).reshape(orig_target_shape)",
+  "answer": "```json\n{\n  \"lines\": [],\n  \"reason\": \"The implementation saves orig_target_shape on line 9 and reshapes the unreduced loss to orig_target_shape on line 48, so a 0-d target yields a 0-d loss and a 1-d target yields a 1-d loss, matching the requirement.\"\n}\n```",
+  "usage": {
+    "total_tokens": 1814,
+    "total_input_tokens": 956,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 956
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 85,
+    "output_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 85
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 773,
+    "initial_input_tokens": 956
+  },
+  "model": "gemini-4-neon",
+  "seconds": 22.065
+}

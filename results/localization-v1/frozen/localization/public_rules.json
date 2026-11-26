@@ -1,0 +1,42 @@
+{
+  "M01": {
+    "expected": "p - lr * (-g + weight_decay * p)",
+    "description": "The next parameter is p − lr × (−g + weight_decay × p)."
+  },
+  "M02": {
+    "expected": "g * noise",
+    "description": "The input gradient equals the upstream gradient multiplied by the saved noise."
+  },
+  "M03": {
+    "expected": "beta * bias + alpha * (a0*b0 + a1*b1)",
+    "description": "The single exported result is beta × C + alpha × (A[0] × B[0] + A[1] × B[1])."
+  },
+  "M04": {
+    "expected": "if 0 < start ∧ start ≤ 1 then 1 else 0",
+    "description": "Initialization succeeds exactly when the start factor is greater than zero."
+  },
+  "M05": {
+    "expected": "1",
+    "description": "The adaptive denominator is (sqrt(v) + eps) / sqrt(1 − beta2^step), matching the single-tensor update."
+  },
+  "M06": {
+    "expected": "if cycle = 0 ∨ momentum = 1 then 1 else 0",
+    "description": "Initialization can proceed without reading or writing a momentum entry."
+  },
+  "M07": {
+    "expected": "1",
+    "description": "Return zero below or at the threshold and the upstream gradient above it, in the original gradient dtype."
+  },
+  "M08": {
+    "expected": "if transposed = 1 then b else a",
+    "description": "Restoring the squeezed dimension preserves each gradient's logical position."
+  },
+  "M09": {
+    "expected": "if dims < 0 then 0 else 1",
+    "description": "A negative count of contracted dimensions must be rejected."
+  },
+  "M10": {
+    "expected": "if k = kw ∧ n = scales then 1 else 0",
+    "description": "Accept only k = k2 and a scale vector of length n; the output then has shape [m,n]."
+  }
+}

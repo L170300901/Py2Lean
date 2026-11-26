@@ -1,0 +1,423 @@
+{
+  "source": {
+    "path": "bug_dataset_pytorch.csv",
+    "url": "https://raw.githubusercontent.com/ncsu-swat/bugsindlls/3651d10efe415a3da509f3d3c6fd860e19100582/bug_dataset_pytorch.csv",
+    "git_blob": "2cfc0fb4a96ce687a144a72e3d1ef56273960db1"
+  },
+  "revision": "3651d10efe415a3da509f3d3c6fd860e19100582",
+  "catalog_rows": 144,
+  "upstream_marked_reproduced": 39,
+  "filters": [
+    "CPU",
+    "Incorrect Output",
+    "torch/*.py (including subdirectories)"
+  ],
+  "candidate_count": 3,
+  "candidates": [
+    {
+      "issue": "122842",
+      "title": "torch.export.export doesn't capture input argument names from the module's forward(...) function.",
+      "issue_url": "https://github.com/pytorch/pytorch/issues/122842",
+      "reported_functions": "_export(), forward()",
+      "reported_files": [
+        "torch/export/_trace.py"
+      ],
+      "upstream_tests": [
+        {
+          "source": {
+            "path": "pytorch/issue_122842/test_issue_122842.py",
+            "url": "https://raw.githubusercontent.com/ncsu-swat/bugsindlls/3651d10efe415a3da509f3d3c6fd860e19100582/pytorch/issue_122842/test_issue_122842.py",
+            "git_blob": "ec7de5d97df25222fcd9216dccaf983f9f614ba7"
+          },
+          "assertions": [
+            {
+              "line": 50,
+              "expression": "assert \"1_x\" not in node_names",
+              "within": []
+            }
+          ]
+        }
+      ],
+      "catalog_pr_url": "https://github.com/pytorch/pytorch/pull/124765",
+      "status": "awaiting_scope_and_requirements_review",
+      "revision_pair": {
+        "pr": "https://github.com/pytorch/pytorch/pull/124765",
+        "original": "f1d1e3246f3203a4c9641fcda28b0ed66eb8f4d4",
+        "fixed": "946e202c07a7c7acde4303b4aff8d0124c268828",
+        "evidence": "data/bugsindlls/evaluator/issue_122842/evidence.json",
+        "upstream_regression_tests": [
+          {
+            "file": "test/export/test_export.py",
+            "fixed_source_url": "https://github.com/pytorch/pytorch/blob/946e202c07a7c7acde4303b4aff8d0124c268828/test/export/test_export.py",
+            "changed_sections": [
+              {
+                "context": "def forward(self, x):",
+                "additions": [
+                  "def forward(self, x):",
+                  "    x, = fx_pytree.tree_flatten_spec(([x], {}), self._in_spec)"
+                ],
+                "url": "https://github.com/pytorch/pytorch/blob/946e202c07a7c7acde4303b4aff8d0124c268828/test/export/test_export.py#L2094-L2101"
+              },
+              {
+                "context": "def forward(self, arg_0):",
+                "additions": [
+                  "def forward(self, x):",
+                  "    x, = fx_pytree.tree_flatten_spec(([x], {}), self._in_spec)"
+                ],
+                "url": "https://github.com/pytorch/pytorch/blob/946e202c07a7c7acde4303b4aff8d0124c268828/test/export/test_export.py#L2113-L2120"
+              },
+              {
+                "context": "def map_body(x, y):",
+                "additions": [],
+                "url": "https://github.com/pytorch/pytorch/blob/946e202c07a7c7acde4303b4aff8d0124c268828/test/export/test_export.py#L4465-L4470"
+              }
+            ]
+          },
+          {
+            "file": "test/export/test_passes.py",
+            "fixed_source_url": "https://github.com/pytorch/pytorch/blob/946e202c07a7c7acde4303b4aff8d0124c268828/test/export/test_passes.py",
+            "changed_sections": [
+              {
+                "context": "def test_predispatceh_set_grad(self):",
+                "additions": [
+                  "def forward(self, x):",
+                  "    x, = fx_pytree.tree_flatten_spec(([x], {}), self._in_spec)"
+                ],
+                "url": "https://github.com/pytorch/pytorch/blob/946e202c07a7c7acde4303b4aff8d0124c268828/test/export/test_passes.py#L582-L589"
+              },
+              {
+                "context": "def forward(self, arg_0):",
+                "additions": [
+                  "def forward(self, x):",
+                  "    x, = fx_pytree.tree_flatten_spec(([x], {}), self._in_spec)"
+                ],
+                "url": "https://github.com/pytorch/pytorch/blob/946e202c07a7c7acde4303b4aff8d0124c268828/test/export/test_passes.py#L597-L604"
+              },
+              {
+                "context": "def forward(self, arg_0):",
+                "additions": [
+                  "def forward(self, x):",
+                  "    x, = fx_pytree.tree_flatten_spec(([x], {}), self._in_spec)"
+                ],
+                "url": "https://github.com/pytorch/pytorch/blob/946e202c07a7c7acde4303b4aff8d0124c268828/test/export/test_passes.py#L613-L620"
+              },
+              {
+                "context": "def forward(self, arg_0):",
+                "additions": [
+                  "def forward(self, x):",
+                  "    x, = fx_pytree.tree_flatten_spec(([x], {}), self._in_spec)"
+                ],
+                "url": "https://github.com/pytorch/pytorch/blob/946e202c07a7c7acde4303b4aff8d0124c268828/test/export/test_passes.py#L628-L635"
+              },
+              {
+                "context": "def forward(self, arg_0):",
+                "additions": [
+                  "def forward(self, x):",
+                  "    x, = fx_pytree.tree_flatten_spec(([x], {}), self._in_spec)"
+                ],
+                "url": "https://github.com/pytorch/pytorch/blob/946e202c07a7c7acde4303b4aff8d0124c268828/test/export/test_passes.py#L643-L650"
+              },
+              {
+                "context": "def forward(self, arg_0):",
+                "additions": [
+                  "def forward(self, x):",
+                  "    x, = fx_pytree.tree_flatten_spec(([x], {}), self._in_spec)"
+                ],
+                "url": "https://github.com/pytorch/pytorch/blob/946e202c07a7c7acde4303b4aff8d0124c268828/test/export/test_passes.py#L663-L670"
+              },
+              {
+                "context": "def test_sequential_split_graph(self):",
+                "additions": [
+                  "def forward(self, x1, x2):",
+                  "    x1, x2, = fx_pytree.tree_flatten_spec(([x1, x2], {}), self._in_spec)"
+                ],
+                "url": "https://github.com/pytorch/pytorch/blob/946e202c07a7c7acde4303b4aff8d0124c268828/test/export/test_passes.py#L698-L705"
+              }
+            ]
+          },
+          {
+            "file": "test/export/test_torchbind.py",
+            "fixed_source_url": "https://github.com/pytorch/pytorch/blob/946e202c07a7c7acde4303b4aff8d0124c268828/test/export/test_torchbind.py",
+            "changed_sections": [
+              {
+                "context": "def forward(self, x, n):",
+                "additions": [
+                  "def forward(self, x, n):",
+                  "    x, n, = fx_pytree.tree_flatten_spec(([x, n], {}), self._in_spec)"
+                ],
+                "url": "https://github.com/pytorch/pytorch/blob/946e202c07a7c7acde4303b4aff8d0124c268828/test/export/test_torchbind.py#L165-L172"
+              },
+              {
+                "context": "def forward(self, x):",
+                "additions": [
+                  "def forward(self, x):",
+                  "    x, = fx_pytree.tree_flatten_spec(([x], {}), self._in_spec)"
+                ],
+                "url": "https://github.com/pytorch/pytorch/blob/946e202c07a7c7acde4303b4aff8d0124c268828/test/export/test_torchbind.py#L197-L204"
+              },
+              {
+                "context": "def forward(self, x):",
+                "additions": [
+                  "def forward(self, x):",
+                  "    x, = fx_pytree.tree_flatten_spec(([x], {}), self._in_spec)"
+                ],
+                "url": "https://github.com/pytorch/pytorch/blob/946e202c07a7c7acde4303b4aff8d0124c268828/test/export/test_torchbind.py#L229-L236"
+              },
+              {
+                "context": "def forward(self, x, cc):",
+                "additions": [
+                  "def forward(self, x, cc):",
+                  "    x, cc, = fx_pytree.tree_flatten_spec(([x, cc], {}), self._in_spec)"
+                ],
+                "url": "https://github.com/pytorch/pytorch/blob/946e202c07a7c7acde4303b4aff8d0124c268828/test/export/test_torchbind.py#L263-L270"
+              },
+              {
+                "context": "def forward(self, x, cc):",
+                "additions": [
+                  "def forward(self, x, cc):",
+                  "    x, cc, = fx_pytree.tree_flatten_spec(([x, cc], {}), self._in_spec)"
+                ],
+                "url": "https://github.com/pytorch/pytorch/blob/946e202c07a7c7acde4303b4aff8d0124c268828/test/export/test_torchbind.py#L294-L301"
+              },
+              {
+                "context": "def forward(self, x):",
+                "additions": [
+                  "def forward(self, x):",
+                  "    x, = fx_pytree.tree_flatten_spec(([x], {}), self._in_spec)"
+                ],
+                "url": "https://github.com/pytorch/pytorch/blob/946e202c07a7c7acde4303b4aff8d0124c268828/test/export/test_torchbind.py#L330-L337"
+              },
+              {
+                "context": "def forward(self, x):",
+                "additions": [
+                  "def forward(self, x):",
+                  "    x, = fx_pytree.tree_flatten_spec(([x], {}), self._in_spec)"
+                ],
+                "url": "https://github.com/pytorch/pytorch/blob/946e202c07a7c7acde4303b4aff8d0124c268828/test/export/test_torchbind.py#L372-L379"
+              },
+              {
+                "context": "def forward(self, x):",
+                "additions": [
+                  "def forward(self, x):",
+                  "    x, = fx_pytree.tree_flatten_spec(([x], {}), self._in_spec)"
+                ],
+                "url": "https://github.com/pytorch/pytorch/blob/946e202c07a7c7acde4303b4aff8d0124c268828/test/export/test_torchbind.py#L424-L431"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "issue": "121174",
+      "title": "[torch.compile] fuse_attention returns inconsistent value for the model",
+      "issue_url": "https://github.com/pytorch/pytorch/issues/121174",
+      "reported_functions": "sdpa_constraint()",
+      "reported_files": [
+        "torch/_inductor/lowering.py"
+      ],
+      "upstream_tests": [
+        {
+          "source": {
+            "path": "pytorch/issue_121174/test_issue_121174.py",
+            "url": "https://raw.githubusercontent.com/ncsu-swat/bugsindlls/3651d10efe415a3da509f3d3c6fd860e19100582/pytorch/issue_121174/test_issue_121174.py",
+            "git_blob": "f292999473b190d9c219bef824150d173c4466c5"
+          },
+          "assertions": [
+            {
+              "line": 53,
+              "expression": "torch.testing.assert_close(func.k_conv.weight, func1.k_conv.weight)",
+              "within": [
+                "torch.no_grad()"
+              ]
+            },
+            {
+              "line": 54,
+              "expression": "torch.testing.assert_close(func.q_conv.weight, func1.q_conv.weight)",
+              "within": [
+                "torch.no_grad()"
+              ]
+            },
+            {
+              "line": 55,
+              "expression": "torch.testing.assert_close(func.v_conv.weight, func1.v_conv.weight)",
+              "within": [
+                "torch.no_grad()"
+              ]
+            },
+            {
+              "line": 58,
+              "expression": "torch.testing.assert_close(func(x.clone()), func1(x.clone()))",
+              "within": [
+                "pytest.raises(AssertionError)",
+                "torch.no_grad()"
+              ]
+            }
+          ]
+        }
+      ],
+      "catalog_pr_url": "https://github.com/pytorch/pytorch/pull/122083",
+      "status": "awaiting_scope_and_requirements_review",
+      "revision_pair": {
+        "pr": "https://github.com/pytorch/pytorch/pull/122083",
+        "original": "55310e58a937661eb051dbab6fff2f16b6dc7ef5",
+        "fixed": "1f8177dedf0cbea2d458e0c0a688a75e5669c848",
+        "evidence": "data/bugsindlls/evaluator/issue_121174/evidence.json",
+        "upstream_regression_tests": [
+          {
+            "file": "test/inductor/test_cpu_repro.py",
+            "fixed_source_url": "https://github.com/pytorch/pytorch/blob/1f8177dedf0cbea2d458e0c0a688a75e5669c848/test/inductor/test_cpu_repro.py",
+            "changed_sections": [
+              {
+                "context": "def forward(self, x1):",
+                "additions": [
+                  "    def test_fused_attention_conv(self):",
+                  "        # https://github.com/pytorch/pytorch/issues/121174.",
+                  "        class Model(torch.nn.Module):",
+                  "            def __init__(self):",
+                  "                super().__init__()",
+                  "                self.q_conv = torch.nn.Conv2d(4, 4, 1)",
+                  "                self.k_conv = torch.nn.Conv2d(4, 4, 1)",
+                  "                self.v_conv = torch.nn.Conv2d(4, 4, 1)",
+                  "",
+                  "            def forward(self, x):",
+                  "                q = self.q_conv(x)",
+                  "                k = self.k_conv(x)",
+                  "                v = self.v_conv(x)",
+                  "                q = q.permute(0, 2, 1, 3)",
+                  "                k = k.permute(0, 2, 1, 3)",
+                  "                v = v.permute(0, 2, 1, 3)",
+                  "                return torch.nn.functional.scaled_dot_product_attention(",
+                  "                    q, k, v, dropout_p=0.0, is_causal=False",
+                  "                )",
+                  "",
+                  "        fn = Model()",
+                  "        x = torch.randn(1, 4, 2, 2)",
+                  "        self.common(fn, (x,))",
+                  ""
+                ],
+                "url": "https://github.com/pytorch/pytorch/blob/1f8177dedf0cbea2d458e0c0a688a75e5669c848/test/inductor/test_cpu_repro.py#L3618-L3647"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "issue": "117757",
+      "title": "Wrong result when operator.abs is is called after abs",
+      "issue_url": "https://github.com/pytorch/pytorch/issues/117757",
+      "reported_functions": "sympy_symbol()",
+      "reported_files": [
+        "torch/_inductor/utils.py"
+      ],
+      "upstream_tests": [
+        {
+          "source": {
+            "path": "pytorch/issue_117757/test_issue_117757.py",
+            "url": "https://raw.githubusercontent.com/ncsu-swat/bugsindlls/3651d10efe415a3da509f3d3c6fd860e19100582/pytorch/issue_117757/test_issue_117757.py",
+            "git_blob": "0417ece98d0fe77f0d5185f83125c9998f310ce8"
+          },
+          "assertions": [
+            {
+              "line": 24,
+              "expression": "self.assertFalse(torch.equal(opt_fn(arg, -2), fn(arg, -2)), \"Tensors are not equal\")",
+              "within": []
+            }
+          ]
+        }
+      ],
+      "catalog_pr_url": "https://github.com/pytorch/pytorch/pull/11815",
+      "status": "awaiting_scope_and_requirements_review",
+      "revision_pair": {
+        "pr": "https://github.com/pytorch/pytorch/pull/118150",
+        "original": "2de24c11f66e0a11ccd392983f865e1b216281e6",
+        "fixed": "708e6241eddb27eb3b281656e714883cdc215e6b",
+        "evidence": "data/bugsindlls/evaluator/issue_117757/evidence.json",
+        "upstream_regression_tests": [
+          {
+            "file": "test/inductor/test_indexing.py",
+            "fixed_source_url": "https://github.com/pytorch/pytorch/blob/708e6241eddb27eb3b281656e714883cdc215e6b/test/inductor/test_indexing.py",
+            "changed_sections": [
+              {
+                "context": "def test_indexing_simplification(self):",
+                "additions": [
+                  "        var_ranges = {sympy.Symbol(\"i1\"): 13, sympy.Symbol(\"i2\"): 121}",
+                  "        var_ranges = {sympy.Symbol(\"i2\"): 784}"
+                ],
+                "url": "https://github.com/pytorch/pytorch/blob/708e6241eddb27eb3b281656e714883cdc215e6b/test/inductor/test_indexing.py#L87-L98"
+              }
+            ]
+          },
+          {
+            "file": "test/inductor/test_utils.py",
+            "fixed_source_url": "https://github.com/pytorch/pytorch/blob/708e6241eddb27eb3b281656e714883cdc215e6b/test/inductor/test_utils.py",
+            "changed_sections": [
+              {
+                "context": "",
+                "additions": [
+                  "# Owner(s): [\"module: inductor\"]",
+                  "",
+                  "from sympy import Symbol",
+                  "from torch._dynamo.test_case import run_tests, TestCase",
+                  "from torch._inductor.utils import sympy_subs",
+                  "",
+                  "",
+                  "class TestUtils(TestCase):",
+                  "    def testSympySubs(self):",
+                  "        # integer and nonnegetaive attributes are preserved.",
+                  "        expr = Symbol(\"x\")",
+                  "        result = sympy_subs(expr, {expr: \"y\"})",
+                  "        self.assertEqual(result.name, \"y\")",
+                  "        self.assertEqual(result.is_integer, None)",
+                  "        self.assertEqual(result.is_nonnegative, None)",
+                  "",
+                  "        expr = Symbol(\"x\", integer=True, nonnegative=False)",
+                  "        result = sympy_subs(expr, {expr: \"y\"})",
+                  "        self.assertEqual(result.name, \"y\")",
+                  "        self.assertEqual(result.is_integer, True)",
+                  "        self.assertEqual(result.is_nonnegative, False)",
+                  "",
+                  "        # invalid replacement.",
+                  "        expr = Symbol(\"x\", integer=True)",
+                  "        result = sympy_subs(expr, {Symbol(\"x\"): Symbol(\"y\")})",
+                  "        self.assertEqual(result.name, \"x\")",
+                  "",
+                  "        # valid replacement since properties match.",
+                  "        expr = Symbol(\"x\", integer=True)",
+                  "        result = sympy_subs(expr, {Symbol(\"x\", integer=True): Symbol(\"y\")})",
+                  "        self.assertEqual(result.name, \"y\")",
+                  "",
+                  "        # invalid replacement.",
+                  "        expr = Symbol(\"x\", integer=None)",
+                  "        result = sympy_subs(expr, {Symbol(\"x\", integer=False): Symbol(\"y\")})",
+                  "        self.assertEqual(result.name, \"x\")",
+                  "",
+                  "        # replaced cant be string",
+                  "        self.assertRaises(AssertionError, sympy_subs, expr, {\"x\": \"y\"})",
+                  "",
+                  "        # replaced can be an expression",
+                  "        expr = Symbol(\"x\")",
+                  "        expr = abs(expr)",
+                  "        self.assertEqual(expr.is_integer, None)",
+                  "        self.assertEqual(expr.is_nonnegative, None)",
+                  "        # replace abs(x) with y",
+                  "        # propagte abs(x) sympy properties.",
+                  "        result = sympy_subs(expr, {expr: Symbol(\"y\")})",
+                  "        self.assertEqual(result.name, \"y\")",
+                  "        self.assertEqual(result.is_integer, None)",
+                  "        self.assertEqual(result.is_nonnegative, None)",
+                  "",
+                  "",
+                  "if __name__ == \"__main__\":",
+                  "    run_tests()"
+                ],
+                "url": "https://github.com/pytorch/pytorch/blob/708e6241eddb27eb3b281656e714883cdc215e6b/test/inductor/test_utils.py#L1-L55"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

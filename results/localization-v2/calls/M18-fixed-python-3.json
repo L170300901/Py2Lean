@@ -1,0 +1,30 @@
+{
+  "id": "M18-fixed-python-3",
+  "status": "completed",
+  "usd": "0.019344",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: upper diagonal\nScope: Test the single float32 matrix [[1,upper],[0,diagonal]] with upper in {-1,0,1} and diagonal in {-1,1,2}. Return the boolean membership value as 1 or 0, independent of the rank of the singleton result. Cholesky uses the lower triangle.\nRequirement: A real positive-definite matrix in this constraint must be symmetric and have positive eigenvalues.\nExpected scalar observation: if upper = 0 ∧ diagonal > 0 then 1 else 0\nAPI description:\nConstrain to positive-definite matrices.\nNumbered Python:\n1  class _Square(Constraint):\n2      \"\"\"\n3      Constrain to square matrices.\n4      \"\"\"\n5      event_dim = 2\n6  \n7      def check(self, value):\n8          return torch.full(\n9              size=value.shape[:-2],\n10              fill_value=(value.shape[-2] == value.shape[-1]),\n11              dtype=torch.bool,\n12              device=value.device\n13          )\n14  \n15  \n16  class _Symmetric(_Square):\n17      \"\"\"\n18      Constrain to Symmetric square matrices.\n19      \"\"\"\n20  \n21      def check(self, value):\n22          square_check = super().check(value)\n23          if not square_check.all():\n24              return square_check\n25          return torch.isclose(value, value.mT, atol=1e-6).all(-2).all(-1)\n26  \n27  \n28  class _PositiveDefinite(_Symmetric):\n29      \"\"\"\n30      Constrain to positive-definite matrices.\n31      \"\"\"\n32  \n33      def check(self, value):\n34          sym_check = super().check(value)\n35          if not sym_check.all():\n36              return sym_check\n37          return torch.linalg.cholesky_ex(value).info.eq(0)",
+  "answer": "```json\n{\n  \"lines\": [],\n  \"reason\": \"For a single 2x2 float32 matrix [[1, upper], [0, diagonal]] in the specified domain, _Symmetric.check accurately rejects non-symmetric cases (upper != 0) and _PositiveDefinite.check then uses cholesky_ex to accept symmetric matrices if and only if diagonal > 0, matching the requirement.\"\n}\n```",
+  "usage": {
+    "total_tokens": 1764,
+    "total_input_tokens": 593,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 593
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 93,
+    "output_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 93
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 1078,
+    "initial_input_tokens": 593
+  },
+  "model": "gemini-4-neon",
+  "seconds": 12.921
+}

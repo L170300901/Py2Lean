@@ -1,0 +1,7 @@
+{
+  "target": "_multi_tensor_radam",
+  "assumptions": "One real coordinate in the rectified foreach branch. Finite positive second moment, positive epsilon and bias correction.",
+  "property": "The adaptive denominator is (sqrt(v) + eps) / sqrt(1 − beta2^step), matching the single-tensor update.",
+  "primitive_semantics": "Choose perfect-square factors or keep their square roots as explicit assumptions.",
+  "review": "draft"
+}

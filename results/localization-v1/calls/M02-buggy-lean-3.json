@@ -1,0 +1,30 @@
+{
+  "id": "M02-buggy-lean-3",
+  "status": "completed",
+  "usd": "0.018702",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Also return 'expr', a single Lean 4 expression for the OBSERVED behavior of the provided code on this scope, retaining any errors. The frozen expected expression is separate. Use only the named Rat inputs, integers, arithmetic, comparisons, ∧, ∨ and if/then/else. Use 1/1000000 for 1e-6. No definitions, tactics, casts or Markdown. \nInputs in order: g noise lo hi\nScope: One CPU float64 input equal to -1. Run backward in training mode, self_is_result=False, with upstream gradient g, positive bounds lo ≤ hi and saved training slope noise between them. Return the input gradient. The public documentation describes the forward operation.\nRequirement: The input gradient equals the upstream gradient multiplied by the saved noise.\nExpected scalar observation: g * noise\nAPI description:\nApplies the randomized leaky rectified linear unit function, element-wise.\n\nMethod described in the paper:\n`Empirical Evaluation of Rectified Activations in Convolutional Network <https://arxiv.org/abs/1505.00853>`_.\n\nThe function is defined as:\n\n.. math::\n    \\text{RReLU}(x) =\n    \\begin{cases}\n        x & \\text{if } x \\geq 0 \\\\\n        ax & \\text{ otherwise }\n    \\end{cases}\n\nwhere :math:`a` is randomly sampled from uniform distribution\n:math:`\\mathcal{U}(\\text{lower}, \\text{upper})` during training while during\nevaluation :math:`a` is fixed with :math:`a = \\frac{\\text{lower} + \\text{upper}}{2}`.\nNumbered Python:\n1  def rrelu_with_noise_backward(\n2      grad_output: Tensor,\n3      self: Tensor,\n4      noise: Tensor,\n5      lower: float,\n6      upper: float,\n7      training: bool,\n8      self_is_result: bool,\n9  ) -> Tensor:\n10      if training and upper - lower > 1e-6:\n11          return grad_output.mul(noise)\n12      else:\n13          negative_slope = (lower + upper) / 2\n14          return aten.leaky_relu_backward(\n15              grad_output, self, negative_slope, self_is_result\n16          )",
+  "answer": "{\n  \"lines\": [10],\n  \"reason\": \"When training is True and 0 < upper - lower <= 1e-6, line 10 falls back to leaky_relu_backward with the midpoint slope (lower + upper) / 2 instead of multiplying grad_output by the saved noise.\",\n  \"expr\": \"if hi - lo > 1/1000000 then g * noise else g * ((lo + hi) / 2)\"\n}",
+  "usage": {
+    "total_tokens": 1758,
+    "total_input_tokens": 639,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 639
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 109,
+    "output_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 109
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 1010,
+    "initial_input_tokens": 639
+  },
+  "model": "gemini-4-neon",
+  "seconds": 10.991
+}

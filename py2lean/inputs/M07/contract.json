@@ -1,0 +1,7 @@
+{
+  "target": "threshold_backward",
+  "assumptions": "Signed integer gradient and input of matching dtype, both sides of the threshold represented.",
+  "property": "Return zero below or at the threshold and the upstream gradient above it, in the original gradient dtype.",
+  "primitive_semantics": "Use a finite dtype tag in addition to the scalar value. Pure arithmetic alone loses the bug.",
+  "review": "draft"
+}

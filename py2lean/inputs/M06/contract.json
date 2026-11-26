@@ -1,0 +1,7 @@
+{
+  "target": "CyclicLR.__init__",
+  "assumptions": "cycle_momentum=False, a valid optimizer parameter group without a momentum entry, otherwise supported triangular schedule.",
+  "property": "Initialization can proceed without reading or writing a momentum entry.",
+  "primitive_semantics": "Model dictionary membership on one parameter group.",
+  "review": "draft"
+}
