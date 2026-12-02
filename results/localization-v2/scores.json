@@ -38,7 +38,7 @@
     "tested": 6,
     "matching_python": 6,
     "lean_file": "models/M17-fixed-lean-2.lean",
-    "grading_seconds": 2.046
+    "grading_seconds": 2.489
   },
   {
     "id": "M05-fixed-python-1",
@@ -105,7 +105,7 @@
     },
     "proof": "proofs/M09-buggy-lean-2.lean",
     "lean_file": "proofs/M09-buggy-lean-2.lean",
-    "grading_seconds": 0.386,
+    "grading_seconds": 0.294,
     "hit_rank": 1,
     "proposed_hit_rank": 1,
     "coverage_only_hit_rank": 5
@@ -168,7 +168,7 @@
     },
     "proof": "proofs/M01-buggy-lean-1.lean",
     "lean_file": "proofs/M01-buggy-lean-1.lean",
-    "grading_seconds": 3.075,
+    "grading_seconds": 2.277,
     "hit_rank": 1,
     "proposed_hit_rank": 1,
     "coverage_only_hit_rank": 4
@@ -188,7 +188,7 @@
     "tested": 16,
     "matching_python": 16,
     "lean_file": "models/M10-fixed-lean-3.lean",
-    "grading_seconds": 0.715
+    "grading_seconds": 0.517
   },
   {
     "id": "M08-fixed-python-3",
@@ -219,7 +219,7 @@
     "tested": 9,
     "matching_python": 9,
     "lean_file": "models/M18-fixed-lean-1.lean",
-    "grading_seconds": 0.389
+    "grading_seconds": 0.324
   },
   {
     "id": "M19-buggy-lean-2",
@@ -259,7 +259,7 @@
     },
     "proof": "proofs/M19-buggy-lean-2.lean",
     "lean_file": "proofs/M19-buggy-lean-2.lean",
-    "grading_seconds": 0.512,
+    "grading_seconds": 0.377,
     "hit_rank": 1,
     "proposed_hit_rank": 1,
     "coverage_only_hit_rank": 2
@@ -279,7 +279,7 @@
     "tested": 4,
     "matching_python": 4,
     "lean_file": "models/M06-fixed-lean-3.lean",
-    "grading_seconds": 1.187
+    "grading_seconds": 0.76
   },
   {
     "id": "M05-fixed-lean-2",
@@ -296,7 +296,7 @@
     "tested": 9,
     "matching_python": 9,
     "lean_file": "models/M05-fixed-lean-2.lean",
-    "grading_seconds": 0.298
+    "grading_seconds": 0.215
   },
   {
     "id": "M01-buggy-python-1",
@@ -366,7 +366,7 @@
     },
     "proof": "proofs/M14-buggy-lean-2.lean",
     "lean_file": "proofs/M14-buggy-lean-2.lean",
-    "grading_seconds": 0.45,
+    "grading_seconds": 0.321,
     "hit_rank": 2,
     "proposed_hit_rank": 2,
     "coverage_only_hit_rank": 2
@@ -489,7 +489,7 @@
     "tested": 9,
     "matching_python": 9,
     "lean_file": "models/M15-fixed-lean-3.lean",
-    "grading_seconds": 0.29
+    "grading_seconds": 0.217
   },
   {
     "id": "M07-fixed-python-3",
@@ -587,7 +587,7 @@
     },
     "proof": "proofs/M06-buggy-lean-2.lean",
     "lean_file": "proofs/M06-buggy-lean-2.lean",
-    "grading_seconds": 0.38,
+    "grading_seconds": 0.253,
     "hit_rank": 1,
     "proposed_hit_rank": 1,
     "coverage_only_hit_rank": 1
@@ -627,7 +627,7 @@
     "tested": 4,
     "matching_python": 4,
     "lean_file": "models/M20-fixed-lean-3.lean",
-    "grading_seconds": 0.222
+    "grading_seconds": 0.179
   },
   {
     "id": "M20-buggy-lean-1",
@@ -669,7 +669,7 @@
     },
     "proof": "proofs/M20-buggy-lean-1.lean",
     "lean_file": "proofs/M20-buggy-lean-1.lean",
-    "grading_seconds": 0.342,
+    "grading_seconds": 0.258,
     "hit_rank": null,
     "proposed_hit_rank": 1,
     "coverage_only_hit_rank": null
@@ -689,7 +689,7 @@
     "tested": 9,
     "matching_python": 9,
     "lean_file": "models/M18-fixed-lean-3.lean",
-    "grading_seconds": 0.001
+    "grading_seconds": 0.0
   },
   {
     "id": "M02-buggy-python-3",
@@ -765,7 +765,7 @@
     },
     "proof": "proofs/M04-buggy-lean-1.lean",
     "lean_file": "proofs/M04-buggy-lean-1.lean",
-    "grading_seconds": 0.417,
+    "grading_seconds": 0.284,
     "hit_rank": 1,
     "proposed_hit_rank": 1,
     "coverage_only_hit_rank": null
@@ -799,7 +799,7 @@
     "tested": 9,
     "matching_python": 9,
     "lean_file": "models/M19-fixed-lean-1.lean",
-    "grading_seconds": 0.376
+    "grading_seconds": 0.271
   },
   {
     "id": "M18-fixed-lean-2",
@@ -895,7 +895,7 @@
     },
     "proof": "proofs/M07-buggy-lean-1.lean",
     "lean_file": "proofs/M07-buggy-lean-1.lean",
-    "grading_seconds": 0.354,
+    "grading_seconds": 0.256,
     "hit_rank": 1,
     "proposed_hit_rank": 1,
     "coverage_only_hit_rank": 2
@@ -929,7 +929,7 @@
     "tested": 6,
     "matching_python": 6,
     "lean_file": "models/M14-fixed-lean-2.lean",
-    "grading_seconds": 0.297
+    "grading_seconds": 0.223
   },
   {
     "id": "M10-buggy-python-1",
@@ -966,7 +966,7 @@
     "tested": 288,
     "matching_python": 288,
     "lean_file": "models/M03-fixed-lean-1.lean",
-    "grading_seconds": 12.197
+    "grading_seconds": 8.823
   },
   {
     "id": "M07-buggy-lean-2",
@@ -1064,7 +1064,7 @@
     "tested": 5,
     "matching_python": 5,
     "lean_file": "models/M09-fixed-lean-2.lean",
-    "grading_seconds": 0.243
+    "grading_seconds": 0.182
   },
   {
     "id": "M20-buggy-python-3",
@@ -1135,7 +1135,7 @@
     },
     "proof": "proofs/M02-buggy-lean-3.lean",
     "lean_file": "proofs/M02-buggy-lean-3.lean",
-    "grading_seconds": 2.314,
+    "grading_seconds": 1.653,
     "hit_rank": 1,
     "proposed_hit_rank": 1,
     "coverage_only_hit_rank": 5
@@ -1296,7 +1296,7 @@
     },
     "proof": "proofs/M11-buggy-lean-3.lean",
     "lean_file": "proofs/M11-buggy-lean-3.lean",
-    "grading_seconds": 0.469,
+    "grading_seconds": 0.318,
     "hit_rank": 1,
     "proposed_hit_rank": 1,
     "coverage_only_hit_rank": null
@@ -1350,7 +1350,7 @@
     "tested": 9,
     "matching_python": 9,
     "lean_file": "models/M12-fixed-lean-3.lean",
-    "grading_seconds": 0.37
+    "grading_seconds": 0.257
   },
   {
     "id": "M02-fixed-lean-3",
@@ -1367,7 +1367,7 @@
     "tested": 60,
     "matching_python": 60,
     "lean_file": "models/M02-fixed-lean-3.lean",
-    "grading_seconds": 2.057
+    "grading_seconds": 1.465
   },
   {
     "id": "M02-fixed-python-3",
@@ -1468,7 +1468,7 @@
     "tested": 5,
     "matching_python": 5,
     "lean_file": "models/M13-fixed-lean-3.lean",
-    "grading_seconds": 0.2
+    "grading_seconds": 0.133
   },
   {
     "id": "M18-fixed-python-3",
@@ -1574,7 +1574,7 @@
     "tested": 6,
     "matching_python": 6,
     "lean_file": "models/M04-fixed-lean-1.lean",
-    "grading_seconds": 0.272
+    "grading_seconds": 0.178
   },
   {
     "id": "M17-buggy-python-1",
@@ -1640,7 +1640,7 @@
     },
     "proof": "proofs/M17-buggy-lean-1.lean",
     "lean_file": "proofs/M17-buggy-lean-1.lean",
-    "grading_seconds": 0.404,
+    "grading_seconds": 0.283,
     "hit_rank": 1,
     "proposed_hit_rank": 1,
     "coverage_only_hit_rank": 4
@@ -1674,7 +1674,7 @@
     "tested": 81,
     "matching_python": 81,
     "lean_file": "models/M01-fixed-lean-1.lean",
-    "grading_seconds": 2.88
+    "grading_seconds": 2.128
   },
   {
     "id": "M11-fixed-lean-2",
@@ -1691,7 +1691,7 @@
     "tested": 9,
     "matching_python": 9,
     "lean_file": "models/M11-fixed-lean-2.lean",
-    "grading_seconds": 0.288
+    "grading_seconds": 0.2
   },
   {
     "id": "M16-buggy-lean-1",
@@ -1782,7 +1782,7 @@
     },
     "proof": "proofs/M16-buggy-lean-1.lean",
     "lean_file": "proofs/M16-buggy-lean-1.lean",
-    "grading_seconds": 0.349,
+    "grading_seconds": 0.249,
     "hit_rank": 1,
     "proposed_hit_rank": 1,
     "coverage_only_hit_rank": null
@@ -1891,7 +1891,7 @@
     },
     "proof": "proofs/M05-buggy-lean-3.lean",
     "lean_file": "proofs/M05-buggy-lean-3.lean",
-    "grading_seconds": 0.476,
+    "grading_seconds": 0.325,
     "hit_rank": 1,
     "proposed_hit_rank": 1,
     "coverage_only_hit_rank": null
@@ -1911,7 +1911,7 @@
     "tested": 16,
     "matching_python": 16,
     "lean_file": "models/M10-fixed-lean-2.lean",
-    "grading_seconds": 0.001
+    "grading_seconds": 0.0
   },
   {
     "id": "M06-fixed-lean-2",
@@ -1928,7 +1928,7 @@
     "tested": 4,
     "matching_python": 4,
     "lean_file": "models/M06-fixed-lean-2.lean",
-    "grading_seconds": 0.001
+    "grading_seconds": 0.0
   },
   {
     "id": "M01-fixed-python-3",
@@ -2183,7 +2183,7 @@
     },
     "proof": "proofs/M15-buggy-lean-2.lean",
     "lean_file": "proofs/M15-buggy-lean-2.lean",
-    "grading_seconds": 0.48,
+    "grading_seconds": 0.345,
     "hit_rank": 2,
     "proposed_hit_rank": 2,
     "coverage_only_hit_rank": null
@@ -2264,7 +2264,7 @@
     },
     "proof": "proofs/M10-buggy-lean-3.lean",
     "lean_file": "proofs/M10-buggy-lean-3.lean",
-    "grading_seconds": 0.725,
+    "grading_seconds": 0.503,
     "hit_rank": 1,
     "proposed_hit_rank": 1,
     "coverage_only_hit_rank": null
@@ -2307,7 +2307,7 @@
     },
     "proof": "proofs/M12-buggy-lean-1.lean",
     "lean_file": "proofs/M12-buggy-lean-1.lean",
-    "grading_seconds": 0.51,
+    "grading_seconds": 0.352,
     "hit_rank": 1,
     "proposed_hit_rank": 1,
     "coverage_only_hit_rank": 2
@@ -2447,7 +2447,7 @@
     },
     "proof": "proofs/M03-buggy-lean-1.lean",
     "lean_file": "proofs/M03-buggy-lean-1.lean",
-    "grading_seconds": 12.344,
+    "grading_seconds": 9.502,
     "hit_rank": 1,
     "proposed_hit_rank": 1,
     "coverage_only_hit_rank": 1
@@ -2748,7 +2748,7 @@
     },
     "proof": "proofs/M13-buggy-lean-2.lean",
     "lean_file": "proofs/M13-buggy-lean-2.lean",
-    "grading_seconds": 0.366,
+    "grading_seconds": 0.3,
     "hit_rank": 1,
     "proposed_hit_rank": 1,
     "coverage_only_hit_rank": 2
@@ -2986,7 +2986,7 @@
     "tested": 18,
     "matching_python": 18,
     "lean_file": "models/M08-fixed-lean-1.lean",
-    "grading_seconds": 0.675
+    "grading_seconds": 0.625
   },
   {
     "id": "M09-buggy-lean-3",
@@ -3488,7 +3488,7 @@
     },
     "proof": "proofs/M09-buggy-lean-1.lean",
     "lean_file": "proofs/M09-buggy-lean-1.lean",
-    "grading_seconds": 0.0,
+    "grading_seconds": 0.001,
     "hit_rank": 1,
     "proposed_hit_rank": 1,
     "coverage_only_hit_rank": 5
@@ -3583,7 +3583,7 @@
     "tested": 4,
     "matching_python": 4,
     "lean_file": "models/M07-fixed-lean-1.lean",
-    "grading_seconds": 0.196
+    "grading_seconds": 0.165
   },
   {
     "id": "M11-buggy-lean-1",
@@ -3799,7 +3799,7 @@
     },
     "proof": "proofs/M18-buggy-lean-3.lean",
     "lean_file": "proofs/M18-buggy-lean-3.lean",
-    "grading_seconds": 0.521,
+    "grading_seconds": 0.562,
     "hit_rank": 1,
     "proposed_hit_rank": 1,
     "coverage_only_hit_rank": 2
@@ -3833,7 +3833,7 @@
     "tested": 4,
     "matching_python": 4,
     "lean_file": "models/M16-fixed-lean-1.lean",
-    "grading_seconds": 0.224
+    "grading_seconds": 0.216
   },
   {
     "id": "M05-buggy-python-1",
@@ -3918,7 +3918,7 @@
     "tested": 9,
     "matching_python": 9,
     "lean_file": "models/M12-fixed-lean-2.lean",
-    "grading_seconds": 0.0
+    "grading_seconds": 0.001
   },
   {
     "id": "M16-buggy-lean-2",
@@ -4292,7 +4292,7 @@
     },
     "proof": "proofs/M03-buggy-lean-3.lean",
     "lean_file": "proofs/M03-buggy-lean-3.lean",
-    "grading_seconds": 0.0,
+    "grading_seconds": 0.001,
     "hit_rank": 1,
     "proposed_hit_rank": 1,
     "coverage_only_hit_rank": 1
@@ -4417,7 +4417,7 @@
     "tested": 6,
     "matching_python": 6,
     "lean_file": "models/M04-fixed-lean-3.lean",
-    "grading_seconds": 0.0
+    "grading_seconds": 0.001
   },
   {
     "id": "M10-buggy-python-2",
@@ -4454,7 +4454,7 @@
     "tested": 16,
     "matching_python": 16,
     "lean_file": "models/M10-fixed-lean-1.lean",
-    "grading_seconds": 0.0
+    "grading_seconds": 0.001
   },
   {
     "id": "M11-fixed-lean-3",
@@ -4471,7 +4471,7 @@
     "tested": 9,
     "matching_python": 9,
     "lean_file": "models/M11-fixed-lean-3.lean",
-    "grading_seconds": 0.0
+    "grading_seconds": 0.001
   },
   {
     "id": "M13-buggy-lean-3",
@@ -4510,7 +4510,7 @@
     },
     "proof": "proofs/M13-buggy-lean-3.lean",
     "lean_file": "proofs/M13-buggy-lean-3.lean",
-    "grading_seconds": 0.369,
+    "grading_seconds": 0.304,
     "hit_rank": 1,
     "proposed_hit_rank": 1,
     "coverage_only_hit_rank": 2
@@ -5326,7 +5326,7 @@
     "tested": 6,
     "matching_python": 6,
     "lean_file": "models/M04-fixed-lean-2.lean",
-    "grading_seconds": 0.266
+    "grading_seconds": 0.218
   },
   {
     "id": "M12-fixed-lean-1",
@@ -5343,7 +5343,7 @@
     "tested": 9,
     "matching_python": 9,
     "lean_file": "models/M12-fixed-lean-1.lean",
-    "grading_seconds": 0.0
+    "grading_seconds": 0.001
   },
   {
     "id": "M08-buggy-lean-3",
@@ -5387,7 +5387,7 @@
     },
     "proof": "proofs/M08-buggy-lean-3.lean",
     "lean_file": "proofs/M08-buggy-lean-3.lean",
-    "grading_seconds": 0.814,
+    "grading_seconds": 0.637,
     "hit_rank": 1,
     "proposed_hit_rank": 1,
     "coverage_only_hit_rank": 3

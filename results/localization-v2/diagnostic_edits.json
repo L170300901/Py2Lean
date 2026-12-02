@@ -1,0 +1,357 @@
+{
+  "cases": {
+    "M01": {
+      "top_lines": [
+        15,
+        33
+      ],
+      "inputs": 81,
+      "original_violations": 24,
+      "trials": []
+    },
+    "M02": {
+      "top_lines": [
+        10
+      ],
+      "inputs": 60,
+      "original_violations": 16,
+      "trials": [
+        {
+          "line": 10,
+          "before": "    if training and upper - lower > 1e-6:",
+          "after": "    if (training):",
+          "status": "clears_grid",
+          "repaired": 16,
+          "regressed": 0
+        },
+        {
+          "line": 10,
+          "before": "    if training and upper - lower > 1e-6:",
+          "after": "    if (upper - lower > 1e-06):",
+          "status": "remaining_violations",
+          "repaired": 0,
+          "regressed": 0
+        },
+        {
+          "line": 10,
+          "before": "    if training and upper - lower > 1e-6:",
+          "after": "    if training and (upper - lower >= 1e-06):",
+          "status": "remaining_violations",
+          "repaired": 0,
+          "regressed": 0
+        }
+      ]
+    },
+    "M03": {
+      "top_lines": [
+        1
+      ],
+      "inputs": 288,
+      "original_violations": 144,
+      "trials": []
+    },
+    "M04": {
+      "top_lines": [
+        3
+      ],
+      "inputs": 6,
+      "original_violations": 1,
+      "trials": [
+        {
+          "line": 3,
+          "before": "    if start_factor > 1.0 or start_factor < 0:",
+          "after": "    if (start_factor > 1.0):",
+          "status": "remaining_violations",
+          "repaired": 0,
+          "regressed": 1
+        },
+        {
+          "line": 3,
+          "before": "    if start_factor > 1.0 or start_factor < 0:",
+          "after": "    if (start_factor < 0):",
+          "status": "remaining_violations",
+          "repaired": 0,
+          "regressed": 1
+        },
+        {
+          "line": 3,
+          "before": "    if start_factor > 1.0 or start_factor < 0:",
+          "after": "    if (start_factor >= 1.0) or start_factor < 0:",
+          "status": "remaining_violations",
+          "repaired": 0,
+          "regressed": 1
+        },
+        {
+          "line": 3,
+          "before": "    if start_factor > 1.0 or start_factor < 0:",
+          "after": "    if start_factor > 1.0 or (start_factor <= 0):",
+          "status": "clears_grid",
+          "repaired": 1,
+          "regressed": 0
+        },
+        {
+          "line": 3,
+          "before": "    if start_factor > 1.0 or start_factor < 0:",
+          "after": "    if start_factor > 1.0 or start_factor < 0.0:",
+          "status": "remaining_violations",
+          "repaired": 0,
+          "regressed": 0
+        }
+      ]
+    },
+    "M05": {
+      "top_lines": [
+        59
+      ],
+      "inputs": 9,
+      "original_violations": 1,
+      "trials": []
+    },
+    "M06": {
+      "top_lines": [
+        63
+      ],
+      "inputs": 4,
+      "original_violations": 1,
+      "trials": []
+    },
+    "M07": {
+      "top_lines": [
+        2
+      ],
+      "inputs": 4,
+      "original_violations": 2,
+      "trials": [
+        {
+          "line": 2,
+          "before": "    return torch.where(self <= threshold, 0.0, grad_output)",
+          "after": "    return torch.where((self < threshold), 0.0, grad_output)",
+          "status": "remaining_violations",
+          "repaired": 0,
+          "regressed": 0
+        },
+        {
+          "line": 2,
+          "before": "    return torch.where(self <= threshold, 0.0, grad_output)",
+          "after": "    return torch.where(self <= threshold, 0, grad_output)",
+          "status": "clears_grid",
+          "repaired": 2,
+          "regressed": 0
+        }
+      ]
+    },
+    "M08": {
+      "top_lines": [
+        3
+      ],
+      "inputs": 18,
+      "original_violations": 6,
+      "trials": []
+    },
+    "M09": {
+      "top_lines": [
+        51
+      ],
+      "inputs": 5,
+      "original_violations": 2,
+      "trials": [
+        {
+          "line": 51,
+          "before": "        dims_a = list(range(-dims, 0))",
+          "after": "        dims_a = list(range(-dims, 0.0))",
+          "status": "replay_error",
+          "error": "TypeError"
+        }
+      ]
+    },
+    "M10": {
+      "top_lines": [
+        12
+      ],
+      "inputs": 16,
+      "original_violations": 12,
+      "trials": [
+        {
+          "line": 12,
+          "before": "    return x.new_empty(x.size(0), w.size(0), dtype=x.dtype)",
+          "after": "    return x.new_empty(x.size(0.0), w.size(0), dtype=x.dtype)",
+          "status": "replay_error",
+          "error": "TypeError"
+        },
+        {
+          "line": 12,
+          "before": "    return x.new_empty(x.size(0), w.size(0), dtype=x.dtype)",
+          "after": "    return x.new_empty(x.size(0), w.size(0.0), dtype=x.dtype)",
+          "status": "replay_error",
+          "error": "TypeError"
+        }
+      ]
+    },
+    "M11": {
+      "top_lines": [
+        21
+      ],
+      "inputs": 9,
+      "original_violations": 3,
+      "trials": []
+    },
+    "M12": {
+      "top_lines": [
+        2
+      ],
+      "inputs": 9,
+      "original_violations": 3,
+      "trials": [
+        {
+          "line": 2,
+          "before": "    return self.lower_bound <= value",
+          "after": "    return (self.lower_bound < value)",
+          "status": "clears_grid",
+          "repaired": 3,
+          "regressed": 0
+        }
+      ]
+    },
+    "M13": {
+      "top_lines": [
+        2
+      ],
+      "inputs": 5,
+      "original_violations": 2,
+      "trials": []
+    },
+    "M14": {
+      "top_lines": [
+        2,
+        3
+      ],
+      "inputs": 6,
+      "original_violations": 1,
+      "trials": []
+    },
+    "M15": {
+      "top_lines": [
+        5
+      ],
+      "inputs": 9,
+      "original_violations": 4,
+      "trials": [
+        {
+          "line": 5,
+          "before": "    if self.probs.dim() == 1 or self.probs.size(0) == 1:",
+          "after": "    if (self.probs.dim() == 1):",
+          "status": "clears_grid",
+          "repaired": 4,
+          "regressed": 0
+        },
+        {
+          "line": 5,
+          "before": "    if self.probs.dim() == 1 or self.probs.size(0) == 1:",
+          "after": "    if (self.probs.size(0) == 1):",
+          "status": "remaining_violations",
+          "repaired": 0,
+          "regressed": 0
+        },
+        {
+          "line": 5,
+          "before": "    if self.probs.dim() == 1 or self.probs.size(0) == 1:",
+          "after": "    if self.probs.dim() == 1 or self.probs.size(0.0) == 1:",
+          "status": "replay_error",
+          "error": "TypeError"
+        }
+      ]
+    },
+    "M16": {
+      "top_lines": [
+        45
+      ],
+      "inputs": 4,
+      "original_violations": 2,
+      "trials": []
+    },
+    "M17": {
+      "top_lines": [
+        7
+      ],
+      "inputs": 6,
+      "original_violations": 3,
+      "trials": []
+    },
+    "M18": {
+      "top_lines": [
+        10
+      ],
+      "inputs": 9,
+      "original_violations": 4,
+      "trials": [
+        {
+          "line": 10,
+          "before": "        return torch.linalg.cholesky_ex(value).info.eq(0).unsqueeze(0)",
+          "after": "        return torch.linalg.cholesky_ex(value).info.eq(0).unsqueeze(0.0)",
+          "status": "replay_error",
+          "error": "TypeError"
+        },
+        {
+          "line": 10,
+          "before": "        return torch.linalg.cholesky_ex(value).info.eq(0).unsqueeze(0)",
+          "after": "        return torch.linalg.cholesky_ex(value).info.eq(0.0).unsqueeze(0)",
+          "status": "remaining_violations",
+          "repaired": 0,
+          "regressed": 0
+        }
+      ]
+    },
+    "M19": {
+      "top_lines": [
+        4
+      ],
+      "inputs": 9,
+      "original_violations": 2,
+      "trials": [
+        {
+          "line": 4,
+          "before": "    return torch.where((self <= min_val) | (self >= max_val), 0.0, grad_output)",
+          "after": "    return torch.where((self <= min_val) | (self >= max_val), 0, grad_output)",
+          "status": "remaining_violations",
+          "repaired": 0,
+          "regressed": 0
+        },
+        {
+          "line": 4,
+          "before": "    return torch.where((self <= min_val) | (self >= max_val), 0.0, grad_output)",
+          "after": "    return torch.where(((self < min_val)) | (self >= max_val), 0.0, grad_output)",
+          "status": "remaining_violations",
+          "repaired": 0,
+          "regressed": 0
+        },
+        {
+          "line": 4,
+          "before": "    return torch.where((self <= min_val) | (self >= max_val), 0.0, grad_output)",
+          "after": "    return torch.where((self <= min_val) | ((self > max_val)), 0.0, grad_output)",
+          "status": "clears_grid",
+          "repaired": 2,
+          "regressed": 0
+        }
+      ]
+    },
+    "M20": {
+      "top_lines": [
+        10
+      ],
+      "inputs": 4,
+      "original_violations": 2,
+      "trials": [
+        {
+          "line": 10,
+          "before": "    def __init__(self, exponent, cache_size=0):",
+          "after": "    def __init__(self, exponent, cache_size=0.0):",
+          "status": "remaining_violations",
+          "repaired": 0,
+          "regressed": 0
+        }
+      ]
+    }
+  },
+  "cases_with_candidates": 10,
+  "cases_with_clearing_edit": 6
+}
