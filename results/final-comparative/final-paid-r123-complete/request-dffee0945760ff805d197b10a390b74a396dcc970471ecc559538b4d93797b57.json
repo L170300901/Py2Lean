@@ -1,0 +1,51 @@
+{
+  "key": "M07-fixed-python-3",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: integral above\nScope: Return 1 if the output dtype equals the incoming gradient dtype, else 0. integral=1 uses int64 and integral=0 uses float32, with input and gradient of matching type, incoming gradient 2, threshold 0. above=0 uses input 0, above=1 uses input 1.\nRequirement: Return zero below or at the threshold and the upstream gradient above it, in the original gradient dtype.\nExpected scalar observation: 1\nAPI description:\nThresholds each element of the input Tensor.\n\nThreshold is defined as:\n\n.. math::\n    y =\n    \\begin{cases}\n    x, &\\text{ if } x > \\text{threshold} \\\\\n    \\text{value}, &\\text{ otherwise }\n    \\end{cases}\nNumbered Python:\n1  def threshold_backward(grad_output: Tensor, self: Tensor, threshold: float):\n2      return torch.where(self <= threshold, 0, grad_output)",
+  "status": "received",
+  "reserved_usd": "0.068229",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1188,
+      "total_input_tokens": 340,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 340
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 71,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 71
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 777,
+      "initial_input_tokens": 340
+    },
+    "created": "2026-12-02T02:45:31Z",
+    "updated": "2026-12-02T02:45:31Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [],\n  \"reason\": \"torch.where(self <= threshold, 0, grad_output) returns 0 when self <= threshold and grad_output otherwise, and PyTorch scalar type promotion preserves both float32 and int64 dtypes of grad_output.\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.01374"
+}

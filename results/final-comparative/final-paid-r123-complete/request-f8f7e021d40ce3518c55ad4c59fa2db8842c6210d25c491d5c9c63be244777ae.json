@@ -1,0 +1,51 @@
+{
+  "key": "M20-fixed-lean-2",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Also return 'expr', a single Lean 4 expression for the OBSERVED behavior of the provided code on this scope, retaining any errors. The frozen expected expression is separate. Use only the named Rat inputs, integers, arithmetic, comparisons, ∧, ∨ and if/then/else. Use 1/1000000 for 1e-6. No definitions, tactics, casts or Markdown. \nInputs in order: exponent\nScope: Positive real inputs and scalar exponent in {-3,-1,1,3}. Observe the declared sign of the transform as an integer.\nRequirement: Raising a positive value to a negative exponent is decreasing and raising it to a positive exponent is increasing.\nExpected scalar observation: if exponent > 0 then 1 else -1\nAPI description:\nTransform via the mapping :math:`y = x^{\\text{exponent}}`.\nNumbered Python:\n1  class PowerTransform(Transform):\n2      r\"\"\"\n3      Transform via the mapping :math:`y = x^{\\text{exponent}}`.\n4      \"\"\"\n5      domain = constraints.positive\n6      codomain = constraints.positive\n7      bijective = True\n8  \n9      def __init__(self, exponent, cache_size=0):\n10          super().__init__(cache_size=cache_size)\n11          (self.exponent,) = broadcast_all(exponent)\n12  \n13      def with_cache(self, cache_size=1):\n14          if self._cache_size == cache_size:\n15              return self\n16          return PowerTransform(self.exponent, cache_size=cache_size)\n17  \n18      @lazy_property\n19      def sign(self):\n20          return self.exponent.sign()\n21  \n22      def __eq__(self, other):\n23          if not isinstance(other, PowerTransform):\n24              return False\n25          return self.exponent.eq(other.exponent).all().item()\n26  \n27      def _call(self, x):\n28          return x.pow(self.exponent)\n29  \n30      def _inverse(self, y):\n31          return y.pow(1 / self.exponent)\n32  \n33      def log_abs_det_jacobian(self, x, y):\n34          return (self.exponent * y / x).abs().log()\n35  \n36      def forward_shape(self, shape):\n37          return torch.broadcast_shapes(shape, getattr(self.exponent, \"shape\", ()))\n38  \n39      def inverse_shape(self, shape):\n40          return torch.broadcast_shapes(shape, getattr(self.exponent, \"shape\", ()))",
+  "status": "received",
+  "reserved_usd": "0.072051",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1471,
+      "total_input_tokens": 740,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 740
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 86,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 86
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 645,
+      "initial_input_tokens": 740
+    },
+    "created": "2026-12-02T02:22:58Z",
+    "updated": "2026-12-02T02:22:58Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"lines\": [],\n  \"reason\": \"PowerTransform.sign returns self.exponent.sign(), which evaluates to 1 for positive exponents and -1 for negative exponents, matching the requirement on {-3, -1, 1, 3}.\",\n  \"expr\": \"if exponent > 0 then 1 else if exponent < 0 then -1 else 0\"\n}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.013185"
+}

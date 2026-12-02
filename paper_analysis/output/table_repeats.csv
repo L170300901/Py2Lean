@@ -1,0 +1,5 @@
+method,repeat1,repeat2,repeat3,mean,sample_sd
+Gemini,95.0,95.0,95.0,95.0,0.0
+Execution,95.0,95.0,95.0,95.0,0.0
+Symbolic,95.0,95.0,95.0,95.0,0.0
+Proposed,95.0,95.0,95.0,95.0,0.0

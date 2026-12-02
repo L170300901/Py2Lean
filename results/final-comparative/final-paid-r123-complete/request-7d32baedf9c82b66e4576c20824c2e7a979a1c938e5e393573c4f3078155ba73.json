@@ -1,0 +1,51 @@
+{
+  "key": "M11-fixed-python-2",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: x grad\nScope: A one-element float32 vector [x], x in {-1,0,1}, p=2, dim=0, keepdim=True. The saved output is [abs(x)] and the upstream gradient is [grad], grad in {-1,0,1}. Return 1 if the resulting gradient is finite, otherwise 0.\nRequirement: The norm uses the zero subgradient at the origin and has a finite derivative on every other input in this grid.\nExpected scalar observation: 1\nAPI description:\nlinalg.vector_norm(x, ord=2, dim=None, keepdim=False, *, dtype=None, out=None) -> Tensor\n\nComputes a vector norm.\n\nIf :attr:`x` is complex valued, it computes the norm of :attr:`x`\\ `.abs()`\n\nSupports input of float, double, cfloat and cdouble dtypes.\n\nThis function does not necessarily treat multidimensional :attr:`x` as a batch of\nvectors, instead:\n\n- If :attr:`dim`\\ `= None`, :attr:`x` will be flattened before the norm is computed.\n- If :attr:`dim` is an `int` or a `tuple`, the norm will be computed over these dimensions\n  and the other dimensions will be treated as batch dimensions.\n\nThis behavior is for consistency with :func:`torch.linalg.norm`.\n\n:attr:`ord` defines the vector norm that is computed. The following norms are supported:\n\n======================   ===============================\n:attr:`ord`              vector norm\n======================   ===============================\n`2` (default)            `2`-norm (see below)\n`inf`                    `max(abs(x))`\n`-inf`                   `min(abs(x))`\n`0`                      `sum(x != 0)`\nother `int` or `float`   `sum(abs(x)^{ord})^{(1 / ord)}`\n======================   ===============================\n\nwhere `inf` refers to `float('inf')`, NumPy's `inf` object, or any equivalent object.\n\n:attr:`dtype` may be used to perform the computation in a more precise dtype.\nIt is semantically equivalent to calling ``linalg.vector_norm(x.to(dtype))``\nbut it is faster in some cases.\n\n.. seealso::\n\n        :func:`torch.linalg.matrix_norm` computes a matrix norm.\nNumbered Python:\n1  def backward(ctx, grad_output):\n2      input, output = ctx.saved_variables\n3      if ctx.dim is not None and ctx.keepdim is False and input.dim() != 1:\n4          grad_output = grad_output.unsqueeze(ctx.dim)\n5          output = output.unsqueeze(ctx.dim)\n6  \n7      if ctx.p == 2:\n8          grad_input = input.mul(grad_output).div(output)\n9      else:\n10          input_pow = input.abs().pow(ctx.p - 2)\n11          output_pow = output.pow(ctx.p - 1)\n12          grad_input = input.mul(input_pow).mul(grad_output).div(output_pow)\n13  \n14      # Special case at 0 where we return a subgradient containing 0\n15      grad_input.masked_fill_(output == 0, 0)\n16  \n17      return grad_input, None, None, None",
+  "status": "received",
+  "reserved_usd": "0.073821",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1811,
+      "total_input_tokens": 890,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 890
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 88,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 88
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 833,
+      "initial_input_tokens": 890
+    },
+    "created": "2026-12-02T02:24:38Z",
+    "updated": "2026-12-02T02:24:38Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [],\n  \"reason\": \"For p=2 on the given domain, line 8 computes finite gradients for x in {-1, 1} and NaN for x=0, which line 15 replaces with 0 via masked_fill_(output == 0, 0), yielding the zero subgradient at the origin and finite gradients everywhere.\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.016485"
+}

@@ -1,0 +1,51 @@
+{
+  "key": "M07-fixed-python-2",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: integral above\nScope: Return 1 if the output dtype equals the incoming gradient dtype, else 0. integral=1 uses int64 and integral=0 uses float32, with input and gradient of matching type, incoming gradient 2, threshold 0. above=0 uses input 0, above=1 uses input 1.\nRequirement: Return zero below or at the threshold and the upstream gradient above it, in the original gradient dtype.\nExpected scalar observation: 1\nAPI description:\nThresholds each element of the input Tensor.\n\nThreshold is defined as:\n\n.. math::\n    y =\n    \\begin{cases}\n    x, &\\text{ if } x > \\text{threshold} \\\\\n    \\text{value}, &\\text{ otherwise }\n    \\end{cases}\nNumbered Python:\n1  def threshold_backward(grad_output: Tensor, self: Tensor, threshold: float):\n2      return torch.where(self <= threshold, 0, grad_output)",
+  "status": "received",
+  "reserved_usd": "0.068229",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1413,
+      "total_input_tokens": 340,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 340
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 71,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 71
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 1002,
+      "initial_input_tokens": 340
+    },
+    "created": "2026-12-02T02:41:28Z",
+    "updated": "2026-12-02T02:41:28Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [],\n  \"reason\": \"torch.where(self <= threshold, 0, grad_output) returns 0 at or below the threshold and grad_output above it, preserving both float32 and int64 dtypes under PyTorch scalar-tensor type promotion.\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.017115"
+}

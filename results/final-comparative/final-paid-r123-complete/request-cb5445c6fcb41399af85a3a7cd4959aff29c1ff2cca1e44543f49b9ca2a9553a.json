@@ -1,0 +1,51 @@
+{
+  "key": "M04-fixed-python-2",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: start\nScope: Model only constructor validation. Input start is the start_factor; end_factor=1 and total_iters=5. Return 1 for accepted, 0 for the documented parameter error. Base scheduler bookkeeping is outside the slice.\nRequirement: Initialization succeeds exactly when the start factor is greater than zero.\nExpected scalar observation: if 0 < start ∧ start ≤ 1 then 1 else 0\nAPI description:\nDecays the learning rate of each parameter group by linearly changing small multiplicative factor.\n\nThe multiplication is done until the number of epoch reaches a pre-defined milestone: total_iters.\nNotice that such decay can happen simultaneously with other changes to the learning rate\nfrom outside this scheduler. When last_epoch=-1, sets initial lr as lr.\nNumbered Python:\n1  def __init__(self, optimizer, start_factor=1.0 / 3, end_factor=1.0, total_iters=5, last_epoch=-1,\n2               verbose=False):\n3      if start_factor > 1.0 or start_factor <= 0:\n4          raise ValueError('Starting multiplicative factor expected to be greater than 0 and less or equal to 1.')\n5  \n6      if end_factor > 1.0 or end_factor < 0:\n7          raise ValueError('Ending multiplicative factor expected to be between 0 and 1.')\n8  \n9      self.start_factor = start_factor\n10      self.end_factor = end_factor\n11      self.total_iters = total_iters\n12      super(LinearLR, self).__init__(optimizer, last_epoch, verbose)",
+  "status": "received",
+  "reserved_usd": "0.070071",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1178,
+      "total_input_tokens": 490,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 490
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 61,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 61
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 627,
+      "initial_input_tokens": 490
+    },
+    "created": "2026-12-02T02:43:06Z",
+    "updated": "2026-12-02T02:43:06Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [],\n  \"reason\": \"Line 3 rejects start_factor <= 0 or start_factor > 1.0 with ValueError, so initialization succeeds exactly when 0 < start <= 1, matching the expected observation.\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.01179"
+}

@@ -1,0 +1,51 @@
+{
+  "key": "M14-fixed-python-3",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: negative magnitude\nScope: Build float32 x with sign flag negative in {0,1} and magnitude in {0,1/2,1}, preserving negative zero. Return the sign bit of the result, 1 for a negative sign and 0 otherwise.\nRequirement: Fractional part follows x minus trunc(x) in float32. On signed zero and integral inputs this gives positive zero.\nExpected scalar observation: if negative = 1 ∧ magnitude > 0 ∧ magnitude < 1 then 1 else 0\nAPI description:\nfrac(input, *, out=None) -> Tensor\n\nComputes the fractional portion of each element in :attr:`input`.\n\n.. math::\n    \\text{out}_{i} = \\text{input}_{i} - \\left\\lfloor |\\text{input}_{i}| \\right\\rfloor * \\operatorname{sgn}(\\text{input}_{i})\n\nExample::\n\n    >>> torch.frac(torch.tensor([1, 2.5, -3.2]))\n    tensor([ 0.0000,  0.5000, -0.2000])\nNumbered Python:\n1  def frac(x: TensorLikeType) -> TensorLikeType:\n2      return torch.sub(x, torch.trunc(x))",
+  "status": "received",
+  "reserved_usd": "0.068511",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1487,
+      "total_input_tokens": 404,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 404
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 104,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 104
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 979,
+      "initial_input_tokens": 404
+    },
+    "created": "2026-12-02T02:46:16Z",
+    "updated": "2026-12-02T02:46:16Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [],\n  \"reason\": \"torch.sub(x, torch.trunc(x)) directly computes x - trunc(x) in float32; under IEEE 754 round-to-nearest-even, signed zero and integral inputs yield +0.0 (sign bit 0), while negative fractional inputs like -0.5 yield -0.5 (sign bit 1), matching the requirement on the entire domain.\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.017457"
+}

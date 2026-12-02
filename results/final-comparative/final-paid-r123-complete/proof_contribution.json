@@ -1,0 +1,3600 @@
+{
+  "pairs": [
+    {
+      "dataset": "historical",
+      "case": "M17",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M09",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        51,
+        52,
+        53,
+        1,
+        45
+      ],
+      "proposed_rank": [
+        51,
+        52,
+        53,
+        1,
+        45
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M01",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        15,
+        33,
+        17,
+        34,
+        1
+      ],
+      "proposed_rank": [
+        15,
+        33,
+        17,
+        34,
+        1
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M10",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M18",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M19",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        4,
+        1
+      ],
+      "proposed_rank": [
+        4,
+        1
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M06",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M05",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M14",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        2,
+        3,
+        1
+      ],
+      "proposed_rank": [
+        2,
+        3,
+        1
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M15",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        6,
+        5,
+        1,
+        2,
+        3
+      ],
+      "proposed_rank": [
+        6,
+        5,
+        1,
+        2,
+        3
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M15",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M06",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        63,
+        55,
+        1,
+        16,
+        19
+      ],
+      "proposed_rank": [
+        63,
+        55,
+        1,
+        16,
+        19
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M20",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M20",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        8,
+        10,
+        11,
+        12
+      ],
+      "proposed_rank": [
+        8,
+        10,
+        11,
+        12
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M18",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M04",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        3,
+        6,
+        9,
+        10,
+        11
+      ],
+      "proposed_rank": [
+        3,
+        6,
+        9,
+        10,
+        11
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M19",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M18",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M15",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M07",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        2,
+        1
+      ],
+      "proposed_rank": [
+        2,
+        1
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M14",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M03",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M07",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        2,
+        1
+      ],
+      "proposed_rank": [
+        2,
+        1
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M09",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M02",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        10,
+        13,
+        14,
+        15,
+        1
+      ],
+      "proposed_rank": [
+        10,
+        13,
+        14,
+        15,
+        1
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M04",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        3,
+        6,
+        9,
+        10,
+        11
+      ],
+      "proposed_rank": [
+        3,
+        6,
+        9,
+        10,
+        11
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M11",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        21,
+        1,
+        2,
+        12,
+        14
+      ],
+      "proposed_rank": [
+        21,
+        1,
+        2,
+        12,
+        14
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M20",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M09",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M12",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M02",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M13",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M05",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "generation_incomplete",
+      "proposed_status": "generation_incomplete",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M04",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M17",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        7,
+        1,
+        2,
+        6
+      ],
+      "proposed_rank": [
+        7,
+        1,
+        2,
+        6
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M01",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M11",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M16",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        45,
+        10,
+        9,
+        1,
+        11
+      ],
+      "proposed_rank": [
+        45,
+        10,
+        9,
+        1,
+        11
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M05",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        16,
+        59,
+        57,
+        62,
+        1
+      ],
+      "proposed_rank": [
+        16,
+        59,
+        57,
+        62,
+        1
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M10",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M06",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M03",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M13",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M15",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        6,
+        5,
+        1,
+        2,
+        3
+      ],
+      "proposed_rank": [
+        6,
+        5,
+        1,
+        2,
+        3
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M19",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M10",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "proposed_rank": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M12",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        2,
+        1
+      ],
+      "proposed_rank": [
+        2,
+        1
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M07",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        2,
+        1
+      ],
+      "proposed_rank": [
+        2,
+        1
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M17",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M03",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        1,
+        2,
+        4,
+        7,
+        8
+      ],
+      "proposed_rank": [
+        1,
+        2,
+        4,
+        7,
+        8
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M01",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        15,
+        33,
+        17,
+        16,
+        34
+      ],
+      "proposed_rank": [
+        15,
+        33,
+        17,
+        16,
+        34
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M14",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        2,
+        3,
+        1
+      ],
+      "proposed_rank": [
+        2,
+        3,
+        1
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M13",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        2,
+        1
+      ],
+      "proposed_rank": [
+        2,
+        1
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M19",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        4,
+        1
+      ],
+      "proposed_rank": [
+        4,
+        1
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M02",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M20",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        8,
+        10,
+        11,
+        12
+      ],
+      "proposed_rank": [
+        8,
+        10,
+        11,
+        12
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M08",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M09",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        51,
+        52,
+        53,
+        1,
+        45
+      ],
+      "proposed_rank": [
+        51,
+        52,
+        53,
+        1,
+        45
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M03",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M10",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "proposed_rank": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M19",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        4,
+        1
+      ],
+      "proposed_rank": [
+        4,
+        1
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M16",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        45,
+        10,
+        9,
+        1,
+        11
+      ],
+      "proposed_rank": [
+        45,
+        10,
+        9,
+        1,
+        11
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M08",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M05",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M09",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        51,
+        52,
+        53,
+        1,
+        45
+      ],
+      "proposed_rank": [
+        51,
+        52,
+        53,
+        1,
+        45
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M01",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M11",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        21,
+        20,
+        1,
+        2,
+        12
+      ],
+      "proposed_rank": [
+        21,
+        20,
+        1,
+        2,
+        12
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M07",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M11",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        21,
+        1,
+        2,
+        12,
+        14
+      ],
+      "proposed_rank": [
+        21,
+        1,
+        2,
+        12,
+        14
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M10",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "proposed_rank": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M18",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        10,
+        7
+      ],
+      "proposed_rank": [
+        10,
+        7
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M16",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M12",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M16",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        45,
+        10,
+        9,
+        1,
+        11
+      ],
+      "proposed_rank": [
+        45,
+        10,
+        9,
+        1,
+        11
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M06",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        63,
+        55,
+        1,
+        16,
+        19
+      ],
+      "proposed_rank": [
+        63,
+        55,
+        1,
+        16,
+        19
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M17",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M03",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        1,
+        2,
+        4,
+        7,
+        8
+      ],
+      "proposed_rank": [
+        1,
+        2,
+        4,
+        7,
+        8
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M15",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M03",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        1,
+        2,
+        4,
+        7,
+        8
+      ],
+      "proposed_rank": [
+        1,
+        2,
+        4,
+        7,
+        8
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M02",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        10,
+        13,
+        14,
+        15,
+        1
+      ],
+      "proposed_rank": [
+        10,
+        13,
+        14,
+        15,
+        1
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M08",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M04",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M10",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M11",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M13",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        2,
+        1
+      ],
+      "proposed_rank": [
+        2,
+        1
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M20",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M12",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        2,
+        1
+      ],
+      "proposed_rank": [
+        2,
+        1
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M02",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M17",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        7,
+        1,
+        2,
+        6
+      ],
+      "proposed_rank": [
+        7,
+        1,
+        2,
+        6
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M01",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        15,
+        33,
+        17,
+        16,
+        34
+      ],
+      "proposed_rank": [
+        15,
+        33,
+        17,
+        16,
+        34
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M13",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M05",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        16,
+        59,
+        57,
+        58,
+        62
+      ],
+      "proposed_rank": [
+        16,
+        59,
+        57,
+        58,
+        62
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M13",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        2,
+        1
+      ],
+      "proposed_rank": [
+        2,
+        1
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M07",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M16",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M14",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        2,
+        3,
+        1
+      ],
+      "proposed_rank": [
+        2,
+        3,
+        1
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M20",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        8,
+        10,
+        11,
+        12
+      ],
+      "proposed_rank": [
+        8,
+        10,
+        11,
+        12
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M19",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M02",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        10,
+        13,
+        14,
+        15,
+        1
+      ],
+      "proposed_rank": [
+        10,
+        13,
+        14,
+        15,
+        1
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M06",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        63,
+        55,
+        1,
+        16,
+        19
+      ],
+      "proposed_rank": [
+        63,
+        55,
+        1,
+        16,
+        19
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M04",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M12",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M08",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        3,
+        1,
+        2
+      ],
+      "proposed_rank": [
+        3,
+        1,
+        2
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M08",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        3,
+        1,
+        2
+      ],
+      "proposed_rank": [
+        3,
+        1,
+        2
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M17",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        7,
+        1,
+        2,
+        6
+      ],
+      "proposed_rank": [
+        7,
+        1,
+        2,
+        6
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M04",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        3,
+        6,
+        9,
+        10,
+        11
+      ],
+      "proposed_rank": [
+        3,
+        6,
+        9,
+        10,
+        11
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M15",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        6,
+        5,
+        1,
+        2,
+        3
+      ],
+      "proposed_rank": [
+        6,
+        5,
+        1,
+        2,
+        3
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M07",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M18",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        10,
+        7
+      ],
+      "proposed_rank": [
+        10,
+        7
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M11",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M14",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M08",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        3,
+        1,
+        2
+      ],
+      "proposed_rank": [
+        3,
+        1,
+        2
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M05",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        16,
+        59,
+        57,
+        62,
+        1
+      ],
+      "proposed_rank": [
+        16,
+        59,
+        57,
+        62,
+        1
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M18",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        10,
+        7
+      ],
+      "proposed_rank": [
+        10,
+        7
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M06",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M09",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M14",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M12",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "evaluated",
+      "proposed_status": "evaluated",
+      "symbolic_rank": [
+        2,
+        1
+      ],
+      "proposed_rank": [
+        2,
+        1
+      ],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M01",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "historical",
+      "case": "M16",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_01_buggy",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_01_buggy",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_01_buggy",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_01_fixed",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_01_fixed",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_01_fixed",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_02_buggy",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_02_buggy",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_02_buggy",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_02_fixed",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_02_fixed",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_02_fixed",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_03_buggy",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_03_buggy",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_03_buggy",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_03_fixed",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_03_fixed",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_03_fixed",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_04_buggy",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_04_buggy",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_04_buggy",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_04_fixed",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_04_fixed",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_04_fixed",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_05_buggy",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_05_buggy",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_05_buggy",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_05_fixed",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_05_fixed",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L1_05_fixed",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_01_buggy",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_01_buggy",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_01_buggy",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_01_fixed",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_01_fixed",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_01_fixed",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_02_buggy",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_02_buggy",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_02_buggy",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_02_fixed",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_02_fixed",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_02_fixed",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_03_buggy",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_03_buggy",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_03_buggy",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_03_fixed",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_03_fixed",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_03_fixed",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_04_buggy",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_04_buggy",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_04_buggy",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_04_fixed",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_04_fixed",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_04_fixed",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_05_buggy",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_05_buggy",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_05_buggy",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "violation_observed",
+      "proposed_status": "violation_observed",
+      "symbolic_rank": [
+        2
+      ],
+      "proposed_rank": [
+        2
+      ],
+      "changed": false,
+      "proved": false
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_05_fixed",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_05_fixed",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L2_05_fixed",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "no_observed_violation",
+      "proposed_status": "no_observed_violation",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": true
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_01_buggy",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_01_buggy",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_01_buggy",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_01_fixed",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_01_fixed",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_01_fixed",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_02_buggy",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_02_buggy",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_02_buggy",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_02_fixed",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_02_fixed",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_02_fixed",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_03_buggy",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_03_buggy",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_03_buggy",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_03_fixed",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_03_fixed",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_03_fixed",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_04_buggy",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_04_buggy",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_04_buggy",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_04_fixed",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_04_fixed",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_04_fixed",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_05_buggy",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_05_buggy",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_05_buggy",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_05_fixed",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_05_fixed",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L3_05_fixed",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_01_buggy",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_01_buggy",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_01_buggy",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_01_fixed",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_01_fixed",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_01_fixed",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_02_buggy",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_02_buggy",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_02_buggy",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_02_fixed",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_02_fixed",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_02_fixed",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_03_buggy",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_03_buggy",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_03_buggy",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_03_fixed",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_03_fixed",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_03_fixed",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_04_buggy",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_04_buggy",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_04_buggy",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_04_fixed",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_04_fixed",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_04_fixed",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_05_buggy",
+      "repeat": 1,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_05_buggy",
+      "repeat": 2,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_05_buggy",
+      "repeat": 3,
+      "version": "buggy",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_05_fixed",
+      "repeat": 1,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_05_fixed",
+      "repeat": 2,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    },
+    {
+      "dataset": "controlled",
+      "case": "cases/controlled/L4_05_fixed",
+      "repeat": 3,
+      "version": "fixed",
+      "symbolic_status": "unsupported",
+      "proposed_status": "unsupported",
+      "symbolic_rank": [],
+      "proposed_rank": [],
+      "changed": false,
+      "proved": null
+    }
+  ],
+  "controlled_fixed_proved": 30,
+  "historical_note": "V6.2 proves mutation models only; original fixed model proof not run here. Historical Symbolic shares Lean evaluation, not proof."
+}

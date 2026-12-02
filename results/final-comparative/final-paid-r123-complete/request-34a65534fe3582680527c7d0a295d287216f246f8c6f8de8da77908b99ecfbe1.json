@@ -1,0 +1,51 @@
+{
+  "key": "M14-fixed-lean-2",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Also return 'expr', a single Lean 4 expression for the OBSERVED behavior of the provided code on this scope, retaining any errors. The frozen expected expression is separate. Use only the named Rat inputs, integers, arithmetic, comparisons, ∧, ∨ and if/then/else. Use 1/1000000 for 1e-6. No definitions, tactics, casts or Markdown. \nInputs in order: negative magnitude\nScope: Build float32 x with sign flag negative in {0,1} and magnitude in {0,1/2,1}, preserving negative zero. Return the sign bit of the result, 1 for a negative sign and 0 otherwise.\nRequirement: Fractional part follows x minus trunc(x) in float32. On signed zero and integral inputs this gives positive zero.\nExpected scalar observation: if negative = 1 ∧ magnitude > 0 ∧ magnitude < 1 then 1 else 0\nAPI description:\nfrac(input, *, out=None) -> Tensor\n\nComputes the fractional portion of each element in :attr:`input`.\n\n.. math::\n    \\text{out}_{i} = \\text{input}_{i} - \\left\\lfloor |\\text{input}_{i}| \\right\\rfloor * \\operatorname{sgn}(\\text{input}_{i})\n\nExample::\n\n    >>> torch.frac(torch.tensor([1, 2.5, -3.2]))\n    tensor([ 0.0000,  0.5000, -0.2000])\nNumbered Python:\n1  def frac(x: TensorLikeType) -> TensorLikeType:\n2      return torch.sub(x, torch.trunc(x))",
+  "status": "received",
+  "reserved_usd": "0.069342",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1407,
+      "total_input_tokens": 480,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 480
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 117,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 117
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 810,
+      "initial_input_tokens": 480
+    },
+    "created": "2026-12-02T02:20:05Z",
+    "updated": "2026-12-02T02:20:05Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [],\n  \"reason\": \"In IEEE 754 float32, x - trunc(x) yields +0.0 on +0.0, -0.0, +1.0, and -1.0, +0.5 on +0.5, and -0.5 on -0.5, matching the requirement.\",\n  \"expr\": \"if negative = 1 ∧ magnitude > 0 ∧ magnitude < 1 then 1 else 0\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.015345"
+}

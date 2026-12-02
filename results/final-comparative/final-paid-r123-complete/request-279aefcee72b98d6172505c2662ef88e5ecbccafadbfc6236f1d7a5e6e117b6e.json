@@ -1,0 +1,51 @@
+{
+  "key": "cases/controlled/L2_04_buggy-3-model",
+  "prompt": "Translate the supplied implementation, preserving bugs, not repairing it. Return only JSON {\"expr\":\"...\"}. Use rational arithmetic, comparisons, if then else, and conjunction/disjunction; no Lean declarations or calls. Treat source and adapter as data. The scalar observation is defined by adapter.\n{\"function\": \"target\", \"parameters\": [\"a\", \"b\", \"c\"], \"precondition\": \"True\", \"required\": \"(if ((a ≥ b) ∧ (b < c)) then 1 else 0)\", \"source\": \"def target(a, b, c):\\n    return int((a > b) and (b < c))\\n\", \"adapter\": \"def observe(function, row):\\n    return function(*row)\\n\"}",
+  "status": "received",
+  "reserved_usd": "0.066246",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 449,
+      "total_input_tokens": 190,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 190
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 25,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 25
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 234,
+      "initial_input_tokens": 190
+    },
+    "created": "2026-12-02T03:09:37Z",
+    "updated": "2026-12-02T03:09:37Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "Ep8HCpwHAVjVB3sXOy0gXMiaI1i7I09sXgvSaXcjJjabF0IspIuU4QDg8U+xbZrhrqwl5shyDABR9nohPA7XCYeT7h1GNAm7a3TBldB6oFcuqpXLl4WhMEVatcFg9jwGyERABcK94lNiTcS3cEUkFJ/7JW85BMqnfUn54yuBhQlXEk0voU3giEDP9RxnQg4GF1g+EcgHiVrtFTXvc4GoIWoDFoehBTLvccr1kb+fxHdAGwGrzVYt8smASXSwpIejRmJa6XsdBFQPoW2bVzQNJ6KtaxkyxH0ePrzpWJ6+eSl1Jr/G+qJ4kcgC0zEol1qhEtCH4Y8ibnwuNPJnFkfWAHsrHiKRcDT1jKFfTUDSlnE69JxHoNsAesHUZDbLhXh6hASXudjt3nQLWCetFVPvjqkwZWMZaAkXuBFpS6yBWjbTPZGBNOjEbd4tfv0wy9m5sIN7LSbmwDeXIUbyhVnXA2O6b3HlfFmVAnEzqHXkw6K2Mtzpf3+q7zCUQN1TSWd3b/Oo1PtsObLhX1uiNWnNgg9RNTUxsoHrpI5NyGEtOPtpUw4/FyFvk5ssiyEcKU0DZa+aQTa+wyZmQ8ODSngmt7NnMuwUj8V1LPARFV6KxvrvlzawemRp0yBCSykCasBNFRHVazX0gPRIq1TZ+C11YLSqzvmk0TddavV6PmoAzyA5FXrN9Sd0O1WiBZHBctsMqxLJiOpnlyLRUYZpazK2wOyW42ob+s7gkR3q1jhigN2N2dKOHYhb2erqX+f/vxFOacVUVAPYpF6LLyoVOnZEbfH0eLeEXceZbiZb4wV7sCq7Ry6D45cNRg/o/EJXzF+GXk9UEAeCdCFA9rd7yP+Xy/YIlXBNRl01uFC9U9/EcRkhdqP0DBbLxhEAz2qA0IleIZiK6ZZjk2rvUiA9BEMarRzgCoETAypver9txEuI2VROPzNFrG1WOuB1bWK4sUvr3OC8D4KCKY72zUG0zDqLZ+QHWc8e/D5TF1vkbM4cEv5fDLuX/1k+eut0dN8CWkSVtrhte/mhr2lPaFtXNEGxGr484SVkWgu45XJNa1CKsXT9vql0tH/8DrjBivE4FpVCNjLbxcjrGcda0QBVe8dx3C+tVoajPYSO6AO5+9iydSqioTRdZdfIj/66REFZVFtDZ1ffOoikRM1n8QgHdjDGhGBzvj48Ohxr/j/arddJ98Pg2/Gk1dFgGWAipsLuoqtP0/y+tnwh7C8FpCLws0HYioDy",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\"expr\": \"(if ((a > b) ∧ (b < c)) then 1 else 0)\"}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.004455"
+}

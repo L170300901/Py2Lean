@@ -1,0 +1,51 @@
+{
+  "key": "M06-fixed-python-1",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: cycle momentum\nScope: Return constructor acceptance as 1 or 0. cycle is cycle_momentum, momentum indicates a momentum entry in the single optimizer group and defaults. Each is 0 or 1. Use a valid triangular schedule, last_epoch=-1; base scheduler bookkeeping is out of scope.\nRequirement: Initialization can proceed without reading or writing a momentum entry.\nExpected scalar observation: if cycle = 0 ∨ momentum = 1 then 1 else 0\nAPI description:\nSets the learning rate of each parameter group according to cyclical learning rate policy (CLR).\n\nThe policy cycles the learning rate between two boundaries with a constant frequency,\nas detailed in the paper `Cyclical Learning Rates for Training Neural Networks`_.\nThe distance between the two boundaries can be scaled on a per-iteration\nor per-cycle basis.\n\nCyclical learning rate policy changes the learning rate after every batch.\n`step` should be called after a batch has been used for training.\n\nThis class has three built-in policies, as put forth in the paper:\n\n* \"triangular\": A basic triangular cycle without amplitude scaling.\n* \"triangular2\": A basic triangular cycle that scales initial amplitude by half each cycle.\n* \"exp_range\": A cycle that scales initial amplitude by :math:`\\text{gamma}^{\\text{cycle iterations}}`\n  at each cycle iteration.\n\nThis implementation was adapted from the github repo: `bckenstler/CLR`_\nNumbered Python:\n1  def __init__(self,\n2               optimizer,\n3               base_lr,\n4               max_lr,\n5               step_size_up=2000,\n6               step_size_down=None,\n7               mode='triangular',\n8               gamma=1.,\n9               scale_fn=None,\n10               scale_mode='cycle',\n11               cycle_momentum=True,\n12               base_momentum=0.8,\n13               max_momentum=0.9,\n14               last_epoch=-1):\n15  \n16      if not isinstance(optimizer, Optimizer):\n17          raise TypeError('{} is not an Optimizer'.format(\n18              type(optimizer).__name__))\n19      self.optimizer = optimizer\n20  \n21      base_lrs = self._format_param('base_lr', optimizer, base_lr)\n22      if last_epoch == -1:\n23          for lr, group in zip(base_lrs, optimizer.param_groups):\n24              group['lr'] = lr\n25  \n26      self.max_lrs = self._format_param('max_lr', optimizer, max_lr)\n27  \n28      step_size_up = float(step_size_up)\n29      step_size_down = float(step_size_down) if step_size_down is not None else step_size_up\n30      self.total_size = step_size_up + step_size_down\n31      self.step_ratio = step_size_up / self.total_size\n32  \n33      if mode not in ['triangular', 'triangular2', 'exp_range'] \\\n34              and scale_fn is None:\n35          raise ValueError('mode is invalid and scale_fn is None')\n36  \n37      self.mode = mode\n38      self.gamma = gamma\n39  \n40      if scale_fn is None:\n41          if self.mode == 'triangular':\n42              self.scale_fn = self._triangular_scale_fn\n43              self.scale_mode = 'cycle'\n44          elif self.mode == 'triangular2':\n45              self.scale_fn = self._triangular2_scale_fn\n46              self.scale_mode = 'cycle'\n47          elif self.mode == 'exp_range':\n48              self.scale_fn = self._exp_range_scale_fn\n49              self.scale_mode = 'iterations'\n50      else:\n51          self.scale_fn = scale_fn\n52          self.scale_mode = scale_mode\n53  \n54      self.cycle_momentum = cycle_momentum\n55      if cycle_momentum:\n56          if 'momentum' not in optimizer.defaults:\n57              raise ValueError('optimizer must support momentum with `cycle_momentum` option enabled')\n58  \n59          base_momentums = self._format_param('base_momentum', optimizer, base_momentum)\n60          if last_epoch == -1:\n61              for momentum, group in zip(base_momentums, optimizer.param_groups):\n62                  group['momentum'] = momentum\n63          self.base_momentums = list(map(lambda group: group['momentum'], optimizer.param_groups))\n64          self.max_momentums = self._format_param('max_momentum', optimizer, max_momentum)\n65  \n66      super(CyclicLR, self).__init__(optimizer, last_epoch)",
+  "status": "received",
+  "reserved_usd": "0.078219",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 2032,
+      "total_input_tokens": 1282,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 1282
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 75,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 75
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 675,
+      "initial_input_tokens": 1282
+    },
+    "created": "2026-12-02T01:46:40Z",
+    "updated": "2026-12-02T01:46:40Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [],\n  \"reason\": \"When cycle_momentum is False, the momentum check and momentum parameter group updates are skipped so initialization succeeds regardless of momentum. When cycle_momentum is True, initialization raises ValueError if 'momentum' is not in optimizer.defaults and succeeds otherwise, matching the expected behavior.\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.015096"
+}

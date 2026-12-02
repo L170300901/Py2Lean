@@ -1,0 +1,51 @@
+{
+  "key": "M09-buggy-python-2",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: dims\nScope: Two dense 2 by 2 inputs. dims is an integer in [-2,2]. Return 1 for a successful contraction and 0 for rejected dimension counts.\nRequirement: A negative count of contracted dimensions must be rejected.\nExpected scalar observation: if dims < 0 then 0 else 1\nAPI description:\nReturns a contraction of a and b over multiple dimensions.\n\n:attr:`tensordot` implements a generalized matrix product.\nNumbered Python:\n1  def tensordot(a, b, dims=2):\n2      r\"\"\"Returns a contraction of a and b over multiple dimensions.\n3  \n4      :attr:`tensordot` implements a generalized matrix product.\n5  \n6      Args:\n7        a (Tensor): Left tensor to contract\n8        b (Tensor): Right tensor to contract\n9        dims (int or tuple of two lists of integers): number of dimensions to\n10           contract or explicit lists of dimensions for :attr:`a` and\n11           :attr:`b` respectively\n12  \n13      When called with an integer argument :attr:`dims` = :math:`d`, and the number of\n14      dimensions of :attr:`a` and :attr:`b` is :math:`m` and :math:`n`, respectively,\n15      it computes\n16  \n17      .. math::\n18          r_{i_0,...,i_{m-d}, i_d,...,i_n}\n19            = \\sum_{k_0,...,k_{d-1}} a_{i_0,...,i_{m-d},k_0,...,k_{d-1}} \\times b_{k_0,...,k_{d-1}, i_d,...,i_n}.\n20  \n21      When called with :attr:`dims` of the list form, the given dimensions will be contracted\n22      in place of the last :math:`d` of :attr:`a` and the first :math:`d` of :math:`b`. The sizes\n23      in these dimensions must match, but :attr:`tensordot` will deal with broadcasted\n24      dimensions.\n25  \n26      Examples::\n27  \n28          >>> a = torch.arange(60.).reshape(3, 4, 5)\n29          >>> b = torch.arange(24.).reshape(4, 3, 2)\n30          >>> torch.tensordot(a, b, dims=([1, 0], [0, 1]))\n31          tensor([[4400., 4730.],\n32                  [4532., 4874.],\n33                  [4664., 5018.],\n34                  [4796., 5162.],\n35                  [4928., 5306.]])\n36  \n37          >>> a = torch.randn(3, 4, 5, device='cuda')\n38          >>> b = torch.randn(4, 5, 6, device='cuda')\n39          >>> c = torch.tensordot(a, b, dims=2).cpu()\n40          tensor([[ 8.3504, -2.5436,  6.2922,  2.7556, -1.0732,  3.2741],\n41                  [ 3.3161,  0.0704,  5.0187, -0.4079, -4.3126,  4.8744],\n42                  [ 0.8223,  3.9445,  3.2168, -0.2400,  3.4117,  1.7780]])\n43  \n44      \"\"\"\n45      if isinstance(dims, (list, tuple)) or \\\n46         (isinstance(dims, torch.Tensor) and dims.numel() > 1):\n47          dims_a, dims_b = dims\n48      else:\n49          if isinstance(dims, torch.Tensor):\n50              dims = dims.item()\n51          dims_a = list(range(-dims, 0))\n52          dims_b = list(range(dims))\n53      return torch._C._VariableFunctions.tensordot(a, b, dims_a, dims_b)",
+  "status": "received",
+  "reserved_usd": "0.074199",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1757,
+      "total_input_tokens": 1159,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 1159
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 91,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 91
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 507,
+      "initial_input_tokens": 1159
+    },
+    "created": "2026-12-02T02:15:20Z",
+    "updated": "2026-12-02T02:15:20Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [51, 52, 53],\n  \"reason\": \"When dims is a negative integer, there is no validation check before line 51; range(-dims, 0) and range(dims) both evaluate to empty lists, causing tensordot to perform a 0-dimensional contraction (outer product) instead of rejecting the negative count.\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.012447"
+}

@@ -1,0 +1,51 @@
+{
+  "key": "M15-fixed-lean-3",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Also return 'expr', a single Lean 4 expression for the OBSERVED behavior of the provided code on this scope, retaining any errors. The frozen expected expression is separate. Use only the named Rat inputs, integers, arithmetic, comparisons, ∧, ∨ and if/then/else. Use 1/1000000 for 1e-6. No definitions, tactics, casts or Markdown. \nInputs in order: draws batch\nScope: CPU one-hot probabilities of shape (1,batch,2), with batch in {1,2,3} and category 0 certain. draw shape is (draws,) with draws in {1,2,3}. _extended_shape prepends the draw axes to the batch shape. Return 1 for successful all-zero samples of shape (draws,1,batch), or 0 for an incompatible-view error.\nRequirement: Each requested sample has the requested draw and batch dimensions and the sole possible category.\nExpected scalar observation: 1\nAPI description:\nCreates a categorical distribution parameterized by either :attr:`probs` or\n:attr:`logits` (but not both).\n\n.. note::\n    It is equivalent to the distribution that :func:`torch.multinomial`\n    samples from.\n\nSamples are integers from :math:`\\{0, \\ldots, K-1\\}` where `K` is ``probs.size(-1)``.\n\nIf `probs` is 1-dimensional with length-`K`, each element is the relative probability\nof sampling the class at that index.\n\nIf `probs` is N-dimensional, the first N-1 dimensions are treated as a batch of\nrelative probability vectors.\n\n.. note:: The `probs` argument must be non-negative, finite and have a non-zero sum,\n          and it will be normalized to sum to 1 along the last dimension. :attr:`probs`\n          will return this normalized value.\n          The `logits` argument will be interpreted as unnormalized log probabilities\n          and can therefore be any real number. It will likewise be normalized so that\n          the resulting probabilities sum to 1 along the last dimension. :attr:`logits`\n          will return this normalized value.\n\nSee also: :func:`torch.multinomial`\n\nExample::\n\n    >>> # xdoctest: +IGNORE_WANT(\"non-deterministic\")\n    >>> m = Categorical(torch.tensor([ 0.25, 0.25, 0.25, 0.25 ]))\n    >>> m.sample()  # equal probability of 0, 1, 2, 3\n    tensor(3)\nNumbered Python:\n1  def sample(self, sample_shape=torch.Size()):\n2      sample_shape = self._extended_shape(sample_shape)\n3      param_shape = sample_shape + torch.Size((self._num_events,))\n4      probs = self.probs.expand(param_shape)\n5      probs_2d = probs.reshape(-1, self._num_events)\n6      sample_2d = torch.multinomial(probs_2d, 1, True)\n7      return sample_2d.reshape(sample_shape)",
+  "status": "received",
+  "reserved_usd": "0.073164",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1858,
+      "total_input_tokens": 804,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 804
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 72,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 72
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 982,
+      "initial_input_tokens": 804
+    },
+    "created": "2026-12-02T02:18:09Z",
+    "updated": "2026-12-02T02:18:09Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [],\n  \"reason\": \"The implementation uses reshape rather than view on the expanded probabilities and resulting samples, so it handles non-contiguous strides and returns all-zero samples of shape (draws, 1, batch) across the entire domain.\",\n  \"expr\": \"1\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.018222"
+}

@@ -1,0 +1,997 @@
+{
+  "exploratory": true,
+  "api_calls": 0,
+  "used_cached_receipts": 3,
+  "used_receipt_cost_usd": "0.073803",
+  "results": [
+    {
+      "method": "Gemini Only",
+      "cases": 20,
+      "repeats": 60,
+      "case_top1": 95.0,
+      "repeat_top1": 95.0,
+      "case_top3": 100.0,
+      "repeat_top3": 100.0,
+      "case_top5": 100.0,
+      "repeat_top5": 100.0,
+      "mrr_at_5": 0.975,
+      "candidate_recall": 100.0,
+      "fixed_alarm_cases": 0
+    },
+    {
+      "method": "Original Proposed",
+      "cases": 20,
+      "repeats": 60,
+      "case_top1": 85.0,
+      "repeat_top1": 88.33333333333333,
+      "case_top3": 90.0,
+      "repeat_top3": 93.33333333333333,
+      "case_top5": 90.0,
+      "repeat_top5": 93.33333333333333,
+      "mrr_at_5": 0.9083333333333333,
+      "candidate_recall": 93.33333333333333,
+      "fixed_alarm_cases": 0
+    },
+    {
+      "method": "Candidate Union",
+      "cases": 20,
+      "repeats": 60,
+      "case_top1": 90.0,
+      "repeat_top1": 93.33333333333333,
+      "case_top3": 95.0,
+      "repeat_top3": 98.33333333333333,
+      "case_top5": 95.0,
+      "repeat_top5": 98.33333333333333,
+      "mrr_at_5": 0.9583333333333334,
+      "candidate_recall": 98.33333333333333,
+      "fixed_alarm_cases": 0
+    },
+    {
+      "method": "Exception Ranking",
+      "cases": 20,
+      "repeats": 60,
+      "case_top1": 90.0,
+      "repeat_top1": 96.66666666666667,
+      "case_top3": 95.0,
+      "repeat_top3": 98.33333333333333,
+      "case_top5": 95.0,
+      "repeat_top5": 98.33333333333333,
+      "mrr_at_5": 0.975,
+      "candidate_recall": 98.33333333333333,
+      "fixed_alarm_cases": 0
+    },
+    {
+      "method": "Cached Recovery + Exception",
+      "cases": 20,
+      "repeats": 60,
+      "case_top1": 95.0,
+      "repeat_top1": 98.33333333333333,
+      "case_top3": 100.0,
+      "repeat_top3": 100.0,
+      "case_top5": 100.0,
+      "repeat_top5": 100.0,
+      "mrr_at_5": 0.9916666666666667,
+      "candidate_recall": 100.0,
+      "fixed_alarm_cases": 0
+    },
+    {
+      "method": "Cached Full Integration (exploratory)",
+      "cases": 20,
+      "repeats": 60,
+      "case_top1": 100.0,
+      "repeat_top1": 100.0,
+      "case_top3": 100.0,
+      "repeat_top3": 100.0,
+      "case_top5": 100.0,
+      "repeat_top5": 100.0,
+      "mrr_at_5": 1.0,
+      "candidate_recall": 100.0,
+      "fixed_alarm_cases": 0
+    }
+  ],
+  "audit": [
+    {
+      "id": "M17-fixed-lean-2",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M09-buggy-lean-2",
+      "used": [],
+      "ranking": [
+        51,
+        52,
+        1,
+        45,
+        46
+      ]
+    },
+    {
+      "id": "M01-buggy-lean-1",
+      "used": [],
+      "ranking": [
+        15,
+        33,
+        17,
+        34,
+        1
+      ]
+    },
+    {
+      "id": "M10-fixed-lean-3",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M18-fixed-lean-1",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M19-buggy-lean-2",
+      "used": [],
+      "ranking": [
+        4,
+        1
+      ]
+    },
+    {
+      "id": "M06-fixed-lean-3",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M05-fixed-lean-2",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M14-buggy-lean-2",
+      "used": [
+        "lean_feedback"
+      ],
+      "ranking": [
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "id": "M15-buggy-lean-1",
+      "used": [
+        "recovery"
+      ],
+      "ranking": [
+        6,
+        5,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "M15-fixed-lean-3",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M06-buggy-lean-2",
+      "used": [],
+      "ranking": [
+        63,
+        1,
+        16,
+        19,
+        21
+      ]
+    },
+    {
+      "id": "M20-fixed-lean-3",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M20-buggy-lean-1",
+      "used": [],
+      "ranking": [
+        8,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "M18-fixed-lean-3",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M04-buggy-lean-1",
+      "used": [],
+      "ranking": [
+        3,
+        6,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "M19-fixed-lean-1",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M18-fixed-lean-2",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M15-fixed-lean-2",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M07-buggy-lean-1",
+      "used": [],
+      "ranking": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "M14-fixed-lean-2",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M03-fixed-lean-1",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M07-buggy-lean-2",
+      "used": [],
+      "ranking": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "M09-fixed-lean-2",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M02-buggy-lean-3",
+      "used": [],
+      "ranking": [
+        10,
+        13,
+        14,
+        15,
+        1
+      ]
+    },
+    {
+      "id": "M04-buggy-lean-3",
+      "used": [],
+      "ranking": [
+        3,
+        6,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "M11-buggy-lean-3",
+      "used": [],
+      "ranking": [
+        21,
+        1,
+        2,
+        12,
+        14
+      ]
+    },
+    {
+      "id": "M20-fixed-lean-2",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M09-fixed-lean-1",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M12-fixed-lean-3",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M02-fixed-lean-3",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M13-fixed-lean-3",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M05-fixed-lean-3",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M04-fixed-lean-1",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M17-buggy-lean-1",
+      "used": [],
+      "ranking": [
+        7,
+        1,
+        2,
+        6
+      ]
+    },
+    {
+      "id": "M01-fixed-lean-1",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M11-fixed-lean-2",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M16-buggy-lean-1",
+      "used": [],
+      "ranking": [
+        45,
+        10,
+        9,
+        1,
+        11
+      ]
+    },
+    {
+      "id": "M05-buggy-lean-3",
+      "used": [],
+      "ranking": [
+        59,
+        57,
+        1,
+        16,
+        19
+      ]
+    },
+    {
+      "id": "M10-fixed-lean-2",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M06-fixed-lean-2",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M03-fixed-lean-3",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M13-fixed-lean-1",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M15-buggy-lean-2",
+      "used": [
+        "lean_feedback"
+      ],
+      "ranking": [
+        6,
+        5,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "M19-fixed-lean-3",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M10-buggy-lean-3",
+      "used": [],
+      "ranking": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "M12-buggy-lean-1",
+      "used": [],
+      "ranking": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "M07-buggy-lean-3",
+      "used": [],
+      "ranking": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "M17-fixed-lean-3",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M03-buggy-lean-1",
+      "used": [],
+      "ranking": [
+        1,
+        2,
+        4,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "M01-buggy-lean-3",
+      "used": [],
+      "ranking": [
+        33,
+        15,
+        17,
+        34,
+        1
+      ]
+    },
+    {
+      "id": "M14-buggy-lean-1",
+      "used": [],
+      "ranking": [
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "M13-buggy-lean-2",
+      "used": [],
+      "ranking": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "M19-buggy-lean-3",
+      "used": [],
+      "ranking": [
+        4,
+        1
+      ]
+    },
+    {
+      "id": "M02-fixed-lean-2",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M20-buggy-lean-2",
+      "used": [],
+      "ranking": [
+        8,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "M08-fixed-lean-1",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M09-buggy-lean-3",
+      "used": [],
+      "ranking": [
+        51,
+        52,
+        1,
+        45,
+        46
+      ]
+    },
+    {
+      "id": "M03-fixed-lean-2",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M10-buggy-lean-2",
+      "used": [],
+      "ranking": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "M19-buggy-lean-1",
+      "used": [],
+      "ranking": [
+        4,
+        1
+      ]
+    },
+    {
+      "id": "M16-buggy-lean-3",
+      "used": [],
+      "ranking": [
+        45,
+        10,
+        9,
+        1,
+        11
+      ]
+    },
+    {
+      "id": "M08-fixed-lean-3",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M05-fixed-lean-1",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M09-buggy-lean-1",
+      "used": [],
+      "ranking": [
+        51,
+        52,
+        1,
+        45,
+        46
+      ]
+    },
+    {
+      "id": "M01-fixed-lean-3",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M11-buggy-lean-2",
+      "used": [],
+      "ranking": [
+        21,
+        1,
+        2,
+        12,
+        14
+      ]
+    },
+    {
+      "id": "M07-fixed-lean-1",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M11-buggy-lean-1",
+      "used": [],
+      "ranking": [
+        21,
+        1,
+        2,
+        12,
+        14
+      ]
+    },
+    {
+      "id": "M10-buggy-lean-1",
+      "used": [],
+      "ranking": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "M18-buggy-lean-3",
+      "used": [],
+      "ranking": [
+        10,
+        7
+      ]
+    },
+    {
+      "id": "M16-fixed-lean-1",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M12-fixed-lean-2",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M16-buggy-lean-2",
+      "used": [],
+      "ranking": [
+        45,
+        10,
+        9,
+        1,
+        11
+      ]
+    },
+    {
+      "id": "M06-buggy-lean-3",
+      "used": [],
+      "ranking": [
+        63,
+        1,
+        16,
+        19,
+        21
+      ]
+    },
+    {
+      "id": "M17-fixed-lean-1",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M03-buggy-lean-2",
+      "used": [],
+      "ranking": [
+        1,
+        2,
+        4,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "M15-fixed-lean-1",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M03-buggy-lean-3",
+      "used": [],
+      "ranking": [
+        1,
+        2,
+        4,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "M02-buggy-lean-2",
+      "used": [],
+      "ranking": [
+        10,
+        13,
+        14,
+        15,
+        1
+      ]
+    },
+    {
+      "id": "M08-fixed-lean-2",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M04-fixed-lean-3",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M10-fixed-lean-1",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M11-fixed-lean-3",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M13-buggy-lean-3",
+      "used": [],
+      "ranking": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "M20-fixed-lean-1",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M12-buggy-lean-2",
+      "used": [],
+      "ranking": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "M02-fixed-lean-1",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M17-buggy-lean-3",
+      "used": [],
+      "ranking": [
+        7,
+        1,
+        2,
+        6
+      ]
+    },
+    {
+      "id": "M01-buggy-lean-2",
+      "used": [],
+      "ranking": [
+        15,
+        33,
+        17,
+        34,
+        1
+      ]
+    },
+    {
+      "id": "M13-fixed-lean-2",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M05-buggy-lean-2",
+      "used": [],
+      "ranking": [
+        59,
+        57,
+        62,
+        1,
+        16
+      ]
+    },
+    {
+      "id": "M13-buggy-lean-1",
+      "used": [],
+      "ranking": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "M07-fixed-lean-2",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M16-fixed-lean-2",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M14-buggy-lean-3",
+      "used": [],
+      "ranking": [
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "id": "M20-buggy-lean-3",
+      "used": [],
+      "ranking": [
+        8,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "M19-fixed-lean-2",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M02-buggy-lean-1",
+      "used": [],
+      "ranking": [
+        10,
+        13,
+        14,
+        15,
+        1
+      ]
+    },
+    {
+      "id": "M06-buggy-lean-1",
+      "used": [],
+      "ranking": [
+        63,
+        1,
+        16,
+        19,
+        21
+      ]
+    },
+    {
+      "id": "M04-fixed-lean-2",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M12-fixed-lean-1",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M08-buggy-lean-3",
+      "used": [],
+      "ranking": [
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "M08-buggy-lean-2",
+      "used": [],
+      "ranking": [
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "M17-buggy-lean-2",
+      "used": [],
+      "ranking": [
+        7,
+        1,
+        2,
+        6
+      ]
+    },
+    {
+      "id": "M04-buggy-lean-2",
+      "used": [],
+      "ranking": [
+        3,
+        6,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "id": "M15-buggy-lean-3",
+      "used": [],
+      "ranking": [
+        6,
+        5,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "M07-fixed-lean-3",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M18-buggy-lean-2",
+      "used": [],
+      "ranking": [
+        10,
+        7
+      ]
+    },
+    {
+      "id": "M11-fixed-lean-1",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M14-fixed-lean-3",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M08-buggy-lean-1",
+      "used": [],
+      "ranking": [
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "M05-buggy-lean-1",
+      "used": [],
+      "ranking": [
+        59,
+        57,
+        1,
+        16,
+        19
+      ]
+    },
+    {
+      "id": "M18-buggy-lean-1",
+      "used": [],
+      "ranking": [
+        10,
+        7
+      ]
+    },
+    {
+      "id": "M06-fixed-lean-1",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M09-fixed-lean-3",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M14-fixed-lean-1",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M12-buggy-lean-3",
+      "used": [],
+      "ranking": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "M01-fixed-lean-2",
+      "used": [],
+      "ranking": []
+    },
+    {
+      "id": "M16-fixed-lean-3",
+      "used": [],
+      "ranking": []
+    }
+  ]
+}

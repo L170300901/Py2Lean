@@ -1,0 +1,51 @@
+{
+  "key": "M16-buggy-lean-1",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Also return 'expr', a single Lean 4 expression for the OBSERVED behavior of the provided code on this scope, retaining any errors. The frozen expected expression is separate. Use only the named Rat inputs, integers, arithmetic, comparisons, ∧, ∨ and if/then/else. Use 1/1000000 for 1e-6. No definitions, tactics, casts or Markdown. \nInputs in order: batched target\nScope: Two logits [1,-1], target index in {0,1}, p=1, margin=1, no weights and reduction=none. batched=0 means input shape (2,) and scalar target. batched=1 means input shape (1,2) and target shape (1,). Return the number of dimensions of the unreduced loss.\nRequirement: An unreduced multi-margin loss has the same shape as the target.\nExpected scalar observation: batched\nAPI description:\nCompute the multi margin loss, with optional weighting.\n\nSee :class:`~torch.nn.MultiMarginLoss` for details.\nNumbered Python:\n1  def multi_margin_loss(\n2      input: Tensor,\n3      target: Tensor,\n4      p: NumberType = 1,\n5      margin: NumberType = 1,\n6      weight: Tensor | None = None,\n7      reduction: int = Reduction.MEAN.value,\n8  ) -> Tensor:\n9      input = torch.atleast_2d(input)\n10      target = torch.atleast_1d(target)\n11      nframe = input.shape[0]\n12      dim = input.shape[1]\n13      torch._check(p == 1 or p == 2, lambda: \"only p == 1 and p == 2 supported\")\n14      torch._check(\n15          input.ndim == 2 and dim != 0,\n16          lambda: f\"Expected non-empty vector or matrix with optional 0-dim batch size, but got: {input.shape}\",\n17      )\n18      torch._check(\n19          target.ndim == 1 and target.numel() == nframe,\n20          lambda: f\"inconsistent target size, expected {nframe} but got {target.shape}\",\n21      )\n22      if weight is not None:\n23          weight = torch.atleast_1d(weight)\n24          torch._check(\n25              weight.ndim == 1 and weight.numel() == dim,  # type: ignore[union-attr]\n26              lambda: f\"inconsistent weight size, expected {dim} but got {weight.shape}\",  # type: ignore[union-attr]\n27          )\n28      # Keep 1D target for weight indexing\n29      target_1d = target\n30      target = target.unsqueeze(1)\n31      u = torch.gather(input, dim=1, index=target)\n32      z = margin - u + input\n33      z = z.clamp_min(0)\n34      z = z if p == 1 else z * z\n35      if weight is not None:\n36          # Use 1D indexing to avoid issues with advanced indexing in inductor\n37          z = z * weight[target_1d].unsqueeze(1)\n38      idx = torch.arange(dim, device=input.device)\n39      z = torch.where(idx != target, z, 0)\n40      if reduction == Reduction.MEAN.value:\n41          return z.mean()\n42      elif reduction == Reduction.SUM.value:\n43          return z.sum() / z.shape[1]\n44      else:\n45          return z.mean(dim=1)",
+  "status": "received",
+  "reserved_usd": "0.073881",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 2006,
+      "total_input_tokens": 972,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 972
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 86,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 86
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 948,
+      "initial_input_tokens": 972
+    },
+    "created": "2026-12-02T01:35:29Z",
+    "updated": "2026-12-02T01:35:29Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\"lines\": [45, 10, 9], \"reason\": \"input and target are promoted to 2D and 1D via atleast_2d/atleast_1d, and the unreduced branch returns z.mean(dim=1) with shape (1,) instead of squeezing back to a 0D scalar when target is unbatched.\", \"expr\": \"1\"}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.018426"
+}

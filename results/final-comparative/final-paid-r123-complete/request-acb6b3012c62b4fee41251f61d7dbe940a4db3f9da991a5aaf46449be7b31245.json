@@ -1,0 +1,51 @@
+{
+  "key": "M04-fixed-lean-1",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Also return 'expr', a single Lean 4 expression for the OBSERVED behavior of the provided code on this scope, retaining any errors. The frozen expected expression is separate. Use only the named Rat inputs, integers, arithmetic, comparisons, ∧, ∨ and if/then/else. Use 1/1000000 for 1e-6. No definitions, tactics, casts or Markdown. \nInputs in order: start\nScope: Model only constructor validation. Input start is the start_factor; end_factor=1 and total_iters=5. Return 1 for accepted, 0 for the documented parameter error. Base scheduler bookkeeping is outside the slice.\nRequirement: Initialization succeeds exactly when the start factor is greater than zero.\nExpected scalar observation: if 0 < start ∧ start ≤ 1 then 1 else 0\nAPI description:\nDecays the learning rate of each parameter group by linearly changing small multiplicative factor.\n\nThe multiplication is done until the number of epoch reaches a pre-defined milestone: total_iters.\nNotice that such decay can happen simultaneously with other changes to the learning rate\nfrom outside this scheduler. When last_epoch=-1, sets initial lr as lr.\nNumbered Python:\n1  def __init__(self, optimizer, start_factor=1.0 / 3, end_factor=1.0, total_iters=5, last_epoch=-1,\n2               verbose=False):\n3      if start_factor > 1.0 or start_factor <= 0:\n4          raise ValueError('Starting multiplicative factor expected to be greater than 0 and less or equal to 1.')\n5  \n6      if end_factor > 1.0 or end_factor < 0:\n7          raise ValueError('Ending multiplicative factor expected to be between 0 and 1.')\n8  \n9      self.start_factor = start_factor\n10      self.end_factor = end_factor\n11      self.total_iters = total_iters\n12      super(LinearLR, self).__init__(optimizer, last_epoch, verbose)",
+  "status": "received",
+  "reserved_usd": "0.070902",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1510,
+      "total_input_tokens": 566,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 566
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 81,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 81
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 863,
+      "initial_input_tokens": 566
+    },
+    "created": "2026-12-02T01:34:48Z",
+    "updated": "2026-12-02T01:34:48Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [],\n  \"reason\": \"The constructor validation accepts start_factor if and only if 0 < start_factor <= 1 (with end_factor=1 passing its check), matching the expected scalar observation.\",\n  \"expr\": \"if 0 < start ∧ start ≤ 1 then 1 else 0\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.015858"
+}

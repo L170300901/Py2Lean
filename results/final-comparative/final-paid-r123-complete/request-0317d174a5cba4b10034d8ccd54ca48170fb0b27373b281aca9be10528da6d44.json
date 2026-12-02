@@ -1,0 +1,51 @@
+{
+  "key": "M04-buggy-lean-1",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Also return 'expr', a single Lean 4 expression for the OBSERVED behavior of the provided code on this scope, retaining any errors. The frozen expected expression is separate. Use only the named Rat inputs, integers, arithmetic, comparisons, ∧, ∨ and if/then/else. Use 1/1000000 for 1e-6. No definitions, tactics, casts or Markdown. \nInputs in order: start\nScope: Model only constructor validation. Input start is the start_factor; end_factor=1 and total_iters=5. Return 1 for accepted, 0 for the documented parameter error. Base scheduler bookkeeping is outside the slice.\nRequirement: Initialization succeeds exactly when the start factor is greater than zero.\nExpected scalar observation: if 0 < start ∧ start ≤ 1 then 1 else 0\nAPI description:\nDecays the learning rate of each parameter group by linearly changing small multiplicative factor.\n\nThe multiplication is done until the number of epoch reaches a pre-defined milestone: total_iters.\nNotice that such decay can happen simultaneously with other changes to the learning rate\nfrom outside this scheduler. When last_epoch=-1, sets initial lr as lr.\nNumbered Python:\n1  def __init__(self, optimizer, start_factor=1.0 / 3, end_factor=1.0, total_iters=5, last_epoch=-1,\n2               verbose=False):\n3      if start_factor > 1.0 or start_factor < 0:\n4          raise ValueError('Starting multiplicative factor expected to be between 0 and 1.')\n5  \n6      if end_factor > 1.0 or end_factor < 0:\n7          raise ValueError('Ending multiplicative factor expected to be between 0 and 1.')\n8  \n9      self.start_factor = start_factor\n10      self.end_factor = end_factor\n11      self.total_iters = total_iters\n12      super(LinearLR, self).__init__(optimizer, last_epoch, verbose)",
+  "status": "received",
+  "reserved_usd": "0.070833",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1221,
+      "total_input_tokens": 561,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 561
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 74,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 74
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 586,
+      "initial_input_tokens": 561
+    },
+    "created": "2026-12-02T01:33:05Z",
+    "updated": "2026-12-02T01:33:05Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"lines\": [3],\n  \"reason\": \"Line 3 checks `start_factor < 0` instead of `start_factor <= 0`, erroneously accepting `start_factor == 0`.\",\n  \"expr\": \"if 0 ≤ start ∧ start ≤ 1 then 1 else 0\"\n}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.011583"
+}

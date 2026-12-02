@@ -1,0 +1,14 @@
+{
+  "api_calls": 420,
+  "known_estimated_usd": "4.644876",
+  "reserved_usd": "29.334672",
+  "unknown_cost_calls": 0,
+  "method_seconds": {
+    "gemini": 0.0006447920459322631,
+    "execution": 4.497634808416478,
+    "symbolic": 0.9250283929868601,
+    "proposed": 939.3539710774785
+  },
+  "shared_generation_seconds": null,
+  "note": "Historical Proposed time includes shared candidate execution; Symbolic time is incremental solver time, not standalone. Mock generation excluded; reservation is estimated, not a hard billing cap."
+}

@@ -1,0 +1,51 @@
+{
+  "key": "M02-fixed-lean-1",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Also return 'expr', a single Lean 4 expression for the OBSERVED behavior of the provided code on this scope, retaining any errors. The frozen expected expression is separate. Use only the named Rat inputs, integers, arithmetic, comparisons, ∧, ∨ and if/then/else. Use 1/1000000 for 1e-6. No definitions, tactics, casts or Markdown. \nInputs in order: g noise lo hi\nScope: One CPU float64 input equal to -1. Run backward in training mode, self_is_result=False, with upstream gradient g, positive bounds lo ≤ hi and saved training slope noise between them. Return the input gradient. The public documentation describes the forward operation.\nRequirement: The input gradient equals the upstream gradient multiplied by the saved noise.\nExpected scalar observation: g * noise\nAPI description:\nApplies the randomized leaky rectified linear unit function, element-wise.\n\nMethod described in the paper:\n`Empirical Evaluation of Rectified Activations in Convolutional Network <https://arxiv.org/abs/1505.00853>`_.\n\nThe function is defined as:\n\n.. math::\n    \\text{RReLU}(x) =\n    \\begin{cases}\n        x & \\text{if } x \\geq 0 \\\\\n        ax & \\text{ otherwise }\n    \\end{cases}\n\nwhere :math:`a` is randomly sampled from uniform distribution\n:math:`\\mathcal{U}(\\text{lower}, \\text{upper})` during training while during\nevaluation :math:`a` is fixed with :math:`a = \\frac{\\text{lower} + \\text{upper}}{2}`.\nNumbered Python:\n1  def rrelu_with_noise_backward(\n2      grad_output: Tensor,\n3      self: Tensor,\n4      noise: Tensor,\n5      lower: float,\n6      upper: float,\n7      training: bool,\n8      self_is_result: bool,\n9  ) -> Tensor:\n10      if training:\n11          return grad_output.mul(noise)\n12      else:\n13          negative_slope = (lower + upper) / 2\n14          return aten.leaky_relu_backward(\n15              grad_output, self, negative_slope, self_is_result\n16          )",
+  "status": "received",
+  "reserved_usd": "0.071253",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1165,
+      "total_input_tokens": 629,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 629
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 59,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 59
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 477,
+      "initial_input_tokens": 629
+    },
+    "created": "2026-12-02T01:42:13Z",
+    "updated": "2026-12-02T01:42:13Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [],\n  \"reason\": \"When training is True, line 11 returns grad_output.mul(noise), which equals g * noise and satisfies the requirement.\",\n  \"expr\": \"g * noise\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.009927"
+}

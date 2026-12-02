@@ -1,0 +1,51 @@
+{
+  "key": "M14-fixed-python-1",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: negative magnitude\nScope: Build float32 x with sign flag negative in {0,1} and magnitude in {0,1/2,1}, preserving negative zero. Return the sign bit of the result, 1 for a negative sign and 0 otherwise.\nRequirement: Fractional part follows x minus trunc(x) in float32. On signed zero and integral inputs this gives positive zero.\nExpected scalar observation: if negative = 1 ∧ magnitude > 0 ∧ magnitude < 1 then 1 else 0\nAPI description:\nfrac(input, *, out=None) -> Tensor\n\nComputes the fractional portion of each element in :attr:`input`.\n\n.. math::\n    \\text{out}_{i} = \\text{input}_{i} - \\left\\lfloor |\\text{input}_{i}| \\right\\rfloor * \\operatorname{sgn}(\\text{input}_{i})\n\nExample::\n\n    >>> torch.frac(torch.tensor([1, 2.5, -3.2]))\n    tensor([ 0.0000,  0.5000, -0.2000])\nNumbered Python:\n1  def frac(x: TensorLikeType) -> TensorLikeType:\n2      return torch.sub(x, torch.trunc(x))",
+  "status": "received",
+  "reserved_usd": "0.068511",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1265,
+      "total_input_tokens": 404,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 404
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 110,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 110
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 751,
+      "initial_input_tokens": 404
+    },
+    "created": "2026-12-02T01:47:05Z",
+    "updated": "2026-12-02T01:47:05Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EtEPCs4PAVjVB3s11zVcWLK0AwynRojsSvAC1IGe+N+K+tDOpkweU1kwcl1bPyHR9jIGmIkl8NuJxKaQiUgmDfNIuU8NZWQ6N0f3kSSUjv/rupeaPEnBj9yDwo36w4tiRHeiJaaPq67+RHDCubGC6+UCIH3tg5jVj3R82ZvZV/98rC+ihasFU/vYrTO5PvBJO9IJKKoYyv4Jqr9vKv2RbJqrV9k/TgAU+y+veEBBkls4BhMKTbQZadEL5VMfZJ3VW/LrUHg0r5gd1RI1j/TCkxLvqNu5g5kTwnljsVjdf34KLfZl9jLkB6pqpcuHB/gEAVhbHih1DEtWgx4RCynvWGcjq8L2Mt5THx3dKQoDkHiVo1OeQxPSA+yqx9xYB0Wi4bGx2kTZGGLpG/hNfFJQ7soQ6QHu/+R5ReDCTbRT5oeJ971uZNmXpgvY2AzTA/UF0khMzV/s3pC3vAj4r8PZ4Gpp9TECEX1PrOnA0C3ugiR+ni0RuEHPo/ov0UqtRJKHgmlIoid/JOqtt4gX0B/nbEesZS4CYOKI6aJJEYJOb7KXm+OQHuRHjxYkDrdqZi6UkP4pgwCdN7XEer2bDA7EFpeOBd9nAyR3Ie6wG0KP4dmo8I7IeDTSC0Z8GIHsVj4kT7BR3zVD3gXGUwZBabcxoqUplum23D9xvDItNsu36IqVEjfT8q1RAzpeOz7VIZm6p0MpxzE1ruaKwKx412+Gesz2mHZvRjulEpFSuLR9dyLhTqi6orDgXuUeQDxxLzi4wTtMvogr7rip9ByZPJ4vnePxuYdndl1MGYfNzxSLL4d0ZrWimdKcxwqpm9oXPMsBV7wJWVEHFYGNHDzGacwfN82sr4BY9q/ImnXifFaSUBhDNpiXfpQ0eIN/scrKbm78l9Um/QM88TVYdOwgIYd/ZVfrQkBzeB1xQiIq1AvKgrWLJtEOP3zAgtUwjUstW0+YDXZWEaKxEx/6e74lHbyytZwoKU7p8qFnRctfhJ0uCQsK6UZmizKr9SyUMMGx6IXqCXNP082AL7Axv5vMRdQiojA4CdN5+Vq0SLkrilqH26R1c3xtBImzja9Ppy69UzSdBCdzCZ9geB7YgPrwNjglxTAEGjYpEy7Tji+DLhOGVLiqaLPaEWSfs8+XIGcst29W2uySR/A+QWZRbuVCBx8yQIcsbItUU03PfCsa4Ty8x+L/hQzfb+BknCjrcCeapkecoMwtVKDj7WohNZXLdqg7oS76vzoTjnT5OipvOTxs4HyS12Qm1TIggtx1+5PWVYJg2r/EovQnkeJXRuU0ERn1WI3h1MrfxzTpc9pX8t4DQ6mkTVB4d8yPCmm2WjFDmoswmhOeqvqwN19QRZNEqKXxVp7OvKvUhgfrEyxS/eAfhlkiQprvkfzVOqPRQabRtakek1FMUhFRw7bodRHM9l0E+9ecTnP7zy/EB+rX/KmXIfuUreB3VcGhUq2XMlFpWHGFVK/9/z/VxrR8HgF3fOAHCJD7DFMUhnXeoAOebpQAo3lVJYnCVU02D4tBX/u71ykEz5dno7QX5ZDXIjGbbXNE3GTblwBGXJXdxgBVTNZ0954V712J6obQK2RGHAetjOiICWJMIqf/XmPaOjv0rkTTMk5IzQde33fKr41xwomsKkA7OrPfdsIc/azzUcYJMspAS+1n8VGfgY2/AW7mZyR63stvIxpYo5gPtsRnxhMyZa23NbBzX3m2mTWQFMNTMZTM3M/rUAZpH9iPbuv4HGnsZihPG9q7cjURen+esMj6DrkXnlGfAoNWsgXWD57m1clDXKcL/aVl41g6cEb/ZbazCQI+U3RdfDQUAxRuiIcX+hULiRCRNfsGq2ZGqHPxoPuqSq3uvjmXgQTJ+dshN2KhwDKH8SGB9Cqjocqe7IUdijwLHjBTiUs6FhBPtM8kSG7nMfGzSAX+nU5uMWcD3rLREqq8Em3Ocuvp2f41s/JBxt8Vagv/uosjWhI46FfaI8UKwbJVGQmGaWNVzrzyb7FwM1Ul8uipQGhn7QJ4ft3tJMg7tIPFnjFptizac+Cr26Oxh4cGpfXh3bmVDlIUzvwkTb5Ls4yInNJezsN3eNbE+SKy1r5JCFOzeyFNeyY7PKU/09huiYd6tFhH5xKq80X18Uurpl40EETPiQE+xrLpAIPeYxOMQym51v6NJUcykGx8SkuI7D5F02sK1u+nKkNCOVqHjHhHEI+t9kRD/yNR8Hhp8H71Z3J+wrFSi0+anQpILDJRB1P/0TJ2R9tGKGNWSPt3zTJ+Z4Sh1qPymn8V3gCaZnUBgT82AdjDigDnpAv9V0fF1AoARt8KpkkeRypSuxL/ngliU5zhkp+Sv4K8PVu4Vv1u84HW4DtdlUbeor6jEN2D1SUSGeF3d5jnfLulvuLr5tjGcy8xo4708AhjgkuIbI87J/o6uLopIEwguOnwJPeDBFBqOR6CYT6V8ndCqnId4l0c+VjR0AjWpIydcoxl5PqiUQDBd4FKeib+P+BpryFpWhFy2JBRXMTjRV6XlPfEjwAZEzYBDLx5YseGrTAuI1tJ5uYLOFrRPLytsqTWHa+pvHQ5l6KadP6Ep0H0crfL69y27YHqXUdsC2aApnBTQEfY4va03oOLa8iw9vOlJcBs0MUUgTY8xHNsP6UTdFAFYswyEd8EnXrpTaaWNvWioZvc",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [],\n  \"reason\": \"Computing torch.sub(x, torch.trunc(x)) in float32 produces +0.0 for signed zero and integral inputs (since -0.0 - (-0.0) = +0.0 and -1.0 - (-1.0) = +0.0 in IEEE 754) and a negative result only for x = -0.5, matching the requirement on the entire domain.\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.014127"
+}

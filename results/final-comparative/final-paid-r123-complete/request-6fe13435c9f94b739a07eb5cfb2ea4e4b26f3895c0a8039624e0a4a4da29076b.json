@@ -1,0 +1,51 @@
+{
+  "key": "M17-fixed-python-2",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: keep x\nScope: CPU float32 one-element input [x], x in {-1,0,1}, no generator. Internal p is the KEEP probability keep in {0,1} (public dropout uses drop probability). Return 1 if the function returns a tensor pair and 0 for Python division by zero. Ignore tensor values and dtype-promotion wrappers for this float32 slice.\nRequirement: The decomposition returns its output and mask at either endpoint of the keep probability.\nExpected scalar observation: 1\nAPI description:\nDuring training, randomly zeroes some elements of the input tensor with probability :attr:`p`.\n\nUses samples from a Bernoulli distribution.\n\nSee :class:`~torch.nn.Dropout` for details.\nNumbered Python:\n1  def _fused_dropout_decomposition(input, p, generator=None):\n2      if generator is not None:\n3          raise AssertionError(\n4              f\"generator must be None for _fused_dropout decomposition, got {generator}\"\n5          )\n6      computation_dtype, result_dtype = utils.elementwise_dtypes(\n7          input, type_promotion_kind=utils.ELEMENTWISE_TYPE_PROMOTION_KIND.DEFAULT\n8      )\n9      input_acc = input.to(computation_dtype)\n10      mask = (torch.rand_like(input_acc) < p).to(dtype=torch.uint8)\n11      scale = torch.scalar_tensor(1.0, dtype=computation_dtype, device=input.device) / p\n12      res = mask.to(computation_dtype) * input_acc * scale\n13      return (res.to(result_dtype), mask)",
+  "status": "received",
+  "reserved_usd": "0.069984",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1978,
+      "total_input_tokens": 496,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 496
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 71,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 71
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 1411,
+      "initial_input_tokens": 496
+    },
+    "created": "2026-12-02T02:14:55Z",
+    "updated": "2026-12-02T02:14:55Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [],\n  \"reason\": \"Line 11 divides a float32 scalar tensor by p rather than using Python float division, so p=0 produces inf instead of raising ZeroDivisionError, and the function returns a tensor pair at both p=0 and p=1.\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.023718"
+}

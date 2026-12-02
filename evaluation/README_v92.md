@@ -1,0 +1,19 @@
+# V9.2 final evaluation preparation
+Run from project root after V9.1. Trusted local fixtures only; exec is not a sandbox. No network/API path in this runner.
+
+```
+python -m pytest -q tests/test_final_evaluation_v92.py
+python -m py2lean.final_evaluation_v92 --out results/final-v92/validation-01 --validate-only
+python -m py2lean.final_evaluation_v92 --out results/final-v92/mock-01 --repeats 1 --rounds 3 --timeout 15
+```
+
+The original scalar run and ranking function are reused unchanged. General execution handles the existing one-argument integer-list and CPU int64 matrix fixtures, with independently computed oracles from requirements. Its baseline-only mutations remove subtraction by one or flip literal dim 0/1. These are deliberately narrow and benchmark-aware, not a general mutation engine. Other schemas require reviewed adapters/oracles. Gemini mock ranking bypasses scalar loading; public_input exposes source, assumptions, requirements and function only, but no live generation is implemented. Mock answers are oracle-informed. Dataset validation checks all 40 fixtures and fingerprints; it is outside measured execution budgets. General execution is in-process, with no hard timeout for Python; use only trusted terminating code. Lean timeout is per existing backend call. No arbitrary Tensor formalization is attempted.
+
+## Frozen evaluation protocol
+1. Freeze algorithm, ranking, mutations, model/version, prompt, domain, budgets, dependency versions and held-out manifest before actual runs. Review requirements independently of candidate outputs; keep labels and fixed source out of model prompts. Use neutral identifiers and remove fix-revealing metadata from actual prompts. Validate paired buggy/fixed cases against independent oracles before measuring; log rejected fixtures and reasons. Do not tune on held-out results.
+2. Compare shared initial LLM ranking, execution, symbolic and proposed on common supported cases. Separately report method-specific applicability and all-case localization (unsupported counts as miss). Report fixed completion and errors alongside false alarms; empty error rankings are not evidence of correctness. Use three fresh LLM repetitions for actual evaluation; mock repetitions are not independent LLM trials.
+3. Match Python observation caps, candidate limits and input domains; record solver calls, proof attempts, elapsed time and actual generation receipts. Shared generation cost is counted once, not four times. Reserved USD is not billed cost. Report unknown receipts separately. Existing scalar runner enumerates the finite grid before solver search, so do not claim test savings. Current Z3 baseline is finite-domain, not unrestricted SMT.
+4. Report Top-1/3/5, MRR, fixed false alarms, completion, translation consistency, fixed scalar proof success and paired ranking changes. A failed proof alone is not a bug; a proved scalar theorem is not proof of Python semantics. Mutation support differences can also reflect Lean model evaluation, not solely theorem proving. Compare common supported cases separately from all-case coverage. Report complexity and input-domain size separately; these fixtures confound them.
+5. Actual held-out dataset ingestion and live general-input LLM generation remain to be implemented/reviewed once real cases arrive. The present runner is an offline preparation tool, not a final paid experiment. Do not use mock accuracy as research evidence. General execution operators were selected with knowledge of controlled fixture types; do not claim unbiased held-out performance from these fixtures.
+
+Outputs: validation.json, results.json, summary.json/csv (overall and per level), proof_contribution.json, cost.json, budget.json. Existing output folders are not overwritten. Cost helper accepts receipt dictionaries for offline analysis; mock CLI has zero receipts. All 160 planned records include 40 explicit unsupported records (symbolic/proposed levels 3–4).

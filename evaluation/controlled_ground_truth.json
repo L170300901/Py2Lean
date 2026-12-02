@@ -1,0 +1,282 @@
+[
+  {
+    "case": "cases/controlled/L1_01_buggy",
+    "level": 1,
+    "buggy": true,
+    "fault_lines": [
+      2
+    ]
+  },
+  {
+    "case": "cases/controlled/L1_01_fixed",
+    "level": 1,
+    "buggy": false,
+    "fault_lines": []
+  },
+  {
+    "case": "cases/controlled/L1_02_buggy",
+    "level": 1,
+    "buggy": true,
+    "fault_lines": [
+      2
+    ]
+  },
+  {
+    "case": "cases/controlled/L1_02_fixed",
+    "level": 1,
+    "buggy": false,
+    "fault_lines": []
+  },
+  {
+    "case": "cases/controlled/L1_03_buggy",
+    "level": 1,
+    "buggy": true,
+    "fault_lines": [
+      2
+    ]
+  },
+  {
+    "case": "cases/controlled/L1_03_fixed",
+    "level": 1,
+    "buggy": false,
+    "fault_lines": []
+  },
+  {
+    "case": "cases/controlled/L1_04_buggy",
+    "level": 1,
+    "buggy": true,
+    "fault_lines": [
+      2
+    ]
+  },
+  {
+    "case": "cases/controlled/L1_04_fixed",
+    "level": 1,
+    "buggy": false,
+    "fault_lines": []
+  },
+  {
+    "case": "cases/controlled/L1_05_buggy",
+    "level": 1,
+    "buggy": true,
+    "fault_lines": [
+      2
+    ]
+  },
+  {
+    "case": "cases/controlled/L1_05_fixed",
+    "level": 1,
+    "buggy": false,
+    "fault_lines": []
+  },
+  {
+    "case": "cases/controlled/L2_01_buggy",
+    "level": 2,
+    "buggy": true,
+    "fault_lines": [
+      2
+    ]
+  },
+  {
+    "case": "cases/controlled/L2_01_fixed",
+    "level": 2,
+    "buggy": false,
+    "fault_lines": []
+  },
+  {
+    "case": "cases/controlled/L2_02_buggy",
+    "level": 2,
+    "buggy": true,
+    "fault_lines": [
+      2
+    ]
+  },
+  {
+    "case": "cases/controlled/L2_02_fixed",
+    "level": 2,
+    "buggy": false,
+    "fault_lines": []
+  },
+  {
+    "case": "cases/controlled/L2_03_buggy",
+    "level": 2,
+    "buggy": true,
+    "fault_lines": [
+      2
+    ]
+  },
+  {
+    "case": "cases/controlled/L2_03_fixed",
+    "level": 2,
+    "buggy": false,
+    "fault_lines": []
+  },
+  {
+    "case": "cases/controlled/L2_04_buggy",
+    "level": 2,
+    "buggy": true,
+    "fault_lines": [
+      2
+    ]
+  },
+  {
+    "case": "cases/controlled/L2_04_fixed",
+    "level": 2,
+    "buggy": false,
+    "fault_lines": []
+  },
+  {
+    "case": "cases/controlled/L2_05_buggy",
+    "level": 2,
+    "buggy": true,
+    "fault_lines": [
+      2
+    ]
+  },
+  {
+    "case": "cases/controlled/L2_05_fixed",
+    "level": 2,
+    "buggy": false,
+    "fault_lines": []
+  },
+  {
+    "case": "cases/controlled/L3_01_buggy",
+    "level": 3,
+    "buggy": true,
+    "fault_lines": [
+      3
+    ]
+  },
+  {
+    "case": "cases/controlled/L3_01_fixed",
+    "level": 3,
+    "buggy": false,
+    "fault_lines": []
+  },
+  {
+    "case": "cases/controlled/L3_02_buggy",
+    "level": 3,
+    "buggy": true,
+    "fault_lines": [
+      3
+    ]
+  },
+  {
+    "case": "cases/controlled/L3_02_fixed",
+    "level": 3,
+    "buggy": false,
+    "fault_lines": []
+  },
+  {
+    "case": "cases/controlled/L3_03_buggy",
+    "level": 3,
+    "buggy": true,
+    "fault_lines": [
+      3
+    ]
+  },
+  {
+    "case": "cases/controlled/L3_03_fixed",
+    "level": 3,
+    "buggy": false,
+    "fault_lines": []
+  },
+  {
+    "case": "cases/controlled/L3_04_buggy",
+    "level": 3,
+    "buggy": true,
+    "fault_lines": [
+      3
+    ]
+  },
+  {
+    "case": "cases/controlled/L3_04_fixed",
+    "level": 3,
+    "buggy": false,
+    "fault_lines": []
+  },
+  {
+    "case": "cases/controlled/L3_05_buggy",
+    "level": 3,
+    "buggy": true,
+    "fault_lines": [
+      3
+    ]
+  },
+  {
+    "case": "cases/controlled/L3_05_fixed",
+    "level": 3,
+    "buggy": false,
+    "fault_lines": []
+  },
+  {
+    "case": "cases/controlled/L4_01_buggy",
+    "level": 4,
+    "buggy": true,
+    "fault_lines": [
+      2
+    ]
+  },
+  {
+    "case": "cases/controlled/L4_01_fixed",
+    "level": 4,
+    "buggy": false,
+    "fault_lines": []
+  },
+  {
+    "case": "cases/controlled/L4_02_buggy",
+    "level": 4,
+    "buggy": true,
+    "fault_lines": [
+      2
+    ]
+  },
+  {
+    "case": "cases/controlled/L4_02_fixed",
+    "level": 4,
+    "buggy": false,
+    "fault_lines": []
+  },
+  {
+    "case": "cases/controlled/L4_03_buggy",
+    "level": 4,
+    "buggy": true,
+    "fault_lines": [
+      2
+    ]
+  },
+  {
+    "case": "cases/controlled/L4_03_fixed",
+    "level": 4,
+    "buggy": false,
+    "fault_lines": []
+  },
+  {
+    "case": "cases/controlled/L4_04_buggy",
+    "level": 4,
+    "buggy": true,
+    "fault_lines": [
+      2
+    ]
+  },
+  {
+    "case": "cases/controlled/L4_04_fixed",
+    "level": 4,
+    "buggy": false,
+    "fault_lines": []
+  },
+  {
+    "case": "cases/controlled/L4_05_buggy",
+    "level": 4,
+    "buggy": true,
+    "fault_lines": [
+      2
+    ]
+  },
+  {
+    "case": "cases/controlled/L4_05_fixed",
+    "level": 4,
+    "buggy": false,
+    "fault_lines": []
+  }
+]

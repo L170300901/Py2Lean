@@ -1,0 +1,1322 @@
+[
+  {
+    "key": "M17-fixed-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M09-buggy-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M01-buggy-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M10-fixed-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M18-fixed-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M19-buggy-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M06-fixed-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M05-fixed-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M14-buggy-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M15-buggy-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M15-fixed-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M06-buggy-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M20-fixed-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M20-buggy-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M18-fixed-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M04-buggy-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M19-fixed-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M18-fixed-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M15-fixed-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M07-buggy-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M14-fixed-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M03-fixed-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M07-buggy-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M09-fixed-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M02-buggy-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M04-buggy-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M11-buggy-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M20-fixed-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M09-fixed-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M12-fixed-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M02-fixed-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M13-fixed-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M05-fixed-lean-3",
+    "audit": {
+      "python": "missing_or_incompatible:ResponseParseError",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M04-fixed-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M17-buggy-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M01-fixed-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M11-fixed-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M16-buggy-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M05-buggy-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M10-fixed-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M06-fixed-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M03-fixed-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M13-fixed-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M15-buggy-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M19-fixed-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M10-buggy-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M12-buggy-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M07-buggy-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M17-fixed-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M03-buggy-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M01-buggy-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M14-buggy-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M13-buggy-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M19-buggy-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M02-fixed-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M20-buggy-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M08-fixed-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M09-buggy-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M03-fixed-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M10-buggy-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M19-buggy-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M16-buggy-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M08-fixed-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M05-fixed-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M09-buggy-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M01-fixed-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M11-buggy-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M07-fixed-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M11-buggy-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M10-buggy-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M18-buggy-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M16-fixed-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M12-fixed-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M16-buggy-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M06-buggy-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M17-fixed-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M03-buggy-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M15-fixed-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M03-buggy-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M02-buggy-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M08-fixed-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M04-fixed-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M10-fixed-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M11-fixed-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M13-buggy-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M20-fixed-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M12-buggy-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M02-fixed-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M17-buggy-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M01-buggy-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M13-fixed-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M05-buggy-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M13-buggy-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M07-fixed-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M16-fixed-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M14-buggy-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M20-buggy-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M19-fixed-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M02-buggy-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M06-buggy-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M04-fixed-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M12-fixed-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M08-buggy-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M08-buggy-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M17-buggy-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M04-buggy-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M15-buggy-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M07-fixed-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M18-buggy-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M11-fixed-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M14-fixed-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M08-buggy-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M05-buggy-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M18-buggy-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M06-fixed-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M09-fixed-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M14-fixed-lean-1",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M12-buggy-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M01-fixed-lean-2",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "M16-fixed-lean-3",
+    "audit": {
+      "python": "fresh_or_resumed_receipt",
+      "lean": "fresh_or_resumed_receipt"
+    }
+  },
+  {
+    "key": "cases/controlled/L1_01_buggy-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_01_buggy-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_01_buggy-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_01_fixed-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_01_fixed-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_01_fixed-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_02_buggy-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_02_buggy-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_02_buggy-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_02_fixed-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_02_fixed-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_02_fixed-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_03_buggy-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_03_buggy-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_03_buggy-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_03_fixed-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_03_fixed-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_03_fixed-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_04_buggy-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_04_buggy-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_04_buggy-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_04_fixed-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_04_fixed-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_04_fixed-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_05_buggy-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_05_buggy-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_05_buggy-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_05_fixed-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_05_fixed-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L1_05_fixed-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_01_buggy-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_01_buggy-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_01_buggy-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_01_fixed-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_01_fixed-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_01_fixed-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_02_buggy-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_02_buggy-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_02_buggy-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_02_fixed-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_02_fixed-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_02_fixed-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_03_buggy-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_03_buggy-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_03_buggy-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_03_fixed-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_03_fixed-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_03_fixed-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_04_buggy-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_04_buggy-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_04_buggy-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_04_fixed-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_04_fixed-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_04_fixed-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_05_buggy-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_05_buggy-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_05_buggy-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_05_fixed-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_05_fixed-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L2_05_fixed-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_01_buggy-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_01_buggy-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_01_buggy-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_01_fixed-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_01_fixed-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_01_fixed-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_02_buggy-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_02_buggy-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_02_buggy-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_02_fixed-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_02_fixed-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_02_fixed-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_03_buggy-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_03_buggy-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_03_buggy-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_03_fixed-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_03_fixed-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_03_fixed-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_04_buggy-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_04_buggy-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_04_buggy-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_04_fixed-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_04_fixed-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_04_fixed-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_05_buggy-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_05_buggy-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_05_buggy-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_05_fixed-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_05_fixed-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L3_05_fixed-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_01_buggy-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_01_buggy-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_01_buggy-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_01_fixed-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_01_fixed-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_01_fixed-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_02_buggy-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_02_buggy-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_02_buggy-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_02_fixed-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_02_fixed-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_02_fixed-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_03_buggy-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_03_buggy-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_03_buggy-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_03_fixed-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_03_fixed-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_03_fixed-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_04_buggy-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_04_buggy-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_04_buggy-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_04_fixed-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_04_fixed-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_04_fixed-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_05_buggy-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_05_buggy-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_05_buggy-r3",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_05_fixed-r1",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_05_fixed-r2",
+    "audit": {}
+  },
+  {
+    "key": "cases/controlled/L4_05_fixed-r3",
+    "audit": {}
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "key": "M18-buggy-lean-1",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Also return 'expr', a single Lean 4 expression for the OBSERVED behavior of the provided code on this scope, retaining any errors. The frozen expected expression is separate. Use only the named Rat inputs, integers, arithmetic, comparisons, ∧, ∨ and if/then/else. Use 1/1000000 for 1e-6. No definitions, tactics, casts or Markdown. \nInputs in order: upper diagonal\nScope: Test the single float32 matrix [[1,upper],[0,diagonal]] with upper in {-1,0,1} and diagonal in {-1,1,2}. Return the boolean membership value as 1 or 0, independent of the rank of the singleton result. Cholesky uses the lower triangle.\nRequirement: A real positive-definite matrix in this constraint must be symmetric and have positive eigenvalues.\nExpected scalar observation: if upper = 0 ∧ diagonal > 0 then 1 else 0\nAPI description:\nConstrain to positive-definite matrices.\nNumbered Python:\n1  class _PositiveDefinite(Constraint):\n2      \"\"\"\n3      Constrain to positive-definite matrices.\n4      \"\"\"\n5      event_dim = 2\n6  \n7      def check(self, value):\n8          # Assumes that the matrix or batch of matrices in value are symmetric\n9          # info == 0 means no error, that is, it's SPD\n10          return torch.linalg.cholesky_ex(value).info.eq(0).unsqueeze(0)",
+  "status": "received",
+  "reserved_usd": "0.06936",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1282,
+      "total_input_tokens": 438,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 438
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 70,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 70
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 774,
+      "initial_input_tokens": 438
+    },
+    "created": "2026-12-02T01:46:29Z",
+    "updated": "2026-12-02T01:46:29Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [10],\n  \"reason\": \"check omits a symmetry check and relies on cholesky_ex, which only inspects the lower triangle and ignores the upper off-diagonal entry.\",\n  \"expr\": \"if diagonal > 0 then 1 else 0\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.013974"
+}

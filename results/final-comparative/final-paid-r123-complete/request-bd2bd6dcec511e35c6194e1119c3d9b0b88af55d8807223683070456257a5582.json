@@ -1,0 +1,51 @@
+{
+  "key": "M09-fixed-lean-3",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Also return 'expr', a single Lean 4 expression for the OBSERVED behavior of the provided code on this scope, retaining any errors. The frozen expected expression is separate. Use only the named Rat inputs, integers, arithmetic, comparisons, ∧, ∨ and if/then/else. Use 1/1000000 for 1e-6. No definitions, tactics, casts or Markdown. \nInputs in order: dims\nScope: Two dense 2 by 2 inputs. dims is an integer in [-2,2]. Return 1 for a successful contraction and 0 for rejected dimension counts.\nRequirement: A negative count of contracted dimensions must be rejected.\nExpected scalar observation: if dims < 0 then 0 else 1\nAPI description:\nReturns a contraction of a and b over multiple dimensions.\n\n:attr:`tensordot` implements a generalized matrix product.\nNumbered Python:\n1  def tensordot(a, b, dims=2):\n2      r\"\"\"Returns a contraction of a and b over multiple dimensions.\n3  \n4      :attr:`tensordot` implements a generalized matrix product.\n5  \n6      Args:\n7        a (Tensor): Left tensor to contract\n8        b (Tensor): Right tensor to contract\n9        dims (int or tuple of two lists of integers): number of dimensions to\n10           contract or explicit lists of dimensions for :attr:`a` and\n11           :attr:`b` respectively\n12  \n13      When called with a non-negative integer argument :attr:`dims` = :math:`d`, and\n14      the number of dimensions of :attr:`a` and :attr:`b` is :math:`m` and :math:`n`,\n15      respectively, :func:`~torch.tensordot` computes\n16  \n17      .. math::\n18          r_{i_0,...,i_{m-d}, i_d,...,i_n}\n19            = \\sum_{k_0,...,k_{d-1}} a_{i_0,...,i_{m-d},k_0,...,k_{d-1}} \\times b_{k_0,...,k_{d-1}, i_d,...,i_n}.\n20  \n21      When called with :attr:`dims` of the list form, the given dimensions will be contracted\n22      in place of the last :math:`d` of :attr:`a` and the first :math:`d` of :math:`b`. The sizes\n23      in these dimensions must match, but :func:`~torch.tensordot` will deal with broadcasted\n24      dimensions.\n25  \n26      Examples::\n27  \n28          >>> a = torch.arange(60.).reshape(3, 4, 5)\n29          >>> b = torch.arange(24.).reshape(4, 3, 2)\n30          >>> torch.tensordot(a, b, dims=([1, 0], [0, 1]))\n31          tensor([[4400., 4730.],\n32                  [4532., 4874.],\n33                  [4664., 5018.],\n34                  [4796., 5162.],\n35                  [4928., 5306.]])\n36  \n37          >>> a = torch.randn(3, 4, 5, device='cuda')\n38          >>> b = torch.randn(4, 5, 6, device='cuda')\n39          >>> c = torch.tensordot(a, b, dims=2).cpu()\n40          tensor([[ 8.3504, -2.5436,  6.2922,  2.7556, -1.0732,  3.2741],\n41                  [ 3.3161,  0.0704,  5.0187, -0.4079, -4.3126,  4.8744],\n42                  [ 0.8223,  3.9445,  3.2168, -0.2400,  3.4117,  1.7780]])\n43  \n44      \"\"\"\n45      if isinstance(dims, (list, tuple)) or \\\n46         (isinstance(dims, torch.Tensor) and dims.numel() > 1):\n47          dims_a, dims_b = dims\n48      else:\n49          if isinstance(dims, torch.Tensor):\n50              dims = dims.item()\n51          if dims < 0:\n52              raise RuntimeError(\"tensordot expects dims >= 0, but got dims={}\".format(dims))\n53          dims_a = list(range(-dims, 0))\n54          dims_b = list(range(dims))\n55      return torch._C._VariableFunctions.tensordot(a, b, dims_a, dims_b)",
+  "status": "received",
+  "reserved_usd": "0.075516",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1966,
+      "total_input_tokens": 1286,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 1286
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 79,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 79
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 601,
+      "initial_input_tokens": 1286
+    },
+    "created": "2026-12-02T02:47:07Z",
+    "updated": "2026-12-02T02:47:07Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [],\n  \"reason\": \"Lines 51-52 explicitly check for dims < 0 and raise a RuntimeError, while non-negative dims in [0, 2] succeed for 2x2 tensors.\",\n  \"expr\": \"if dims < 0 then 0 else 1\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.014058"
+}

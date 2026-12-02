@@ -1,0 +1,5 @@
+method,jobs,supported,errors,buggy_supported,top1_hits,top1,top3,top5,mrr,top1_all,fixed_completed,false_alarms,fpr
+Gemini,120,120,1,60,57,0.95,1.0,1.0,0.975,0.95,59,0,0.0
+Execution,120,120,1,60,57,0.95,1.0,1.0,0.975,0.95,59,0,0.0
+Symbolic,120,120,1,60,57,0.95,1.0,1.0,0.975,0.95,59,0,0.0
+Proposed,120,120,1,60,57,0.95,1.0,1.0,0.975,0.95,59,0,0.0

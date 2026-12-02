@@ -1,0 +1,51 @@
+{
+  "key": "M06-fixed-lean-2",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Also return 'expr', a single Lean 4 expression for the OBSERVED behavior of the provided code on this scope, retaining any errors. The frozen expected expression is separate. Use only the named Rat inputs, integers, arithmetic, comparisons, ∧, ∨ and if/then/else. Use 1/1000000 for 1e-6. No definitions, tactics, casts or Markdown. \nInputs in order: cycle momentum\nScope: Return constructor acceptance as 1 or 0. cycle is cycle_momentum, momentum indicates a momentum entry in the single optimizer group and defaults. Each is 0 or 1. Use a valid triangular schedule, last_epoch=-1; base scheduler bookkeeping is out of scope.\nRequirement: Initialization can proceed without reading or writing a momentum entry.\nExpected scalar observation: if cycle = 0 ∨ momentum = 1 then 1 else 0\nAPI description:\nSets the learning rate of each parameter group according to cyclical learning rate policy (CLR).\n\nThe policy cycles the learning rate between two boundaries with a constant frequency,\nas detailed in the paper `Cyclical Learning Rates for Training Neural Networks`_.\nThe distance between the two boundaries can be scaled on a per-iteration\nor per-cycle basis.\n\nCyclical learning rate policy changes the learning rate after every batch.\n`step` should be called after a batch has been used for training.\n\nThis class has three built-in policies, as put forth in the paper:\n\n* \"triangular\": A basic triangular cycle without amplitude scaling.\n* \"triangular2\": A basic triangular cycle that scales initial amplitude by half each cycle.\n* \"exp_range\": A cycle that scales initial amplitude by :math:`\\text{gamma}^{\\text{cycle iterations}}`\n  at each cycle iteration.\n\nThis implementation was adapted from the github repo: `bckenstler/CLR`_\nNumbered Python:\n1  def __init__(self,\n2               optimizer,\n3               base_lr,\n4               max_lr,\n5               step_size_up=2000,\n6               step_size_down=None,\n7               mode='triangular',\n8               gamma=1.,\n9               scale_fn=None,\n10               scale_mode='cycle',\n11               cycle_momentum=True,\n12               base_momentum=0.8,\n13               max_momentum=0.9,\n14               last_epoch=-1):\n15  \n16      if not isinstance(optimizer, Optimizer):\n17          raise TypeError('{} is not an Optimizer'.format(\n18              type(optimizer).__name__))\n19      self.optimizer = optimizer\n20  \n21      base_lrs = self._format_param('base_lr', optimizer, base_lr)\n22      if last_epoch == -1:\n23          for lr, group in zip(base_lrs, optimizer.param_groups):\n24              group['lr'] = lr\n25  \n26      self.max_lrs = self._format_param('max_lr', optimizer, max_lr)\n27  \n28      step_size_up = float(step_size_up)\n29      step_size_down = float(step_size_down) if step_size_down is not None else step_size_up\n30      self.total_size = step_size_up + step_size_down\n31      self.step_ratio = step_size_up / self.total_size\n32  \n33      if mode not in ['triangular', 'triangular2', 'exp_range'] \\\n34              and scale_fn is None:\n35          raise ValueError('mode is invalid and scale_fn is None')\n36  \n37      self.mode = mode\n38      self.gamma = gamma\n39  \n40      if scale_fn is None:\n41          if self.mode == 'triangular':\n42              self.scale_fn = self._triangular_scale_fn\n43              self.scale_mode = 'cycle'\n44          elif self.mode == 'triangular2':\n45              self.scale_fn = self._triangular2_scale_fn\n46              self.scale_mode = 'cycle'\n47          elif self.mode == 'exp_range':\n48              self.scale_fn = self._exp_range_scale_fn\n49              self.scale_mode = 'iterations'\n50      else:\n51          self.scale_fn = scale_fn\n52          self.scale_mode = scale_mode\n53  \n54      self.cycle_momentum = cycle_momentum\n55      if cycle_momentum:\n56          if 'momentum' not in optimizer.defaults:\n57              raise ValueError('optimizer must support momentum with `cycle_momentum` option enabled')\n58  \n59          base_momentums = self._format_param('base_momentum', optimizer, base_momentum)\n60          if last_epoch == -1:\n61              for momentum, group in zip(base_momentums, optimizer.param_groups):\n62                  group['momentum'] = momentum\n63          self.base_momentums = list(map(lambda group: group['momentum'], optimizer.param_groups))\n64          self.max_momentums = self._format_param('max_momentum', optimizer, max_momentum)\n65  \n66      super(CyclicLR, self).__init__(optimizer, last_epoch)",
+  "status": "received",
+  "reserved_usd": "0.07905",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 2147,
+      "total_input_tokens": 1358,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 1358
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 68,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 68
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 721,
+      "initial_input_tokens": 1358
+    },
+    "created": "2026-12-02T02:26:31Z",
+    "updated": "2026-12-02T02:26:31Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\"lines\": [], \"reason\": \"When cycle_momentum is False, momentum entries are not read or written; when True, momentum in optimizer.defaults is checked and raises ValueError if missing, matching the expected behavior.\", \"expr\": \"if cycle = 0 ∨ momentum = 1 then 1 else 0\"}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.015909"
+}

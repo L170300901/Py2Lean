@@ -1,0 +1,51 @@
+{
+  "key": "M20-fixed-python-3",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: exponent\nScope: Positive real inputs and scalar exponent in {-3,-1,1,3}. Observe the declared sign of the transform as an integer.\nRequirement: Raising a positive value to a negative exponent is decreasing and raising it to a positive exponent is increasing.\nExpected scalar observation: if exponent > 0 then 1 else -1\nAPI description:\nTransform via the mapping :math:`y = x^{\\text{exponent}}`.\nNumbered Python:\n1  class PowerTransform(Transform):\n2      r\"\"\"\n3      Transform via the mapping :math:`y = x^{\\text{exponent}}`.\n4      \"\"\"\n5      domain = constraints.positive\n6      codomain = constraints.positive\n7      bijective = True\n8  \n9      def __init__(self, exponent, cache_size=0):\n10          super().__init__(cache_size=cache_size)\n11          (self.exponent,) = broadcast_all(exponent)\n12  \n13      def with_cache(self, cache_size=1):\n14          if self._cache_size == cache_size:\n15              return self\n16          return PowerTransform(self.exponent, cache_size=cache_size)\n17  \n18      @lazy_property\n19      def sign(self):\n20          return self.exponent.sign()\n21  \n22      def __eq__(self, other):\n23          if not isinstance(other, PowerTransform):\n24              return False\n25          return self.exponent.eq(other.exponent).all().item()\n26  \n27      def _call(self, x):\n28          return x.pow(self.exponent)\n29  \n30      def _inverse(self, y):\n31          return y.pow(1 / self.exponent)\n32  \n33      def log_abs_det_jacobian(self, x, y):\n34          return (self.exponent * y / x).abs().log()\n35  \n36      def forward_shape(self, shape):\n37          return torch.broadcast_shapes(shape, getattr(self.exponent, \"shape\", ()))\n38  \n39      def inverse_shape(self, shape):\n40          return torch.broadcast_shapes(shape, getattr(self.exponent, \"shape\", ()))",
+  "status": "received",
+  "reserved_usd": "0.07122",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1495,
+      "total_input_tokens": 664,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 664
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 62,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 62
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 769,
+      "initial_input_tokens": 664
+    },
+    "created": "2026-12-02T02:18:36Z",
+    "updated": "2026-12-02T02:18:36Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [],\n  \"reason\": \"PowerTransform.sign returns self.exponent.sign(), which evaluates to -1 for negative exponents (-3, -1) and 1 for positive exponents (1, 3), matching the requirement.\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.014457"
+}

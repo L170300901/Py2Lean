@@ -1,0 +1,9 @@
+dataset,errors,fixed_completed,fpr,method,mrr,recorded,supported,top1,top1_all,top3,top5,unsupported
+controlled,0,60,0.0,gemini,1.0,120,120,1.0,1.0,1.0,1.0,0
+controlled,0,60,0.0,execution,1.0,120,120,1.0,1.0,1.0,1.0,0
+controlled,0,30,0.0,symbolic,1.0,120,60,1.0,0.5,1.0,1.0,60
+controlled,0,30,0.0,proposed,1.0,120,60,1.0,0.5,1.0,1.0,60
+historical,1,59,0.0,gemini,0.975,120,120,0.95,0.95,1.0,1.0,0
+historical,1,59,0.0,execution,0.975,120,120,0.95,0.95,1.0,1.0,0
+historical,1,59,0.0,symbolic,0.975,120,120,0.95,0.95,1.0,1.0,0
+historical,1,59,0.0,proposed,0.975,120,120,0.95,0.95,1.0,1.0,0

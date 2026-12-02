@@ -1,0 +1,51 @@
+{
+  "key": "M19-fixed-python-2",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: code grad\nScope: Lower bound 0, upper bound 0.7 (Python float). code=0,1,2 selects the exactly representable bfloat16 input 0.5, 0.69921875, 0.75 respectively. grad is a bfloat16 upstream gradient in {-1,0,1}. Return the gradient value. When present, pw_cast_for_opmath promotes inputs to float32 for computation.\nRequirement: The gradient passes through strictly inside the float bounds and is zero outside.\nExpected scalar observation: if code < 2 then grad else 0\nAPI description:\nhardtanh(input, min_val=-1., max_val=1., inplace=False) -> Tensor\n\nApplies the HardTanh function element-wise. See :class:`~torch.nn.Hardtanh` for more\ndetails.\nNumbered Python:\n1  @pw_cast_for_opmath\n2  def hardtanh_backward(\n3      grad_output: Tensor, self: Tensor, min_val: float, max_val: float\n4  ):\n5      # Compare in opmath (compute) dtype to match the eager kernel, which casts\n6      # self to opmath_t before comparing against the float bounds. Comparing in\n7      # the low-precision input dtype would round the bound and misclassify\n8      # boundary values (e.g. bf16(0.7) == 0.69921875 vs max_val=0.7).\n9      return torch.where((self <= min_val) | (self >= max_val), 0.0, grad_output)",
+  "status": "received",
+  "reserved_usd": "0.069396",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1440,
+      "total_input_tokens": 495,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 495
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 104,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 104
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 841,
+      "initial_input_tokens": 495
+    },
+    "created": "2026-12-02T02:42:50Z",
+    "updated": "2026-12-02T02:42:50Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [],\n  \"reason\": \"The @pw_cast_for_opmath decorator promotes the bfloat16 inputs to float32 before the comparisons against min_val (0) and max_val (0.7), so 0.5 and 0.69921875 are strictly inside the bounds and pass grad through, while 0.75 is outside and yields 0.0.\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.01566"
+}

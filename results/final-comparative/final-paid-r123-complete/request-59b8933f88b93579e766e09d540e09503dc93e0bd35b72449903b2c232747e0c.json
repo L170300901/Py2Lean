@@ -1,0 +1,51 @@
+{
+  "key": "M01-fixed-lean-2",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Also return 'expr', a single Lean 4 expression for the OBSERVED behavior of the provided code on this scope, retaining any errors. The frozen expected expression is separate. Use only the named Rat inputs, integers, arithmetic, comparisons, ∧, ∨ and if/then/else. Use 1/1000000 for 1e-6. No definitions, tactics, casts or Markdown. \nInputs in order: p g lr weight_decay\nScope: One dense CPU float64 parameter p and gradient g. Use the single-tensor path, maximize=True, momentum=0, dampening=0, nesterov=False, nonnegative learning rate and L2 weight decay. Return the updated parameter.\nRequirement: The next parameter is p − lr × (−g + weight_decay × p).\nExpected scalar observation: p - lr * (-g + weight_decay * p)\nAPI description:\nImplements stochastic gradient descent (optionally with momentum).\n\n.. math::\n   \\begin{aligned}\n        &\\rule{110mm}{0.4pt}                                                                 \\\\\n        &\\textbf{input}      : \\gamma \\text{ (lr)}, \\: \\theta_0 \\text{ (params)}, \\: f(\\theta)\n            \\text{ (objective)}, \\: \\lambda \\text{ (weight decay)},                          \\\\\n        &\\hspace{13mm} \\:\\mu \\text{ (momentum)}, \\:\\tau \\text{ (dampening)},\n        \\:\\textit{ nesterov,}\\:\\textit{ maximize}                                     \\\\[-1.ex]\n        &\\rule{110mm}{0.4pt}                                                                 \\\\\n        &\\textbf{for} \\: t=1 \\: \\textbf{to} \\: \\ldots \\: \\textbf{do}                         \\\\\n        &\\hspace{5mm}\\textbf{if} \\: \\textit{maximize}:                                       \\\\\n        &\\hspace{10mm}g_t           \\leftarrow   -\\nabla_{\\theta} f_t (\\theta_{t-1})         \\\\\n        &\\hspace{5mm}\\textbf{else}                                                           \\\\\n        &\\hspace{10mm}g_t           \\leftarrow   \\nabla_{\\theta} f_t (\\theta_{t-1})          \\\\\n        &\\hspace{5mm}\\textbf{if} \\: \\lambda \\neq 0                                           \\\\\n        &\\hspace{10mm} g_t \\leftarrow g_t + \\lambda  \\theta_{t-1}                            \\\\\n        &\\hspace{5mm}\\textbf{if} \\: \\mu \\neq 0                                               \\\\\n        &\\hspace{10mm}\\textbf{if} \\: t > 1                                                   \\\\\n        &\\hspace{15mm} \\textbf{b}_t \\leftarrow \\mu \\textbf{b}_{t-1} + (1-\\tau) g_t           \\\\\n        &\\hspace{10mm}\\textbf{else}                                                          \\\\\n        &\\hspace{15mm} \\textbf{b}_t \\leftarrow g_t                                           \\\\\n        &\\hspace{10mm}\\textbf{if} \\: \\textit{nesterov}                                       \\\\\n        &\\hspace{15mm} g_t \\leftarrow g_{t} + \\mu \\textbf{b}_t                               \\\\\n        &\\hspace{10mm}\\textbf{else}                                                   \\\\[-1.ex]\n        &\\hspace{15mm} g_t  \\leftarrow  \\textbf{b}_t                                         \\\\\n        &\\hspace{5mm}\\theta_t \\leftarrow \\theta_{t-1} - \\gamma g_t                    \\\\[-1.ex]\n        &\\rule{110mm}{0.4pt}                                                          \\\\[-1.ex]\n        &\\bf{return} \\:  \\theta_t                                                     \\\\[-1.ex]\n        &\\rule{110mm}{0.4pt}                                                          \\\\[-1.ex]\n   \\end{aligned}\n\nNesterov momentum is based on the formula from\n`On the importance of initialization and momentum in deep learning`__.\nNumbered Python:\n1  def _single_tensor_sgd(params: List[Tensor],\n2                         d_p_list: List[Tensor],\n3                         momentum_buffer_list: List[Optional[Tensor]],\n4                         *,\n5                         weight_decay: float,\n6                         momentum: float,\n7                         lr: float,\n8                         dampening: float,\n9                         nesterov: bool,\n10                         maximize: bool,\n11                         has_sparse_grad: bool):\n12  \n13      for i, param in enumerate(params):\n14          d_p = d_p_list[i] if not maximize else -d_p_list[i]\n15  \n16          if weight_decay != 0:\n17              d_p = d_p.add(param, alpha=weight_decay)\n18  \n19          if momentum != 0:\n20              buf = momentum_buffer_list[i]\n21  \n22              if buf is None:\n23                  buf = torch.clone(d_p).detach()\n24                  momentum_buffer_list[i] = buf\n25              else:\n26                  buf.mul_(momentum).add_(d_p, alpha=1 - dampening)\n27  \n28              if nesterov:\n29                  d_p = d_p.add(buf, alpha=momentum)\n30              else:\n31                  d_p = buf\n32  \n33          param.add_(d_p, alpha=-lr)",
+  "status": "received",
+  "reserved_usd": "0.079656",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1937,
+      "total_input_tokens": 1378,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 1378
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 79,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 79
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 480,
+      "initial_input_tokens": 1378
+    },
+    "created": "2026-12-02T02:59:15Z",
+    "updated": "2026-12-02T02:59:15Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"lines\": [],\n  \"reason\": \"With maximize=True and momentum=0, the code negates g, adds weight_decay * p when weight_decay is nonzero, and updates p by adding -lr * d_p, matching the requirement.\",\n  \"expr\": \"p - lr * (-g + weight_decay * p)\"\n}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.012519"
+}

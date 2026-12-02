@@ -1,0 +1,51 @@
+{
+  "key": "cases/controlled/L1_05_buggy-1-rank",
+  "prompt": "Return JSON {\"lines\": []} with up to five distinct suspicious original source line numbers; empty if correct. {\"function\": \"target\", \"source\": \"def target(a, b):\\n    return a + b\\n\", \"assumptions\": {\"parameters\": [\"a\", \"b\"], \"domain\": {\"a\": [-1, 0, 1, 2], \"b\": [-1, 0, 1, 2]}, \"precondition\": \"True\"}, \"requirements\": {\"expected\": \"a - b\"}}",
+  "status": "received",
+  "reserved_usd": "0.065535",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 285,
+      "total_input_tokens": 145,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 145
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 12,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 12
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 128,
+      "initial_input_tokens": 145
+    },
+    "created": "2026-12-02T01:49:11Z",
+    "updated": "2026-12-02T01:49:11Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "Eo0ECooEAVjVB3s9DAFpOh8kuxXA+gqoUyqMh3YJwvaH+b3WKJRSo2CjAB+OA2iVoPSTJK5+vAF5/vl1w9SwAM3JwPydiduDIW2x7+iKwAOGAdbPPqcanxeFEJuQnstg+x71bSGu97i7lDarv5NWQNXNjy6CZH4fhk8N8Ib/lSoMahAJ+UVjr7pSmq4CobNj2/XElsgx9GCmQ89sK/z+N3z6jmjmUS34au6KAMabDftlPV1Jt0RFNk66gKPxl6Vkl+cdTmxfCNbFfQMHF3YeprryTEoe8+3VAf9C9ss+6kSdSmatEzD3Gg0X2oVndq6SWs9ePUCDqYAJth6746nL1TRaf84+FBoStLHtr46whNAaBsnJMjuYPrwz7fzEhJ5pU6EcsOySRPBbn7XSFmPb6MWK8R5tLUFaRtZ/l6gCBT4x+bSIXL8ff5V1rIpo/EzzHSB7o2xuFCgn2S7VgvKL9AUVWfV2EZjZXbwZPAk0YTR7T7H3+bgq+F1JriZchaXhMb1Y6D9O4Onykx0ulaFl7FixXVqUs8pnoT97XU4MplDeg2o7PYzoofvyOqSjTAAnY4mstXZtyj7kG7PEzHvgMus1VxVuf/YTSR9KRf6OLlHTdORHr+20DQhiLfOKrCX3F9rBOlTaWzx/+a9a6ckc4XTGAcsWhZuLZKaHz2GCx0+T7nVkDqTfQfT58EgoJ4QL",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\"lines\": [2]}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.002535"
+}

@@ -1,0 +1,3 @@
+{
+  "expected": "if (a < b) \u2228 (b < c) then 1 else 0"
+}

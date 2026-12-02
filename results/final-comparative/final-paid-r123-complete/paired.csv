@@ -1,0 +1,241 @@
+case,changed,dataset,proposed_rank,proposed_status,proved,repeat,symbolic_rank,symbolic_status,version
+M17,False,historical,[],no_observed_violation,,2,[],no_observed_violation,fixed
+M09,False,historical,"[51, 52, 53, 1, 45]",evaluated,,2,"[51, 52, 53, 1, 45]",evaluated,buggy
+M01,False,historical,"[15, 33, 17, 34, 1]",evaluated,,1,"[15, 33, 17, 34, 1]",evaluated,buggy
+M10,False,historical,[],no_observed_violation,,3,[],no_observed_violation,fixed
+M18,False,historical,[],no_observed_violation,,1,[],no_observed_violation,fixed
+M19,False,historical,"[4, 1]",evaluated,,2,"[4, 1]",evaluated,buggy
+M06,False,historical,[],no_observed_violation,,3,[],no_observed_violation,fixed
+M05,False,historical,[],no_observed_violation,,2,[],no_observed_violation,fixed
+M14,False,historical,"[2, 3, 1]",evaluated,,2,"[2, 3, 1]",evaluated,buggy
+M15,False,historical,"[6, 5, 1, 2, 3]",evaluated,,1,"[6, 5, 1, 2, 3]",evaluated,buggy
+M15,False,historical,[],no_observed_violation,,3,[],no_observed_violation,fixed
+M06,False,historical,"[63, 55, 1, 16, 19]",evaluated,,2,"[63, 55, 1, 16, 19]",evaluated,buggy
+M20,False,historical,[],no_observed_violation,,3,[],no_observed_violation,fixed
+M20,False,historical,"[8, 10, 11, 12]",evaluated,,1,"[8, 10, 11, 12]",evaluated,buggy
+M18,False,historical,[],no_observed_violation,,3,[],no_observed_violation,fixed
+M04,False,historical,"[3, 6, 9, 10, 11]",evaluated,,1,"[3, 6, 9, 10, 11]",evaluated,buggy
+M19,False,historical,[],no_observed_violation,,1,[],no_observed_violation,fixed
+M18,False,historical,[],no_observed_violation,,2,[],no_observed_violation,fixed
+M15,False,historical,[],no_observed_violation,,2,[],no_observed_violation,fixed
+M07,False,historical,"[2, 1]",evaluated,,1,"[2, 1]",evaluated,buggy
+M14,False,historical,[],no_observed_violation,,2,[],no_observed_violation,fixed
+M03,False,historical,[],no_observed_violation,,1,[],no_observed_violation,fixed
+M07,False,historical,"[2, 1]",evaluated,,2,"[2, 1]",evaluated,buggy
+M09,False,historical,[],no_observed_violation,,2,[],no_observed_violation,fixed
+M02,False,historical,"[10, 13, 14, 15, 1]",evaluated,,3,"[10, 13, 14, 15, 1]",evaluated,buggy
+M04,False,historical,"[3, 6, 9, 10, 11]",evaluated,,3,"[3, 6, 9, 10, 11]",evaluated,buggy
+M11,False,historical,"[21, 1, 2, 12, 14]",evaluated,,3,"[21, 1, 2, 12, 14]",evaluated,buggy
+M20,False,historical,[],no_observed_violation,,2,[],no_observed_violation,fixed
+M09,False,historical,[],no_observed_violation,,1,[],no_observed_violation,fixed
+M12,False,historical,[],no_observed_violation,,3,[],no_observed_violation,fixed
+M02,False,historical,[],no_observed_violation,,3,[],no_observed_violation,fixed
+M13,False,historical,[],no_observed_violation,,3,[],no_observed_violation,fixed
+M05,False,historical,[],generation_incomplete,,3,[],generation_incomplete,fixed
+M04,False,historical,[],no_observed_violation,,1,[],no_observed_violation,fixed
+M17,False,historical,"[7, 1, 2, 6]",evaluated,,1,"[7, 1, 2, 6]",evaluated,buggy
+M01,False,historical,[],no_observed_violation,,1,[],no_observed_violation,fixed
+M11,False,historical,[],no_observed_violation,,2,[],no_observed_violation,fixed
+M16,False,historical,"[45, 10, 9, 1, 11]",evaluated,,1,"[45, 10, 9, 1, 11]",evaluated,buggy
+M05,False,historical,"[16, 59, 57, 62, 1]",evaluated,,3,"[16, 59, 57, 62, 1]",evaluated,buggy
+M10,False,historical,[],no_observed_violation,,2,[],no_observed_violation,fixed
+M06,False,historical,[],no_observed_violation,,2,[],no_observed_violation,fixed
+M03,False,historical,[],no_observed_violation,,3,[],no_observed_violation,fixed
+M13,False,historical,[],no_observed_violation,,1,[],no_observed_violation,fixed
+M15,False,historical,"[6, 5, 1, 2, 3]",evaluated,,2,"[6, 5, 1, 2, 3]",evaluated,buggy
+M19,False,historical,[],no_observed_violation,,3,[],no_observed_violation,fixed
+M10,False,historical,"[12, 1, 2, 3, 4]",evaluated,,3,"[12, 1, 2, 3, 4]",evaluated,buggy
+M12,False,historical,"[2, 1]",evaluated,,1,"[2, 1]",evaluated,buggy
+M07,False,historical,"[2, 1]",evaluated,,3,"[2, 1]",evaluated,buggy
+M17,False,historical,[],no_observed_violation,,3,[],no_observed_violation,fixed
+M03,False,historical,"[1, 2, 4, 7, 8]",evaluated,,1,"[1, 2, 4, 7, 8]",evaluated,buggy
+M01,False,historical,"[15, 33, 17, 16, 34]",evaluated,,3,"[15, 33, 17, 16, 34]",evaluated,buggy
+M14,False,historical,"[2, 3, 1]",evaluated,,1,"[2, 3, 1]",evaluated,buggy
+M13,False,historical,"[2, 1]",evaluated,,2,"[2, 1]",evaluated,buggy
+M19,False,historical,"[4, 1]",evaluated,,3,"[4, 1]",evaluated,buggy
+M02,False,historical,[],no_observed_violation,,2,[],no_observed_violation,fixed
+M20,False,historical,"[8, 10, 11, 12]",evaluated,,2,"[8, 10, 11, 12]",evaluated,buggy
+M08,False,historical,[],no_observed_violation,,1,[],no_observed_violation,fixed
+M09,False,historical,"[51, 52, 53, 1, 45]",evaluated,,3,"[51, 52, 53, 1, 45]",evaluated,buggy
+M03,False,historical,[],no_observed_violation,,2,[],no_observed_violation,fixed
+M10,False,historical,"[12, 1, 2, 3, 4]",evaluated,,2,"[12, 1, 2, 3, 4]",evaluated,buggy
+M19,False,historical,"[4, 1]",evaluated,,1,"[4, 1]",evaluated,buggy
+M16,False,historical,"[45, 10, 9, 1, 11]",evaluated,,3,"[45, 10, 9, 1, 11]",evaluated,buggy
+M08,False,historical,[],no_observed_violation,,3,[],no_observed_violation,fixed
+M05,False,historical,[],no_observed_violation,,1,[],no_observed_violation,fixed
+M09,False,historical,"[51, 52, 53, 1, 45]",evaluated,,1,"[51, 52, 53, 1, 45]",evaluated,buggy
+M01,False,historical,[],no_observed_violation,,3,[],no_observed_violation,fixed
+M11,False,historical,"[21, 20, 1, 2, 12]",evaluated,,2,"[21, 20, 1, 2, 12]",evaluated,buggy
+M07,False,historical,[],no_observed_violation,,1,[],no_observed_violation,fixed
+M11,False,historical,"[21, 1, 2, 12, 14]",evaluated,,1,"[21, 1, 2, 12, 14]",evaluated,buggy
+M10,False,historical,"[12, 1, 2, 3, 4]",evaluated,,1,"[12, 1, 2, 3, 4]",evaluated,buggy
+M18,False,historical,"[10, 7]",evaluated,,3,"[10, 7]",evaluated,buggy
+M16,False,historical,[],no_observed_violation,,1,[],no_observed_violation,fixed
+M12,False,historical,[],no_observed_violation,,2,[],no_observed_violation,fixed
+M16,False,historical,"[45, 10, 9, 1, 11]",evaluated,,2,"[45, 10, 9, 1, 11]",evaluated,buggy
+M06,False,historical,"[63, 55, 1, 16, 19]",evaluated,,3,"[63, 55, 1, 16, 19]",evaluated,buggy
+M17,False,historical,[],no_observed_violation,,1,[],no_observed_violation,fixed
+M03,False,historical,"[1, 2, 4, 7, 8]",evaluated,,2,"[1, 2, 4, 7, 8]",evaluated,buggy
+M15,False,historical,[],no_observed_violation,,1,[],no_observed_violation,fixed
+M03,False,historical,"[1, 2, 4, 7, 8]",evaluated,,3,"[1, 2, 4, 7, 8]",evaluated,buggy
+M02,False,historical,"[10, 13, 14, 15, 1]",evaluated,,2,"[10, 13, 14, 15, 1]",evaluated,buggy
+M08,False,historical,[],no_observed_violation,,2,[],no_observed_violation,fixed
+M04,False,historical,[],no_observed_violation,,3,[],no_observed_violation,fixed
+M10,False,historical,[],no_observed_violation,,1,[],no_observed_violation,fixed
+M11,False,historical,[],no_observed_violation,,3,[],no_observed_violation,fixed
+M13,False,historical,"[2, 1]",evaluated,,3,"[2, 1]",evaluated,buggy
+M20,False,historical,[],no_observed_violation,,1,[],no_observed_violation,fixed
+M12,False,historical,"[2, 1]",evaluated,,2,"[2, 1]",evaluated,buggy
+M02,False,historical,[],no_observed_violation,,1,[],no_observed_violation,fixed
+M17,False,historical,"[7, 1, 2, 6]",evaluated,,3,"[7, 1, 2, 6]",evaluated,buggy
+M01,False,historical,"[15, 33, 17, 16, 34]",evaluated,,2,"[15, 33, 17, 16, 34]",evaluated,buggy
+M13,False,historical,[],no_observed_violation,,2,[],no_observed_violation,fixed
+M05,False,historical,"[16, 59, 57, 58, 62]",evaluated,,2,"[16, 59, 57, 58, 62]",evaluated,buggy
+M13,False,historical,"[2, 1]",evaluated,,1,"[2, 1]",evaluated,buggy
+M07,False,historical,[],no_observed_violation,,2,[],no_observed_violation,fixed
+M16,False,historical,[],no_observed_violation,,2,[],no_observed_violation,fixed
+M14,False,historical,"[2, 3, 1]",evaluated,,3,"[2, 3, 1]",evaluated,buggy
+M20,False,historical,"[8, 10, 11, 12]",evaluated,,3,"[8, 10, 11, 12]",evaluated,buggy
+M19,False,historical,[],no_observed_violation,,2,[],no_observed_violation,fixed
+M02,False,historical,"[10, 13, 14, 15, 1]",evaluated,,1,"[10, 13, 14, 15, 1]",evaluated,buggy
+M06,False,historical,"[63, 55, 1, 16, 19]",evaluated,,1,"[63, 55, 1, 16, 19]",evaluated,buggy
+M04,False,historical,[],no_observed_violation,,2,[],no_observed_violation,fixed
+M12,False,historical,[],no_observed_violation,,1,[],no_observed_violation,fixed
+M08,False,historical,"[3, 1, 2]",evaluated,,3,"[3, 1, 2]",evaluated,buggy
+M08,False,historical,"[3, 1, 2]",evaluated,,2,"[3, 1, 2]",evaluated,buggy
+M17,False,historical,"[7, 1, 2, 6]",evaluated,,2,"[7, 1, 2, 6]",evaluated,buggy
+M04,False,historical,"[3, 6, 9, 10, 11]",evaluated,,2,"[3, 6, 9, 10, 11]",evaluated,buggy
+M15,False,historical,"[6, 5, 1, 2, 3]",evaluated,,3,"[6, 5, 1, 2, 3]",evaluated,buggy
+M07,False,historical,[],no_observed_violation,,3,[],no_observed_violation,fixed
+M18,False,historical,"[10, 7]",evaluated,,2,"[10, 7]",evaluated,buggy
+M11,False,historical,[],no_observed_violation,,1,[],no_observed_violation,fixed
+M14,False,historical,[],no_observed_violation,,3,[],no_observed_violation,fixed
+M08,False,historical,"[3, 1, 2]",evaluated,,1,"[3, 1, 2]",evaluated,buggy
+M05,False,historical,"[16, 59, 57, 62, 1]",evaluated,,1,"[16, 59, 57, 62, 1]",evaluated,buggy
+M18,False,historical,"[10, 7]",evaluated,,1,"[10, 7]",evaluated,buggy
+M06,False,historical,[],no_observed_violation,,1,[],no_observed_violation,fixed
+M09,False,historical,[],no_observed_violation,,3,[],no_observed_violation,fixed
+M14,False,historical,[],no_observed_violation,,1,[],no_observed_violation,fixed
+M12,False,historical,"[2, 1]",evaluated,,3,"[2, 1]",evaluated,buggy
+M01,False,historical,[],no_observed_violation,,2,[],no_observed_violation,fixed
+M16,False,historical,[],no_observed_violation,,3,[],no_observed_violation,fixed
+cases/controlled/L1_01_buggy,False,controlled,[2],violation_observed,False,1,[2],violation_observed,buggy
+cases/controlled/L1_01_buggy,False,controlled,[2],violation_observed,False,2,[2],violation_observed,buggy
+cases/controlled/L1_01_buggy,False,controlled,[2],violation_observed,False,3,[2],violation_observed,buggy
+cases/controlled/L1_01_fixed,False,controlled,[],no_observed_violation,True,1,[],no_observed_violation,fixed
+cases/controlled/L1_01_fixed,False,controlled,[],no_observed_violation,True,2,[],no_observed_violation,fixed
+cases/controlled/L1_01_fixed,False,controlled,[],no_observed_violation,True,3,[],no_observed_violation,fixed
+cases/controlled/L1_02_buggy,False,controlled,[2],violation_observed,False,1,[2],violation_observed,buggy
+cases/controlled/L1_02_buggy,False,controlled,[2],violation_observed,False,2,[2],violation_observed,buggy
+cases/controlled/L1_02_buggy,False,controlled,[2],violation_observed,False,3,[2],violation_observed,buggy
+cases/controlled/L1_02_fixed,False,controlled,[],no_observed_violation,True,1,[],no_observed_violation,fixed
+cases/controlled/L1_02_fixed,False,controlled,[],no_observed_violation,True,2,[],no_observed_violation,fixed
+cases/controlled/L1_02_fixed,False,controlled,[],no_observed_violation,True,3,[],no_observed_violation,fixed
+cases/controlled/L1_03_buggy,False,controlled,[2],violation_observed,False,1,[2],violation_observed,buggy
+cases/controlled/L1_03_buggy,False,controlled,[2],violation_observed,False,2,[2],violation_observed,buggy
+cases/controlled/L1_03_buggy,False,controlled,[2],violation_observed,False,3,[2],violation_observed,buggy
+cases/controlled/L1_03_fixed,False,controlled,[],no_observed_violation,True,1,[],no_observed_violation,fixed
+cases/controlled/L1_03_fixed,False,controlled,[],no_observed_violation,True,2,[],no_observed_violation,fixed
+cases/controlled/L1_03_fixed,False,controlled,[],no_observed_violation,True,3,[],no_observed_violation,fixed
+cases/controlled/L1_04_buggy,False,controlled,[2],violation_observed,False,1,[2],violation_observed,buggy
+cases/controlled/L1_04_buggy,False,controlled,[2],violation_observed,False,2,[2],violation_observed,buggy
+cases/controlled/L1_04_buggy,False,controlled,[2],violation_observed,False,3,[2],violation_observed,buggy
+cases/controlled/L1_04_fixed,False,controlled,[],no_observed_violation,True,1,[],no_observed_violation,fixed
+cases/controlled/L1_04_fixed,False,controlled,[],no_observed_violation,True,2,[],no_observed_violation,fixed
+cases/controlled/L1_04_fixed,False,controlled,[],no_observed_violation,True,3,[],no_observed_violation,fixed
+cases/controlled/L1_05_buggy,False,controlled,[2],violation_observed,False,1,[2],violation_observed,buggy
+cases/controlled/L1_05_buggy,False,controlled,[2],violation_observed,False,2,[2],violation_observed,buggy
+cases/controlled/L1_05_buggy,False,controlled,[2],violation_observed,False,3,[2],violation_observed,buggy
+cases/controlled/L1_05_fixed,False,controlled,[],no_observed_violation,True,1,[],no_observed_violation,fixed
+cases/controlled/L1_05_fixed,False,controlled,[],no_observed_violation,True,2,[],no_observed_violation,fixed
+cases/controlled/L1_05_fixed,False,controlled,[],no_observed_violation,True,3,[],no_observed_violation,fixed
+cases/controlled/L2_01_buggy,False,controlled,[2],violation_observed,False,1,[2],violation_observed,buggy
+cases/controlled/L2_01_buggy,False,controlled,[2],violation_observed,False,2,[2],violation_observed,buggy
+cases/controlled/L2_01_buggy,False,controlled,[2],violation_observed,False,3,[2],violation_observed,buggy
+cases/controlled/L2_01_fixed,False,controlled,[],no_observed_violation,True,1,[],no_observed_violation,fixed
+cases/controlled/L2_01_fixed,False,controlled,[],no_observed_violation,True,2,[],no_observed_violation,fixed
+cases/controlled/L2_01_fixed,False,controlled,[],no_observed_violation,True,3,[],no_observed_violation,fixed
+cases/controlled/L2_02_buggy,False,controlled,[2],violation_observed,False,1,[2],violation_observed,buggy
+cases/controlled/L2_02_buggy,False,controlled,[2],violation_observed,False,2,[2],violation_observed,buggy
+cases/controlled/L2_02_buggy,False,controlled,[2],violation_observed,False,3,[2],violation_observed,buggy
+cases/controlled/L2_02_fixed,False,controlled,[],no_observed_violation,True,1,[],no_observed_violation,fixed
+cases/controlled/L2_02_fixed,False,controlled,[],no_observed_violation,True,2,[],no_observed_violation,fixed
+cases/controlled/L2_02_fixed,False,controlled,[],no_observed_violation,True,3,[],no_observed_violation,fixed
+cases/controlled/L2_03_buggy,False,controlled,[2],violation_observed,False,1,[2],violation_observed,buggy
+cases/controlled/L2_03_buggy,False,controlled,[2],violation_observed,False,2,[2],violation_observed,buggy
+cases/controlled/L2_03_buggy,False,controlled,[2],violation_observed,False,3,[2],violation_observed,buggy
+cases/controlled/L2_03_fixed,False,controlled,[],no_observed_violation,True,1,[],no_observed_violation,fixed
+cases/controlled/L2_03_fixed,False,controlled,[],no_observed_violation,True,2,[],no_observed_violation,fixed
+cases/controlled/L2_03_fixed,False,controlled,[],no_observed_violation,True,3,[],no_observed_violation,fixed
+cases/controlled/L2_04_buggy,False,controlled,[2],violation_observed,False,1,[2],violation_observed,buggy
+cases/controlled/L2_04_buggy,False,controlled,[2],violation_observed,False,2,[2],violation_observed,buggy
+cases/controlled/L2_04_buggy,False,controlled,[2],violation_observed,False,3,[2],violation_observed,buggy
+cases/controlled/L2_04_fixed,False,controlled,[],no_observed_violation,True,1,[],no_observed_violation,fixed
+cases/controlled/L2_04_fixed,False,controlled,[],no_observed_violation,True,2,[],no_observed_violation,fixed
+cases/controlled/L2_04_fixed,False,controlled,[],no_observed_violation,True,3,[],no_observed_violation,fixed
+cases/controlled/L2_05_buggy,False,controlled,[2],violation_observed,False,1,[2],violation_observed,buggy
+cases/controlled/L2_05_buggy,False,controlled,[2],violation_observed,False,2,[2],violation_observed,buggy
+cases/controlled/L2_05_buggy,False,controlled,[2],violation_observed,False,3,[2],violation_observed,buggy
+cases/controlled/L2_05_fixed,False,controlled,[],no_observed_violation,True,1,[],no_observed_violation,fixed
+cases/controlled/L2_05_fixed,False,controlled,[],no_observed_violation,True,2,[],no_observed_violation,fixed
+cases/controlled/L2_05_fixed,False,controlled,[],no_observed_violation,True,3,[],no_observed_violation,fixed
+cases/controlled/L3_01_buggy,False,controlled,[],unsupported,,1,[],unsupported,buggy
+cases/controlled/L3_01_buggy,False,controlled,[],unsupported,,2,[],unsupported,buggy
+cases/controlled/L3_01_buggy,False,controlled,[],unsupported,,3,[],unsupported,buggy
+cases/controlled/L3_01_fixed,False,controlled,[],unsupported,,1,[],unsupported,fixed
+cases/controlled/L3_01_fixed,False,controlled,[],unsupported,,2,[],unsupported,fixed
+cases/controlled/L3_01_fixed,False,controlled,[],unsupported,,3,[],unsupported,fixed
+cases/controlled/L3_02_buggy,False,controlled,[],unsupported,,1,[],unsupported,buggy
+cases/controlled/L3_02_buggy,False,controlled,[],unsupported,,2,[],unsupported,buggy
+cases/controlled/L3_02_buggy,False,controlled,[],unsupported,,3,[],unsupported,buggy
+cases/controlled/L3_02_fixed,False,controlled,[],unsupported,,1,[],unsupported,fixed
+cases/controlled/L3_02_fixed,False,controlled,[],unsupported,,2,[],unsupported,fixed
+cases/controlled/L3_02_fixed,False,controlled,[],unsupported,,3,[],unsupported,fixed
+cases/controlled/L3_03_buggy,False,controlled,[],unsupported,,1,[],unsupported,buggy
+cases/controlled/L3_03_buggy,False,controlled,[],unsupported,,2,[],unsupported,buggy
+cases/controlled/L3_03_buggy,False,controlled,[],unsupported,,3,[],unsupported,buggy
+cases/controlled/L3_03_fixed,False,controlled,[],unsupported,,1,[],unsupported,fixed
+cases/controlled/L3_03_fixed,False,controlled,[],unsupported,,2,[],unsupported,fixed
+cases/controlled/L3_03_fixed,False,controlled,[],unsupported,,3,[],unsupported,fixed
+cases/controlled/L3_04_buggy,False,controlled,[],unsupported,,1,[],unsupported,buggy
+cases/controlled/L3_04_buggy,False,controlled,[],unsupported,,2,[],unsupported,buggy
+cases/controlled/L3_04_buggy,False,controlled,[],unsupported,,3,[],unsupported,buggy
+cases/controlled/L3_04_fixed,False,controlled,[],unsupported,,1,[],unsupported,fixed
+cases/controlled/L3_04_fixed,False,controlled,[],unsupported,,2,[],unsupported,fixed
+cases/controlled/L3_04_fixed,False,controlled,[],unsupported,,3,[],unsupported,fixed
+cases/controlled/L3_05_buggy,False,controlled,[],unsupported,,1,[],unsupported,buggy
+cases/controlled/L3_05_buggy,False,controlled,[],unsupported,,2,[],unsupported,buggy
+cases/controlled/L3_05_buggy,False,controlled,[],unsupported,,3,[],unsupported,buggy
+cases/controlled/L3_05_fixed,False,controlled,[],unsupported,,1,[],unsupported,fixed
+cases/controlled/L3_05_fixed,False,controlled,[],unsupported,,2,[],unsupported,fixed
+cases/controlled/L3_05_fixed,False,controlled,[],unsupported,,3,[],unsupported,fixed
+cases/controlled/L4_01_buggy,False,controlled,[],unsupported,,1,[],unsupported,buggy
+cases/controlled/L4_01_buggy,False,controlled,[],unsupported,,2,[],unsupported,buggy
+cases/controlled/L4_01_buggy,False,controlled,[],unsupported,,3,[],unsupported,buggy
+cases/controlled/L4_01_fixed,False,controlled,[],unsupported,,1,[],unsupported,fixed
+cases/controlled/L4_01_fixed,False,controlled,[],unsupported,,2,[],unsupported,fixed
+cases/controlled/L4_01_fixed,False,controlled,[],unsupported,,3,[],unsupported,fixed
+cases/controlled/L4_02_buggy,False,controlled,[],unsupported,,1,[],unsupported,buggy
+cases/controlled/L4_02_buggy,False,controlled,[],unsupported,,2,[],unsupported,buggy
+cases/controlled/L4_02_buggy,False,controlled,[],unsupported,,3,[],unsupported,buggy
+cases/controlled/L4_02_fixed,False,controlled,[],unsupported,,1,[],unsupported,fixed
+cases/controlled/L4_02_fixed,False,controlled,[],unsupported,,2,[],unsupported,fixed
+cases/controlled/L4_02_fixed,False,controlled,[],unsupported,,3,[],unsupported,fixed
+cases/controlled/L4_03_buggy,False,controlled,[],unsupported,,1,[],unsupported,buggy
+cases/controlled/L4_03_buggy,False,controlled,[],unsupported,,2,[],unsupported,buggy
+cases/controlled/L4_03_buggy,False,controlled,[],unsupported,,3,[],unsupported,buggy
+cases/controlled/L4_03_fixed,False,controlled,[],unsupported,,1,[],unsupported,fixed
+cases/controlled/L4_03_fixed,False,controlled,[],unsupported,,2,[],unsupported,fixed
+cases/controlled/L4_03_fixed,False,controlled,[],unsupported,,3,[],unsupported,fixed
+cases/controlled/L4_04_buggy,False,controlled,[],unsupported,,1,[],unsupported,buggy
+cases/controlled/L4_04_buggy,False,controlled,[],unsupported,,2,[],unsupported,buggy
+cases/controlled/L4_04_buggy,False,controlled,[],unsupported,,3,[],unsupported,buggy
+cases/controlled/L4_04_fixed,False,controlled,[],unsupported,,1,[],unsupported,fixed
+cases/controlled/L4_04_fixed,False,controlled,[],unsupported,,2,[],unsupported,fixed
+cases/controlled/L4_04_fixed,False,controlled,[],unsupported,,3,[],unsupported,fixed
+cases/controlled/L4_05_buggy,False,controlled,[],unsupported,,1,[],unsupported,buggy
+cases/controlled/L4_05_buggy,False,controlled,[],unsupported,,2,[],unsupported,buggy
+cases/controlled/L4_05_buggy,False,controlled,[],unsupported,,3,[],unsupported,buggy
+cases/controlled/L4_05_fixed,False,controlled,[],unsupported,,1,[],unsupported,fixed
+cases/controlled/L4_05_fixed,False,controlled,[],unsupported,,2,[],unsupported,fixed
+cases/controlled/L4_05_fixed,False,controlled,[],unsupported,,3,[],unsupported,fixed

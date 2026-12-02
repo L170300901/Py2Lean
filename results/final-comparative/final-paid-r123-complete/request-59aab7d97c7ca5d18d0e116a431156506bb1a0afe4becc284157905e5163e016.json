@@ -1,0 +1,51 @@
+{
+  "key": "M19-buggy-lean-2",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Also return 'expr', a single Lean 4 expression for the OBSERVED behavior of the provided code on this scope, retaining any errors. The frozen expected expression is separate. Use only the named Rat inputs, integers, arithmetic, comparisons, ∧, ∨ and if/then/else. Use 1/1000000 for 1e-6. No definitions, tactics, casts or Markdown. \nInputs in order: code grad\nScope: Lower bound 0, upper bound 0.7 (Python float). code=0,1,2 selects the exactly representable bfloat16 input 0.5, 0.69921875, 0.75 respectively. grad is a bfloat16 upstream gradient in {-1,0,1}. Return the gradient value. When present, pw_cast_for_opmath promotes inputs to float32 for computation.\nRequirement: The gradient passes through strictly inside the float bounds and is zero outside.\nExpected scalar observation: if code < 2 then grad else 0\nAPI description:\nhardtanh(input, min_val=-1., max_val=1., inplace=False) -> Tensor\n\nApplies the HardTanh function element-wise. See :class:`~torch.nn.Hardtanh` for more\ndetails.\nNumbered Python:\n1  def hardtanh_backward(\n2      grad_output: Tensor, self: Tensor, min_val: float, max_val: float\n3  ):\n4      return torch.where((self <= min_val) | (self >= max_val), 0.0, grad_output)",
+  "status": "received",
+  "reserved_usd": "0.069219",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 2115,
+      "total_input_tokens": 463,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 463
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 132,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 132
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 1520,
+      "initial_input_tokens": 463
+    },
+    "created": "2026-12-02T02:16:12Z",
+    "updated": "2026-12-02T02:16:12Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [4, 1],\n  \"reason\": \"Without float32 opmath promotion (e.g., pw_cast_for_opmath), comparing bfloat16 self with Python float max_val=0.7 casts 0.7 to bfloat16 (0.69921875), so self >= max_val is erroneously true for code=1 (0.69921875) and zeroes its gradient.\",\n  \"expr\": \"if code < 1 then grad else 0\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.026169"
+}

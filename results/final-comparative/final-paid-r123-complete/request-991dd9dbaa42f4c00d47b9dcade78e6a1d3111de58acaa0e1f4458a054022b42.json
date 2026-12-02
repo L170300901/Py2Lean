@@ -1,0 +1,51 @@
+{
+  "key": "M11-buggy-lean-2",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Also return 'expr', a single Lean 4 expression for the OBSERVED behavior of the provided code on this scope, retaining any errors. The frozen expected expression is separate. Use only the named Rat inputs, integers, arithmetic, comparisons, ∧, ∨ and if/then/else. Use 1/1000000 for 1e-6. No definitions, tactics, casts or Markdown. \nInputs in order: x grad\nScope: A one-element float32 vector [x], x in {-1,0,1}, p=2, dim=0, keepdim=True. The saved output is [abs(x)] and the upstream gradient is [grad], grad in {-1,0,1}. Return 1 if the resulting gradient is finite, otherwise 0.\nRequirement: The norm uses the zero subgradient at the origin and has a finite derivative on every other input in this grid.\nExpected scalar observation: 1\nAPI description:\nlinalg.vector_norm(x, ord=2, dim=None, keepdim=False, *, dtype=None, out=None) -> Tensor\n\nComputes a vector norm.\n\nIf :attr:`x` is complex valued, it computes the norm of :attr:`x`\\ `.abs()`\n\nSupports input of float, double, cfloat and cdouble dtypes.\n\nThis function does not necessarily treat multidimensional :attr:`x` as a batch of\nvectors, instead:\n\n- If :attr:`dim`\\ `= None`, :attr:`x` will be flattened before the norm is computed.\n- If :attr:`dim` is an `int` or a `tuple`, the norm will be computed over these dimensions\n  and the other dimensions will be treated as batch dimensions.\n\nThis behavior is for consistency with :func:`torch.linalg.norm`.\n\n:attr:`ord` defines the vector norm that is computed. The following norms are supported:\n\n======================   ===============================\n:attr:`ord`              vector norm\n======================   ===============================\n`2` (default)            `2`-norm (see below)\n`inf`                    `max(abs(x))`\n`-inf`                   `min(abs(x))`\n`0`                      `sum(x != 0)`\nother `int` or `float`   `sum(abs(x)^{ord})^{(1 / ord)}`\n======================   ===============================\n\nwhere `inf` refers to `float('inf')`, NumPy's `inf` object, or any equivalent object.\n\n:attr:`dtype` may be used to perform the computation in a more precise dtype.\nIt is semantically equivalent to calling ``linalg.vector_norm(x.to(dtype))``\nbut it is faster in some cases.\n\n.. seealso::\n\n        :func:`torch.linalg.matrix_norm` computes a matrix norm.\nNumbered Python:\n1  def backward(ctx, grad_output):\n2      if ctx.dim is None:\n3          input, = ctx.saved_variables\n4          if ctx.p == 2:\n5              scale_v = (grad_output / ctx.norm).expand_as(input)\n6              return input.mul(scale_v), None, None, None\n7          else:\n8              pow = input.abs().pow(ctx.p - 2)\n9              scale_v = (grad_output / ctx.norm ** (ctx.p - 1)).expand_as(input)\n10              return input.mul(pow).mul(scale_v), None, None, None\n11      else:\n12          input, output = ctx.saved_variables\n13  \n14          if ctx.keepdim is False and input.dim() != 1:\n15              grad_output = grad_output.unsqueeze(ctx.dim)\n16              output = output.unsqueeze(ctx.dim)\n17  \n18          big_grad_output = grad_output.expand_as(input)\n19          if ctx.p == 2:\n20              big_output = output.expand_as(input)\n21              return input.mul(big_grad_output).div(big_output), None, None, None\n22          else:\n23              pow = input.abs().pow(ctx.p - 2)\n24              big_output = output.pow(ctx.p - 1).expand_as(input)\n25              return input.mul(pow).mul(big_grad_output).div(big_output), None, None, None",
+  "status": "received",
+  "reserved_usd": "0.076026",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 2063,
+      "total_input_tokens": 1110,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 1110
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 101,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 101
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 852,
+      "initial_input_tokens": 1110
+    },
+    "created": "2026-12-02T02:33:40Z",
+    "updated": "2026-12-02T02:33:40Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [21],\n  \"reason\": \"Line 21 divides `input * big_grad_output` by `big_output` without handling `big_output == 0`, producing `0.0 / 0.0 = NaN` instead of a finite zero subgradient when `x = 0`.\",\n  \"expr\": \"if x = 0 then 0 else 1\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.017625"
+}

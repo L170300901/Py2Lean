@@ -1,0 +1,51 @@
+{
+  "key": "M02-fixed-lean-2",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Also return 'expr', a single Lean 4 expression for the OBSERVED behavior of the provided code on this scope, retaining any errors. The frozen expected expression is separate. Use only the named Rat inputs, integers, arithmetic, comparisons, ∧, ∨ and if/then/else. Use 1/1000000 for 1e-6. No definitions, tactics, casts or Markdown. \nInputs in order: g noise lo hi\nScope: One CPU float64 input equal to -1. Run backward in training mode, self_is_result=False, with upstream gradient g, positive bounds lo ≤ hi and saved training slope noise between them. Return the input gradient. The public documentation describes the forward operation.\nRequirement: The input gradient equals the upstream gradient multiplied by the saved noise.\nExpected scalar observation: g * noise\nAPI description:\nApplies the randomized leaky rectified linear unit function, element-wise.\n\nMethod described in the paper:\n`Empirical Evaluation of Rectified Activations in Convolutional Network <https://arxiv.org/abs/1505.00853>`_.\n\nThe function is defined as:\n\n.. math::\n    \\text{RReLU}(x) =\n    \\begin{cases}\n        x & \\text{if } x \\geq 0 \\\\\n        ax & \\text{ otherwise }\n    \\end{cases}\n\nwhere :math:`a` is randomly sampled from uniform distribution\n:math:`\\mathcal{U}(\\text{lower}, \\text{upper})` during training while during\nevaluation :math:`a` is fixed with :math:`a = \\frac{\\text{lower} + \\text{upper}}{2}`.\nNumbered Python:\n1  def rrelu_with_noise_backward(\n2      grad_output: Tensor,\n3      self: Tensor,\n4      noise: Tensor,\n5      lower: float,\n6      upper: float,\n7      training: bool,\n8      self_is_result: bool,\n9  ) -> Tensor:\n10      if training:\n11          return grad_output.mul(noise)\n12      else:\n13          negative_slope = (lower + upper) / 2\n14          return aten.leaky_relu_backward(\n15              grad_output, self, negative_slope, self_is_result\n16          )",
+  "status": "received",
+  "reserved_usd": "0.071253",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1225,
+      "total_input_tokens": 629,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 629
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 48,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 48
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 548,
+      "initial_input_tokens": 629
+    },
+    "created": "2026-12-02T02:31:02Z",
+    "updated": "2026-12-02T02:31:02Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\"lines\": [], \"reason\": \"In training mode, rrelu_with_noise_backward returns grad_output.mul(noise), which equals g * noise and satisfies the requirement.\", \"expr\": \"g * noise\"}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.010827"
+}

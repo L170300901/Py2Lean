@@ -1,0 +1,51 @@
+{
+  "key": "M17-buggy-lean-2",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Also return 'expr', a single Lean 4 expression for the OBSERVED behavior of the provided code on this scope, retaining any errors. The frozen expected expression is separate. Use only the named Rat inputs, integers, arithmetic, comparisons, ∧, ∨ and if/then/else. Use 1/1000000 for 1e-6. No definitions, tactics, casts or Markdown. \nInputs in order: keep x\nScope: CPU float32 one-element input [x], x in {-1,0,1}, no generator. Internal p is the KEEP probability keep in {0,1} (public dropout uses drop probability). Return 1 if the function returns a tensor pair and 0 for Python division by zero. Ignore tensor values and dtype-promotion wrappers for this float32 slice.\nRequirement: The decomposition returns its output and mask at either endpoint of the keep probability.\nExpected scalar observation: 1\nAPI description:\nDuring training, randomly zeroes some elements of the input tensor with probability :attr:`p`.\n\nUses samples from a Bernoulli distribution.\n\nSee :class:`~torch.nn.Dropout` for details.\nNumbered Python:\n1  def _fused_dropout_decomposition(input, p, generator=None):\n2      if generator is not None:\n3          raise AssertionError(\n4              f\"generator must be None for _fused_dropout decomposition, got {generator}\"\n5          )\n6      mask = (torch.rand_like(input) < p).to(dtype=torch.uint8)\n7      res = mask.type_as(input) * input * (1.0 / p)\n8      return (res, mask)",
+  "status": "received",
+  "reserved_usd": "0.069828",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1233,
+      "total_input_tokens": 474,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 474
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 61,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 61
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 698,
+      "initial_input_tokens": 474
+    },
+    "created": "2026-12-02T02:44:29Z",
+    "updated": "2026-12-02T02:44:29Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\n  \"lines\": [7],\n  \"reason\": \"Line 7 computes 1.0 / p unconditionally, raising ZeroDivisionError when the keep probability p is 0.\",\n  \"expr\": \"if keep = 0 then 0 else 1\"\n}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.012807"
+}

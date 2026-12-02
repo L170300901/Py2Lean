@@ -1,0 +1,51 @@
+{
+  "key": "M18-fixed-python-1",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: upper diagonal\nScope: Test the single float32 matrix [[1,upper],[0,diagonal]] with upper in {-1,0,1} and diagonal in {-1,1,2}. Return the boolean membership value as 1 or 0, independent of the rank of the singleton result. Cholesky uses the lower triangle.\nRequirement: A real positive-definite matrix in this constraint must be symmetric and have positive eigenvalues.\nExpected scalar observation: if upper = 0 ∧ diagonal > 0 then 1 else 0\nAPI description:\nConstrain to positive-definite matrices.\nNumbered Python:\n1  class _Square(Constraint):\n2      \"\"\"\n3      Constrain to square matrices.\n4      \"\"\"\n5      event_dim = 2\n6  \n7      def check(self, value):\n8          return torch.full(\n9              size=value.shape[:-2],\n10              fill_value=(value.shape[-2] == value.shape[-1]),\n11              dtype=torch.bool,\n12              device=value.device\n13          )\n14  \n15  \n16  class _Symmetric(_Square):\n17      \"\"\"\n18      Constrain to Symmetric square matrices.\n19      \"\"\"\n20  \n21      def check(self, value):\n22          square_check = super().check(value)\n23          if not square_check.all():\n24              return square_check\n25          return torch.isclose(value, value.mT, atol=1e-6).all(-2).all(-1)\n26  \n27  \n28  class _PositiveDefinite(_Symmetric):\n29      \"\"\"\n30      Constrain to positive-definite matrices.\n31      \"\"\"\n32  \n33      def check(self, value):\n34          sym_check = super().check(value)\n35          if not sym_check.all():\n36              return sym_check\n37          return torch.linalg.cholesky_ex(value).info.eq(0)",
+  "status": "received",
+  "reserved_usd": "0.070539",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1966,
+      "total_input_tokens": 593,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 593
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 93,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 93
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 1280,
+      "initial_input_tokens": 593
+    },
+    "created": "2026-12-02T01:30:58Z",
+    "updated": "2026-12-02T01:30:58Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [],\n  \"reason\": \"For a single 2x2 matrix [[1, upper], [0, diagonal]], _PositiveDefinite.check first verifies symmetry via _Symmetric.check (returning False whenever upper != 0) and then checks positive-definiteness via cholesky_ex (returning True iff diagonal > 0), matching the expected behavior on the specified domain.\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.022374"
+}

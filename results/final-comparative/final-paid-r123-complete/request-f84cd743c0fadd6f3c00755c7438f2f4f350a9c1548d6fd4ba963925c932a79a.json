@@ -1,0 +1,51 @@
+{
+  "key": "M14-buggy-python-3",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: negative magnitude\nScope: Build float32 x with sign flag negative in {0,1} and magnitude in {0,1/2,1}, preserving negative zero. Return the sign bit of the result, 1 for a negative sign and 0 otherwise.\nRequirement: Fractional part follows x minus trunc(x) in float32. On signed zero and integral inputs this gives positive zero.\nExpected scalar observation: if negative = 1 ∧ magnitude > 0 ∧ magnitude < 1 then 1 else 0\nAPI description:\nfrac(input, *, out=None) -> Tensor\n\nComputes the fractional portion of each element in :attr:`input`.\n\n.. math::\n    \\text{out}_{i} = \\text{input}_{i} - \\left\\lfloor |\\text{input}_{i}| \\right\\rfloor * \\operatorname{sgn}(\\text{input}_{i})\n\nExample::\n\n    >>> torch.frac(torch.tensor([1, 2.5, -3.2]))\n    tensor([ 0.0000,  0.5000, -0.2000])\nNumbered Python:\n1  def frac(x: TensorLikeType) -> TensorLikeType:\n2      trunc_x = torch.mul(torch.floor(torch.abs(x)), torch.sign(x))\n3      return torch.sub(x, trunc_x)",
+  "status": "received",
+  "reserved_usd": "0.068697",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 2032,
+      "total_input_tokens": 429,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 429
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 103,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 103
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 1500,
+      "initial_input_tokens": 429
+    },
+    "created": "2026-12-02T02:42:09Z",
+    "updated": "2026-12-02T02:42:09Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [2, 3],\n  \"reason\": \"For x = -0.0, line 2 computes trunc_x as +0.0 (since torch.sign(-0.0) is +0.0) instead of -0.0; line 3 then evaluates (-0.0) - (+0.0) = -0.0, violating the requirement that signed zero yields +0.0.\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.025332"
+}

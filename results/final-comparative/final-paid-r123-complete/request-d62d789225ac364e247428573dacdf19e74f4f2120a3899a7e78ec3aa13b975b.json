@@ -1,0 +1,51 @@
+{
+  "key": "M02-buggy-python-3",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: g noise lo hi\nScope: One CPU float64 input equal to -1. Run backward in training mode, self_is_result=False, with upstream gradient g, positive bounds lo ≤ hi and saved training slope noise between them. Return the input gradient. The public documentation describes the forward operation.\nRequirement: The input gradient equals the upstream gradient multiplied by the saved noise.\nExpected scalar observation: g * noise\nAPI description:\nApplies the randomized leaky rectified linear unit function, element-wise.\n\nMethod described in the paper:\n`Empirical Evaluation of Rectified Activations in Convolutional Network <https://arxiv.org/abs/1505.00853>`_.\n\nThe function is defined as:\n\n.. math::\n    \\text{RReLU}(x) =\n    \\begin{cases}\n        x & \\text{if } x \\geq 0 \\\\\n        ax & \\text{ otherwise }\n    \\end{cases}\n\nwhere :math:`a` is randomly sampled from uniform distribution\n:math:`\\mathcal{U}(\\text{lower}, \\text{upper})` during training while during\nevaluation :math:`a` is fixed with :math:`a = \\frac{\\text{lower} + \\text{upper}}{2}`.\nNumbered Python:\n1  def rrelu_with_noise_backward(\n2      grad_output: Tensor,\n3      self: Tensor,\n4      noise: Tensor,\n5      lower: float,\n6      upper: float,\n7      training: bool,\n8      self_is_result: bool,\n9  ) -> Tensor:\n10      if training and upper - lower > 1e-6:\n11          return grad_output.mul(noise)\n12      else:\n13          negative_slope = (lower + upper) / 2\n14          return aten.leaky_relu_backward(\n15              grad_output, self, negative_slope, self_is_result\n16          )",
+  "status": "received",
+  "reserved_usd": "0.070497",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1655,
+      "total_input_tokens": 563,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 563
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 94,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 94
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 998,
+      "initial_input_tokens": 563
+    },
+    "created": "2026-12-02T02:21:13Z",
+    "updated": "2026-12-02T02:21:13Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [10, 13, 14],\n  \"reason\": \"When training is True and 0 < upper - lower <= 1e-6, line 10 fails the threshold check and falls back to the else branch (lines 13-16), which multiplies grad_output by (lower + upper) / 2 instead of the saved noise.\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.018069"
+}

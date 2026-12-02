@@ -1,0 +1,51 @@
+{
+  "key": "M04-buggy-lean-2",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Also return 'expr', a single Lean 4 expression for the OBSERVED behavior of the provided code on this scope, retaining any errors. The frozen expected expression is separate. Use only the named Rat inputs, integers, arithmetic, comparisons, ∧, ∨ and if/then/else. Use 1/1000000 for 1e-6. No definitions, tactics, casts or Markdown. \nInputs in order: start\nScope: Model only constructor validation. Input start is the start_factor; end_factor=1 and total_iters=5. Return 1 for accepted, 0 for the documented parameter error. Base scheduler bookkeeping is outside the slice.\nRequirement: Initialization succeeds exactly when the start factor is greater than zero.\nExpected scalar observation: if 0 < start ∧ start ≤ 1 then 1 else 0\nAPI description:\nDecays the learning rate of each parameter group by linearly changing small multiplicative factor.\n\nThe multiplication is done until the number of epoch reaches a pre-defined milestone: total_iters.\nNotice that such decay can happen simultaneously with other changes to the learning rate\nfrom outside this scheduler. When last_epoch=-1, sets initial lr as lr.\nNumbered Python:\n1  def __init__(self, optimizer, start_factor=1.0 / 3, end_factor=1.0, total_iters=5, last_epoch=-1,\n2               verbose=False):\n3      if start_factor > 1.0 or start_factor < 0:\n4          raise ValueError('Starting multiplicative factor expected to be between 0 and 1.')\n5  \n6      if end_factor > 1.0 or end_factor < 0:\n7          raise ValueError('Ending multiplicative factor expected to be between 0 and 1.')\n8  \n9      self.start_factor = start_factor\n10      self.end_factor = end_factor\n11      self.total_iters = total_iters\n12      super(LinearLR, self).__init__(optimizer, last_epoch, verbose)",
+  "status": "received",
+  "reserved_usd": "0.070833",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1355,
+      "total_input_tokens": 561,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 561
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 77,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 77
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 717,
+      "initial_input_tokens": 561
+    },
+    "created": "2026-12-02T02:44:46Z",
+    "updated": "2026-12-02T02:44:46Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [3],\n  \"reason\": \"Line 3 rejects start_factor < 0 instead of start_factor <= 0, so start_factor == 0 is incorrectly accepted.\",\n  \"expr\": \"if start > 1 ∨ start < 0 then 0 else 1\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.013593"
+}

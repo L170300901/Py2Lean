@@ -1,0 +1,51 @@
+{
+  "key": "M15-buggy-python-1",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: draws batch\nScope: CPU one-hot probabilities of shape (1,batch,2), with batch in {1,2,3} and category 0 certain. draw shape is (draws,) with draws in {1,2,3}. _extended_shape prepends the draw axes to the batch shape. Return 1 for successful all-zero samples of shape (draws,1,batch), or 0 for an incompatible-view error.\nRequirement: Each requested sample has the requested draw and batch dimensions and the sole possible category.\nExpected scalar observation: 1\nAPI description:\nCreates a categorical distribution parameterized by either :attr:`probs` or\n:attr:`logits` (but not both).\n\n.. note::\n    It is equivalent to the distribution that :func:`torch.multinomial`\n    samples from.\n\nSamples are integers from :math:`\\{0, \\ldots, K-1\\}` where `K` is ``probs.size(-1)``.\n\nIf `probs` is 1-dimensional with length-`K`, each element is the relative probability\nof sampling the class at that index.\n\nIf `probs` is N-dimensional, the first N-1 dimensions are treated as a batch of\nrelative probability vectors.\n\n.. note:: The `probs` argument must be non-negative, finite and have a non-zero sum,\n          and it will be normalized to sum to 1 along the last dimension. :attr:`probs`\n          will return this normalized value.\n          The `logits` argument will be interpreted as unnormalized log probabilities\n          and can therefore be any real number. It will likewise be normalized so that\n          the resulting probabilities sum to 1 along the last dimension. :attr:`logits`\n          will return this normalized value.\n\nSee also: :func:`torch.multinomial`\n\nExample::\n\n    >>> # xdoctest: +IGNORE_WANT(\"non-deterministic\")\n    >>> m = Categorical(torch.tensor([ 0.25, 0.25, 0.25, 0.25 ]))\n    >>> m.sample()  # equal probability of 0, 1, 2, 3\n    tensor(3)\nNumbered Python:\n1  def sample(self, sample_shape=torch.Size()):\n2      sample_shape = self._extended_shape(sample_shape)\n3      param_shape = sample_shape + torch.Size((self._num_events,))\n4      probs = self.probs.expand(param_shape)\n5      if self.probs.dim() == 1 or self.probs.size(0) == 1:\n6          probs_2d = probs.view(-1, self._num_events)\n7      else:\n8          probs_2d = probs.contiguous().view(-1, self._num_events)\n9      sample_2d = torch.multinomial(probs_2d, 1, True)\n10      return sample_2d.contiguous().view(sample_shape)",
+  "status": "received",
+  "reserved_usd": "0.072792",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1873,
+      "total_input_tokens": 784,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 784
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 114,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 114
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 975,
+      "initial_input_tokens": 784
+    },
+    "created": "2026-12-02T01:31:21Z",
+    "updated": "2026-12-02T01:31:21Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [5, 6],\n  \"reason\": \"When self.probs has shape (1, batch, 2) with batch > 1 and draws > 1, self.probs.size(0) == 1 triggers line 6, where probs.view(-1, self._num_events) fails with an incompatible-view error because the expanded draw dimension has stride 0 and cannot be merged with the batch dimension without calling .contiguous() or .reshape().\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.018687"
+}

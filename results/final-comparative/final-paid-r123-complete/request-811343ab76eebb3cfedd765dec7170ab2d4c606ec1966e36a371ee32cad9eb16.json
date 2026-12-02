@@ -1,0 +1,51 @@
+{
+  "key": "M04-buggy-python-1",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: start\nScope: Model only constructor validation. Input start is the start_factor; end_factor=1 and total_iters=5. Return 1 for accepted, 0 for the documented parameter error. Base scheduler bookkeeping is outside the slice.\nRequirement: Initialization succeeds exactly when the start factor is greater than zero.\nExpected scalar observation: if 0 < start ∧ start ≤ 1 then 1 else 0\nAPI description:\nDecays the learning rate of each parameter group by linearly changing small multiplicative factor.\n\nThe multiplication is done until the number of epoch reaches a pre-defined milestone: total_iters.\nNotice that such decay can happen simultaneously with other changes to the learning rate\nfrom outside this scheduler. When last_epoch=-1, sets initial lr as lr.\nNumbered Python:\n1  def __init__(self, optimizer, start_factor=1.0 / 3, end_factor=1.0, total_iters=5, last_epoch=-1,\n2               verbose=False):\n3      if start_factor > 1.0 or start_factor < 0:\n4          raise ValueError('Starting multiplicative factor expected to be between 0 and 1.')\n5  \n6      if end_factor > 1.0 or end_factor < 0:\n7          raise ValueError('Ending multiplicative factor expected to be between 0 and 1.')\n8  \n9      self.start_factor = start_factor\n10      self.end_factor = end_factor\n11      self.total_iters = total_iters\n12      super(LinearLR, self).__init__(optimizer, last_epoch, verbose)",
+  "status": "received",
+  "reserved_usd": "0.070002",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1026,
+      "total_input_tokens": 485,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 485
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 76,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 76
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 465,
+      "initial_input_tokens": 485
+    },
+    "created": "2026-12-02T01:32:58Z",
+    "updated": "2026-12-02T01:32:58Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [3],\n  \"reason\": \"Line 3 checks `start_factor < 0` instead of `start_factor <= 0`, which allows `start_factor == 0` to succeed even though the requirement specifies that `start_factor` must be strictly greater than 0.\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.00957"
+}

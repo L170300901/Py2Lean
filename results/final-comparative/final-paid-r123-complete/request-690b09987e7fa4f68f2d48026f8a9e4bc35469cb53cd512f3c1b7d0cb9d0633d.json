@@ -1,0 +1,51 @@
+{
+  "key": "M03-fixed-python-2",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: bias a0 a1 b0 b1 beta alpha\nScope: Export the operation on a row [a0,a1], a column [[b0],[b1]], and one bias element. The historical caller passes beta then alpha positionally, with inplace=False. Return the sole output entry. Scale multiplies each entry, FC uses transposed weights and adds the bias, and Gemm uses its named scalar attributes.\nRequirement: The single exported result is beta × C + alpha × (A[0] × B[0] + A[1] × B[1]).\nExpected scalar observation: beta * bias + alpha * (a0*b0 + a1*b1)\nAPI description:\naddmm(input, mat1, mat2, out_dtype=None, *, beta=1, alpha=1, out=None) -> Tensor\n\nPerforms a matrix multiplication of the matrices :attr:`mat1` and :attr:`mat2`.\nThe matrix :attr:`input` is added to the final result.\n\nIf :attr:`mat1` is a :math:`(n \\times m)` tensor, :attr:`mat2` is a\n:math:`(m \\times p)` tensor, then :attr:`input` must be\n:ref:`broadcastable <broadcasting-semantics>` with a :math:`(n \\times p)` tensor\nand :attr:`out` will be a :math:`(n \\times p)` tensor.\n\n:attr:`alpha` and :attr:`beta` are scaling factors on matrix-vector product between\n:attr:`mat1` and :attr:`mat2` and the added matrix :attr:`input` respectively.\n\n.. math::\n    \\text{out} = \\beta\\ \\text{input} + \\alpha\\ (\\text{mat1}_i \\mathbin{@} \\text{mat2}_i)\n\nIf :attr:`beta` is 0, then the content of :attr:`input` will be ignored, and `nan` and `inf` in\nit will not be propagated.\n\nFor inputs of type `FloatTensor` or `DoubleTensor`, arguments :attr:`beta` and\n:attr:`alpha` must be real numbers, otherwise they should be integers.\n\nThis operation has support for arguments with :ref:`sparse layouts<sparse-docs>`. If\n:attr:`input` is sparse the result will have the same layout and if :attr:`out`\nis provided it must have the same layout as :attr:`input`.\n\n\n.. warning::\n    Sparse support is a beta feature and some layout(s)/dtype/device combinations may not be supported,\n    or may not have autograd support. If you notice missing functionality please\n    open a feature request.\n\nThis operator supports :ref:`TensorFloat32<tf32_on_ampere>`.\n\nOn certain ROCm devices, when using float16 inputs this module will use :ref:`different precision<fp16_on_mi200>` for backward.\nNumbered Python:\n1  def symbolic(g, add_matrix, matrix1, matrix2, beta=1, alpha=1, inplace=False):\n2      # TODO: test if broadcasting occurred\n3      return g.op(\"Gemm\", matrix1, matrix2, add_matrix, beta_f=beta, alpha_f=alpha, broadcast_i=True)",
+  "status": "received",
+  "reserved_usd": "0.073134",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1843,
+      "total_input_tokens": 850,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 850
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 81,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 81
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 912,
+      "initial_input_tokens": 850
+    },
+    "created": "2026-12-02T02:31:40Z",
+    "updated": "2026-12-02T02:31:40Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EtAWCs0WAVjVB3sZX50F5ZH1tA4g1fVwvko47xHZU1YAobReLVREFlXBR+I9mIxdQ9hD0eZliYUj4lfuGE2jy0csfawnsyupbgXdlqLF2VsZJgA0x0Ui00VvhMNknAw83ApGc9RjYIvc+hzwCSn7u0QtR0wQBc7lQ1M9uaYEjzwGum+XdCKcVUY3V0x4UUqtd9HiJyLkZrTjGjiLTPLBPYsXO/unUgQANd3zi1CIfaXG2+dFbaBkLUVXqXFwrbw6PG0y8zGp1O4hjujkKlA92wNgsQE7+ZTEmZS+wEY36HNlEcG6HOIm5AR8qVZcTbz+bBF8sG5nvGS2O/Ki0sNPFZCKh4BNPVfG4VQJhWgpC0T1Ou8tKZeEYT8wuqbg5cSzyTTx+kQtBQbzPRq4BdH43bIt4Wi/H8cl6qzxIOEht0n6VCzwh8bGnx/ZHxcl6t9zt5qg0t20CZ67gTgrccVfq1ev2uxNas29tqYIz6BYdy+Ibu9/nsHlC70bpuwYVj1fk/zXJb/AsTPuocHmyq/Q5WwZsId90msmHT50lqgxDPsrqn3GaH6T5r2cHOWT0nhmMr0yvwPfz7w8ZRRz9QIr/phgtYdN6E4KjBgXUHQNf1tM5gyxBTM0PxPypuiBRVmLv1UQqHOUrdavvxVDDsuwFd1xwvujPA28/kxNuXYi32THdS7LiNz/lfuNtaN92irGu6G8B3Zeh8oi/CBBggC0FWav4U1ZIajrmXhlfWSoso2LiEKlkG74x21sqdG6/TH8HTthlRi10sPlDqAZqK/33dAK/Ib4p69AcOf5bZz73tWEeX8PIJCeIkR7B/Gb6WU3Q5RZ5cDumLPrb7bPCRrrCFIBpJE0x1JB4BjAh+cKQbwfV/ZF36vaQnK+uN6nCjXlEtVk27GLUBj/+12uLBYrhmv7hg1oOdy0MkImvSZcdoUuLiTY7bJh9PIkchDWoK+HGKVuOrIAIWWVD9YajkRBbssyme8VOfLrWF6YrPK3OyOp/1SBBxOdx00b0w6zUUISQJSIGLED42xGUao/BoGKSP9qWZ64zdTz1qHui9YGk2aEu6RqWhMXqfT3TfbSBUURf2YAkxXm71uIK/G17tMWSnGBqHDJWdlaSmzzDLMqTo/bcUfJWS3N439z1BaHj2mhuMna3+YGBcJk2MPaciGqUs4RcR+9+0jtak99urJq/bwjc5At3Shlf5ONxifWbuXkoZzskP6tbeoOu2B8RhDrimNJmuqzLCxGk2B1VzSV25bSo+CSouzaVOWm6XVXQqH6TWANZe738J983bwX419lfgoE37beZ3mxU20SB/8df7+tVzEvBSTgN64rmE46m3QH1tywISRBBQU4l+M/PX8HhqhPpala4JBrdUT2x6JZiuHfu9MoPBDB2mz4R1KCREvjlf2Axm3TPlvAXJWtjHUuLaasNz9pwDM/TwBc2Icte3mKcQiIEvrbd9/WK1nxUYUHVx0imXoijBd/nGeyNkCDkRpI2W+dSx+x1CWei/oAjX8Z3TJzauCThClUG1X+ryRG+gFHOrCxyowZ0LenFbQx9Yu37l5USEluU38CABXFw8bA2NgfoBpPp1k14QLW+RM8jyNcvWzjHMg6U/70uQs3LRJLs+VD4MwZBTVIFnEpsPV0pfQzB9GY2aKR2rOj8iZvTwyl9CnMa2CXf3WKtxyx6pMzb1TbuJVed8EBR6DBgRO247QBiMsCo/v6iE/kSFAKCeDBn3zsc05m/MlkUxfbrcGR32O/zrGgq30XhFVmFHSonVTcdfbBhtpSXaNs2JknqLeygQYhigOHmHfmBkZxlPfM3vTVZdkjtL0zfZnR05sIfXmwLrZ3QQFUnhZtN+kuGPhe+eoia9fQg8+FaYLITy4LC3Ro2z7qqvmoZz5NtVgXlR9ol5TLeDDL5oxRSXpEtwlagJ1fPggoAFHFmAUCL9yIwgA98950RvG2ngnj04BjTXmkTzZBJGBw0MAYxK/OlKsTfMwR5y4bNaG39/7Og2ECzPk/+j3dq98qSnuz3HMydNlVJQrdgJ1drEDKpTOz0r3cuEOdMWHyAgrmPrdJZZjGS5G9On0YlQXoYAZ9WoZ/2Kuek7AizV8kWeh06yPIPxIos/WcUkExW5vLBCtPPUV4xbNJ337GHPitfEpo0oV/2CCZMiTaPr1FolO11PURC0g2Y2ywm0E3KvDiA6yLy4R7dTvGW2zPSzUhTOfo3JsmzJ2m2DgwTz0tlWaqGCDmxppdiBmwFG6ki+vDXvsv6Mp/xsJzqPAyE8QulDyDoJBBXkkgdXNyRW8Gm/OUTOh0TTCFPxLrJ9OBu4tO7bWKdwChlbwimJ+qpD/w6K7E0FWJAwzqk5qinkhB+2Z5YchMP7vEBY3+2Waj/5oKLAwpjkRkOpNFQjDkTUA2NGkvDq1BBS6vcvmpR3v4mNx5rlagcXPbTW9TYKZwJi3A2K+Peens44deVHjK3p/bSuk+frUUH+tbvy2xy9sTed/EIrYop+VarmKKkhkPcM5/YS/2hu0puM3+k0fS9QaNvaGNPHG6j3EDEJ1pD1XihQdbSOyUSxR2SKAHcgy7S1TF3ieFNymLatvRpVezCufmkKLNIZUmLrWtDrpEO2YYc+yfMha81AT2PoNaDkUauPs6xTfquam+nsWXrf8DcT4SEIgJA+wAoevbs5C5wGt6SQO6LijSjgRmqgy7TENOfJlt2lwUFVjN7n2OTU3GjDrUJ5BGPwPPAIaTBEjHrEhwnTM+uS/roKHy09IQ8Fq+tR2m/44YNdQqA08cFDCODhuUc8yJAr6EKkcRspHJn/dkWe0JG9tOznLPRhvTDiRvkxZkhGJjO2+D+SS7u9dcXxESUR56swlXDZd3FbMVpgWKSGkLr4rwY75ccTYVsQsHDqAulQ3OW1F7F70ySC1PVvR+FJftSyE3vk2DBCCPoBgTtuN7spKQ+VgKKTVSMFMFPtCaQth996w5kNN8gQxTseeE4lhcIWfy7ROXWWj7mor7ELHUqWS3rYE2Awj37Kon2krjvuE/kxU8nNFVyUf7Y5tC0PUKxJ+C/dTqyctnEcpEu0RL2A0HFtM67+roJfTEMSNMF8TL+2cXEz/aKRRLJb6beAS1K6hDhEuU4dkaX36pRIRjPPCFri0tAhhEQM7P4GRi45d9OJf+IAhFsCUVUWKGOFR6M6iRty/MBHfE9NZDCq0Y8tGEiYpkfLxSA5AtxMlq9ddUAsRiJY08SXg/MFhQx1Sm8Xv97adRoNZboa2X5VZd3g54jM2QNqwH5AAVCEWHCsgXVlhwm6oIITMP627eRZYxK1AjY6BooKE6BeMXvexS/FJphdSDMREKaWSxeGxjP0oht/CBs+RqEMI8KLpK8QfT/KaHPoqqvPJogrqQnH/zbIpFYj77iXAnYG/KMS34/Jy1XBdzW2b/g/++NIVdG+9a4NFbfH25wRJFnWEPgQfmzBpipbS9AUnKqiMMt0koBBlGvgnK+FAuZcGK0YyydG2xVQzFGmX+Tle+Hle4FKMNuPDD2hsjnkd110j9MJ5FZh0vwRh2daEpRGXUDvv4mJOEsKEXnFOZ5X8uKG/YgaRz6G2oaPmwyhTniFnGAytDkj4gyPVN4nVQlfA3EHhdefeimweZHVjSn9ioSyk88cI3Ih9AxlgekptSAATrdnZ26/FsjDx93f1B5CgTGfvH++zkD/nRZJs2AY3A5Rs2n8m376FOjVCOdIAxynjIe9rCz3JXUEsGyZeKOUg48EnLHcMubwfK7WqAzqvPoviJmF5T6WmFPreb0kPRqSZXBU6SRjLouAq3fO+mzPO2QLhEiAyuCSjxmn2dcxidaoc+gkdXzqNGNe3a8XJv769GWNwGFYP5wqTZtw==",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [],\n  \"reason\": \"The symbolic function accepts beta and alpha in the expected positional order and emits an ONNX Gemm op with matrix1, matrix2, add_matrix, beta_f=beta, and alpha_f=alpha, which computes beta * C + alpha * (A @ B) as required.\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.017445"
+}

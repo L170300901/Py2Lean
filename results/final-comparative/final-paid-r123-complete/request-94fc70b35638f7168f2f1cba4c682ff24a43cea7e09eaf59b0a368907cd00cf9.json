@@ -1,0 +1,51 @@
+{
+  "key": "M12-fixed-python-1",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: bound x\nScope: For scalar integer bound and scalar tensor x, both in {-1,0,1}, return 1 if the constraint accepts x and 0 otherwise.\nRequirement: An open lower bound accepts values strictly greater than the bound.\nExpected scalar observation: if x > bound then 1 else 0\nAPI description:\nConstrain to a real half line `(lower_bound, inf]`.\nNumbered Python:\n1  def check(self, value):\n2      return self.lower_bound < value",
+  "status": "received",
+  "reserved_usd": "0.067104",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 643,
+      "total_input_tokens": 234,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 234
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 60,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 60
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 349,
+      "initial_input_tokens": 234
+    },
+    "created": "2026-12-02T01:44:19Z",
+    "updated": "2026-12-02T01:44:19Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "Er0KCroKAVjVB3uVOhwBbh74SRGJgDSCLK+2mMEl0eAAEGc4kQU2/tPDUgTs4bfqWH9Gu+cVdft84m/zv3xTi5zrEuVuDLXGRSTa6uClD/bIMsFImAm8AfYiynW1cJz96wS2++aW98E2ZrP4yfGEPi13D/K0Wcq7eonCgJ26odluJ7Kw0ZDBBtMcu6SeFtbKKTjhYT/tZSuwUBSFfMKgAp4XRiLKi7QYCalLGNqTKHBt0iydCUpCsqwQz/rlfXxESG1xfova7Pu+iOIeWc4uf03uFtizrAZ1UrOC5qzubdKG4HysWn/sKPwe7JopENr4vJN3Uixu+pKwi+9XZjSzDUAz7WQXFNzwrMRxmrXMU5yjMfo+BbteIXR2Ptoh1d0DKUPTkOe9zbllSa4vW149Ybl3RmqGT3N7sYJ7iv0TAjkd+Nn/nQEBkV45HSYoVNI6FJ+K8hFwRJq+GTXnPwVARtSXzBZpnA7wyCbyO4ouXAqvQLE3DczG9m6L9xI4Oc9Gda8HbNxZshZx1ahHilhWbooxoQaUqLv1E4HM0jEIKXa+fZ1lZZBeYsdNCWI47jNXkRzMgfD5GjbVxPGHQVs7uetysXIMgyN/7FepPBIPHf8Sb258AYCEGuJJTv/yHOrqNbUkiBfvpHNrusdme6XQHx0VvUBKnmBly10wJp1giO4LNJzHdPGmwJNQHYBYexNK/n6TtLWHZ5rPMWvV4t7tvOvPFx7R0sMlfio2Wv1AM7D4iu6COHFfSmXEhPN+hlZqSY0celM6v1GueHSpKfAz7H5NFZKBOggRtdRdKPKlY2mIlx5XTGNRsye+u9T5UX6GuInX9cCI9KfI6nVY1W0qjx6Onk9EQoVkhDS2B/Vv1KeJFr2i+5i6fhHncV/qskB50OoCPmSG6htQJk+CeFH3RMBplFOw9LrCxbsfw57VwKjOKdSL7BdCWwUxy5GNJwZ7+RY8wEVK2a/XJGObyaiDHclsQjo+sGCf5PaWTEopVGSAoL7oV2G0eWVezDKKBvmbFi2ER6F/r0VAFSQOfokH8gH3VDB29/4XYOBSXIBH0bHrrBBkBS9aWTZ/SM7Bw3uAI95yuuy3aYhjIPuuB1ArS/belkXJDqrtIRSw1N+5IG01+BOPhySsZHvbk6/kkIDde9cq7n5LRSbnAIgWz4c74TipC+snJJGATbfypn1roL0fkGNN2G0ngCWapzDKTiXww2L57USKyV1kay/Y+rbKtHGQV21XbRy4LHlfoho6dRi7+iYaD2vLvYuNW+xtfvSsye8bR1OxCKJuqGjUbGhzIzeaVWcJf1r3RPYGxyM/niwfpYkyrAd9RFsoHDMoP03MIwlabKb7EWdF0vSanOEfIxrfs5FyVgDQ8sZN6E8tLWV0UriRBece655H7X9wD+DHC9RAmWHtLkBGh+At4PTBDlBiZhVYe/S8yNjD7FP+RSG0XyaTJJm7rqkRaqBSgS6sA0YTs8WDh/c1K4A3CVagSjm8Qj4aAELz3ewsWms7HVOhQLgT2KsrPBae/hwy6VpbpfpDR4EBHQhfwoLPna2F1gAnXZ5QNkryF2DBkjCZS5Psgkz+IX1LR6wIyp1J+TyM94xmq54wIm9pn4b7FNbEPnUImyeLTzHLlE1z/X2AfoGksGaz50ZYmnQ+uJ7yGcOC7fDIzSsjj2YGvBjvZ5hdXDQyznb4mXEZl7UJboBAo0+bubs6/7wXWYYwwdlgEFWntA5zXTcleTGFP2xqXRN7EA+dv9qo7+w+ZNIjT3Zxfdidv0URxVVymtYcrCykZBER",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [],\n  \"reason\": \"The expression `self.lower_bound < value` correctly checks that `value` is strictly greater than `self.lower_bound`, matching the open lower bound requirement on the specified domain.\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.006837"
+}

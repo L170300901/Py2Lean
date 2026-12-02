@@ -1,0 +1,51 @@
+{
+  "key": "M18-buggy-python-2",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: upper diagonal\nScope: Test the single float32 matrix [[1,upper],[0,diagonal]] with upper in {-1,0,1} and diagonal in {-1,1,2}. Return the boolean membership value as 1 or 0, independent of the rank of the singleton result. Cholesky uses the lower triangle.\nRequirement: A real positive-definite matrix in this constraint must be symmetric and have positive eigenvalues.\nExpected scalar observation: if upper = 0 ∧ diagonal > 0 then 1 else 0\nAPI description:\nConstrain to positive-definite matrices.\nNumbered Python:\n1  class _PositiveDefinite(Constraint):\n2      \"\"\"\n3      Constrain to positive-definite matrices.\n4      \"\"\"\n5      event_dim = 2\n6  \n7      def check(self, value):\n8          # Assumes that the matrix or batch of matrices in value are symmetric\n9          # info == 0 means no error, that is, it's SPD\n10          return torch.linalg.cholesky_ex(value).info.eq(0).unsqueeze(0)",
+  "status": "received",
+  "reserved_usd": "0.068529",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1072,
+      "total_input_tokens": 362,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 362
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 76,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 76
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 634,
+      "initial_input_tokens": 362
+    },
+    "created": "2026-12-02T02:45:48Z",
+    "updated": "2026-12-02T02:45:48Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [10],\n  \"reason\": \"check() only runs torch.linalg.cholesky_ex, which ignores the upper triangle and assumes symmetry, so non-symmetric matrices with upper != 0 and diagonal > 0 are wrongly accepted; a symmetry check is omitted before line 10.\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.011736"
+}

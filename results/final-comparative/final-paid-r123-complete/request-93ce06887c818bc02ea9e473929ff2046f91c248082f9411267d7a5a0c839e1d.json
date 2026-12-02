@@ -1,0 +1,51 @@
+{
+  "key": "M16-fixed-python-3",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: batched target\nScope: Two logits [1,-1], target index in {0,1}, p=1, margin=1, no weights and reduction=none. batched=0 means input shape (2,) and scalar target. batched=1 means input shape (1,2) and target shape (1,). Return the number of dimensions of the unreduced loss.\nRequirement: An unreduced multi-margin loss has the same shape as the target.\nExpected scalar observation: batched\nAPI description:\nCompute the multi margin loss, with optional weighting.\n\nSee :class:`~torch.nn.MultiMarginLoss` for details.\nNumbered Python:\n1  def multi_margin_loss(\n2      input: Tensor,\n3      target: Tensor,\n4      p: NumberType = 1,\n5      margin: NumberType = 1,\n6      weight: Tensor | None = None,\n7      reduction: int = Reduction.MEAN.value,\n8  ) -> Tensor:\n9      orig_target_shape = target.shape\n10      input = torch.atleast_2d(input)\n11      target = torch.atleast_1d(target)\n12      nframe = input.shape[0]\n13      dim = input.shape[1]\n14      torch._check(p == 1 or p == 2, lambda: \"only p == 1 and p == 2 supported\")\n15      torch._check(\n16          input.ndim == 2 and dim != 0,\n17          lambda: f\"Expected non-empty vector or matrix with optional 0-dim batch size, but got: {input.shape}\",\n18      )\n19      torch._check(\n20          target.ndim == 1 and target.numel() == nframe,\n21          lambda: f\"inconsistent target size, expected {nframe} but got {target.shape}\",\n22      )\n23      if weight is not None:\n24          weight = torch.atleast_1d(weight)\n25          torch._check(\n26              weight.ndim == 1 and weight.numel() == dim,  # type: ignore[union-attr]\n27              lambda: f\"inconsistent weight size, expected {dim} but got {weight.shape}\",  # type: ignore[union-attr]\n28          )\n29      # Keep 1D target for weight indexing\n30      target_1d = target\n31      target = target.unsqueeze(1)\n32      u = torch.gather(input, dim=1, index=target)\n33      z = margin - u + input\n34      z = z.clamp_min(0)\n35      z = z if p == 1 else z * z\n36      if weight is not None:\n37          # Use 1D indexing to avoid issues with advanced indexing in inductor\n38          z = z * weight[target_1d].unsqueeze(1)\n39      idx = torch.arange(dim, device=input.device)\n40      z = torch.where(idx != target, z, 0)\n41      if reduction == Reduction.MEAN.value:\n42          return z.mean()\n43      elif reduction == Reduction.SUM.value:\n44          return z.sum() / z.shape[1]\n45      else:\n46          # Like eager, an unreduced loss has the target's shape, so a 0-d\n47          # target gives a 0-d loss.\n48          return z.mean(dim=1).reshape(orig_target_shape)",
+  "status": "received",
+  "reserved_usd": "0.073602",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 2103,
+      "total_input_tokens": 956,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 956
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 95,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 95
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 1052,
+      "initial_input_tokens": 956
+    },
+    "created": "2026-12-02T02:59:25Z",
+    "updated": "2026-12-02T02:59:25Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [],\n  \"reason\": \"The function saves orig_target_shape (line 9) and reshapes the unreduced loss z.mean(dim=1) back to orig_target_shape (line 48), so a 0-d target produces a 0-d loss and a 1-d target produces a 1-d loss, meeting the requirement.\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.020073"
+}

@@ -1,0 +1,51 @@
+{
+  "key": "M20-buggy-lean-1",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Also return 'expr', a single Lean 4 expression for the OBSERVED behavior of the provided code on this scope, retaining any errors. The frozen expected expression is separate. Use only the named Rat inputs, integers, arithmetic, comparisons, ∧, ∨ and if/then/else. Use 1/1000000 for 1e-6. No definitions, tactics, casts or Markdown. \nInputs in order: exponent\nScope: Positive real inputs and scalar exponent in {-3,-1,1,3}. Observe the declared sign of the transform as an integer.\nRequirement: Raising a positive value to a negative exponent is decreasing and raising it to a positive exponent is increasing.\nExpected scalar observation: if exponent > 0 then 1 else -1\nAPI description:\nTransform via the mapping :math:`y = x^{\\text{exponent}}`.\nNumbered Python:\n1  class PowerTransform(Transform):\n2      r\"\"\"\n3      Transform via the mapping :math:`y = x^{\\text{exponent}}`.\n4      \"\"\"\n5      domain = constraints.positive\n6      codomain = constraints.positive\n7      bijective = True\n8      sign = +1\n9  \n10      def __init__(self, exponent, cache_size=0):\n11          super().__init__(cache_size=cache_size)\n12          (self.exponent,) = broadcast_all(exponent)\n13  \n14      def with_cache(self, cache_size=1):\n15          if self._cache_size == cache_size:\n16              return self\n17          return PowerTransform(self.exponent, cache_size=cache_size)\n18  \n19      def __eq__(self, other):\n20          if not isinstance(other, PowerTransform):\n21              return False\n22          return self.exponent.eq(other.exponent).all().item()\n23  \n24      def _call(self, x):\n25          return x.pow(self.exponent)\n26  \n27      def _inverse(self, y):\n28          return y.pow(1 / self.exponent)\n29  \n30      def log_abs_det_jacobian(self, x, y):\n31          return (self.exponent * y / x).abs().log()\n32  \n33      def forward_shape(self, shape):\n34          return torch.broadcast_shapes(shape, getattr(self.exponent, \"shape\", ()))\n35  \n36      def inverse_shape(self, shape):\n37          return torch.broadcast_shapes(shape, getattr(self.exponent, \"shape\", ()))",
+  "status": "received",
+  "reserved_usd": "0.071829",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1137,
+      "total_input_tokens": 716,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 716
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 61,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 61
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 360,
+      "initial_input_tokens": 716
+    },
+    "created": "2026-12-02T01:32:52Z",
+    "updated": "2026-12-02T01:32:52Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "ErgLCrULAVjVB3t0xv1w6mE2ZQs4oSapKUBz/n1rVYwDPel0twtf5HyZsrApLeD5p/3Y1BSbMqUI1Ctl4AojxlNYebLFw+F6CQZKJCWl8a0CPjmG4UkNFKPOlaPNETOOWtBMriR6bbbIe/ewI2rUFHxG8q46t5VlkGVG8dX0NUOWiCn+gHgq9vGCkcmZ2CbKLkK0HjtWSnov2CliRJNErj+QzKgLWpns2ZjR2iMmbVQPY9JVqmqmQn1iR5rROT5QZ4SEAEAgWFS5rfw/g8rnP81G8peQW5ZEWWfew2ZaucNvwLx/1ot6IUxQm7tjwp4gglquKz1EeAL8OOHbLi2S2JGj98iYwcUOf6f8PtdanKIuHTA/Q8NjXj60uqcZ+XTIShsg+vbnoe8HvuSfAujm6Wd7kzQj8gBYEKTciTy7RoQB5s82lmg5HH26fxKgiE6Oaj94EEO94sFVQIjpIFm718U06IF1qMmTA2uvyYDTFgiKKQ4D+2g1p9Nmym6ztLl1eSLjLe7yo3G+XXCxthzDgLEJSNanHc0sEvnXh3+MuUm3J7TJHMk6mDoNFk2uWzPjTq+iNiB2B1RhighDbuYbKVnW0I/bCz9Wvm77iifqxL1D1sL6GHZJ95098DxPnmptTGn+LaCL1ytm4bggf0vSl8BDv3+3hIPpS7Jlovsh/Zq3/EH+KMAp9DHsKDtJSyFrXb1IrQvBh7WkT/rXBCuWir1Gb+AHyH2ehpXtVz2byU8kfk1DNEVp0LM02ihFeyIFTPO1P8k6aaB7IHtOc917gaoJyrC1NUohEl949APivGUEk67GdLeNyJEKfY7u0xBveDFp28E2EVhN1ef/+H+TnJL8FXshLTQ2BOg+RzjWPR7+6qV5S3oiOJ3am/OY3wrHLAX8UiGkATVbGRdru+2jNTPjmJ0qnlL8RaqNFHzoGL8trnloahee0btNuqRUS7R6wdZJQFZWXLzcLNY4IiscKqj/aefvQBbi3l23OTZ4uFDO46brW43RgEvNDozGMojZnZYpinDHmL7AK0wwo5fmnz1ZCNciIdnmx4bxmDWYVs0hEhxEJCOVvbwO10p02ExaKcWRArKP604Rg2JUoFHH57/Ho5NRDvkOgXog/I07/dnuCaJJmfP8vJ8DEnOyK80McS4P6NPvU48avRrsmoHF7VYkZcWZ5unoC2ptvwrvinc4TGIgY/2axKL+Q8I+bi1i6igtCecswW/9iI9C0TOPh4po6BlFfHQDpedvFomwnlJuhppGRN344pxHLJirBZOpWcd1rX95v/oo58ek+l470EdHjx0WULNOvpRqmHxRX0tOCGIRrYWrjEmRy+KrwrXHAclKNEt2nbpOSvFspd6vrkd8D4Pq/o/nLwzMMnBVDkoCn8xKAwN3g4S5LHLkLMxzD0kCTN6IR8+z4u5n6+jZiHQ+ubpbyJ0tBtoRSFTrS4mh90tqscA3vj2NeaujZmXZASRfPJ3TXpEjJR9ea+UXoKE6eys7oHmeBEp/SX6MR9L4nLEvK1/BIXDJCyuiN1I2EYfAppCpPRQxAEKNPmOfdul50EIrTBUTGj40X68FyrP1isMdn23XtV/ZQx0zy9BCUg1VDlJFiwXsgfKN2P+UK0GYYcpKiAVqk/GsLXC7sucWd6IQwX+eny1DfncvKmp/MRA3GEHVCbc5A0yMJ8t5HaP80lSGueKtVeGeEk4bE1iNv2rQrzg2r+ha5X4AXlKlsvpQh29yZqAyPGYn4w/Ck2U79KNxsbvULz2RLT92hEf1OfHXZ0f/Sm4BI3WJ5PVHHWEgsfwC6Ku2pc9fEURQ4CDGtbuDdLMIWlaKHFtqZhA1DyopQxZYq5ssq0RnxrDsVuEav6G0cauCJx0fvnZ7JnOyovCiQqhW8iranJJl6fabH0gltjPBkIV4yKVdqRG0BNm5A9Gb+o1YEX5ldYH2fytqD7q1SxYmCs94",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [8],\n  \"reason\": \"The `sign` attribute is hardcoded to `+1` on line 8, so negative exponents incorrectly report a positive sign instead of `-1`.\",\n  \"expr\": \"1\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.008463"
+}

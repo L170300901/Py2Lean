@@ -1,0 +1,362 @@
+[
+  {
+    "case": "cases/controlled/L1_01_buggy",
+    "level": 1,
+    "function": "target",
+    "mock_lines": [
+      2
+    ],
+    "mock_subject": "if a <= b then 1 else 0",
+    "unsupported_reason": null
+  },
+  {
+    "case": "cases/controlled/L1_01_fixed",
+    "level": 1,
+    "function": "target",
+    "mock_lines": [],
+    "mock_subject": "if a < b then 1 else 0",
+    "unsupported_reason": null
+  },
+  {
+    "case": "cases/controlled/L1_02_buggy",
+    "level": 1,
+    "function": "target",
+    "mock_lines": [
+      2
+    ],
+    "mock_subject": "if a >= b then 1 else 0",
+    "unsupported_reason": null
+  },
+  {
+    "case": "cases/controlled/L1_02_fixed",
+    "level": 1,
+    "function": "target",
+    "mock_lines": [],
+    "mock_subject": "if a > b then 1 else 0",
+    "unsupported_reason": null
+  },
+  {
+    "case": "cases/controlled/L1_03_buggy",
+    "level": 1,
+    "function": "target",
+    "mock_lines": [
+      2
+    ],
+    "mock_subject": "if a < b then 1 else 0",
+    "unsupported_reason": null
+  },
+  {
+    "case": "cases/controlled/L1_03_fixed",
+    "level": 1,
+    "function": "target",
+    "mock_lines": [],
+    "mock_subject": "if a <= b then 1 else 0",
+    "unsupported_reason": null
+  },
+  {
+    "case": "cases/controlled/L1_04_buggy",
+    "level": 1,
+    "function": "target",
+    "mock_lines": [
+      2
+    ],
+    "mock_subject": "if a > b then 1 else 0",
+    "unsupported_reason": null
+  },
+  {
+    "case": "cases/controlled/L1_04_fixed",
+    "level": 1,
+    "function": "target",
+    "mock_lines": [],
+    "mock_subject": "if a >= b then 1 else 0",
+    "unsupported_reason": null
+  },
+  {
+    "case": "cases/controlled/L1_05_buggy",
+    "level": 1,
+    "function": "target",
+    "mock_lines": [
+      2
+    ],
+    "mock_subject": "a + b",
+    "unsupported_reason": null
+  },
+  {
+    "case": "cases/controlled/L1_05_fixed",
+    "level": 1,
+    "function": "target",
+    "mock_lines": [],
+    "mock_subject": "a - b",
+    "unsupported_reason": null
+  },
+  {
+    "case": "cases/controlled/L2_01_buggy",
+    "level": 2,
+    "function": "target",
+    "mock_lines": [
+      2
+    ],
+    "mock_subject": "if (a <= b) \u2227 (b < c) then 1 else 0",
+    "unsupported_reason": null
+  },
+  {
+    "case": "cases/controlled/L2_01_fixed",
+    "level": 2,
+    "function": "target",
+    "mock_lines": [],
+    "mock_subject": "if (a < b) \u2227 (b < c) then 1 else 0",
+    "unsupported_reason": null
+  },
+  {
+    "case": "cases/controlled/L2_02_buggy",
+    "level": 2,
+    "function": "target",
+    "mock_lines": [
+      2
+    ],
+    "mock_subject": "if (a >= b) \u2227 (b < c) then 1 else 0",
+    "unsupported_reason": null
+  },
+  {
+    "case": "cases/controlled/L2_02_fixed",
+    "level": 2,
+    "function": "target",
+    "mock_lines": [],
+    "mock_subject": "if (a > b) \u2227 (b < c) then 1 else 0",
+    "unsupported_reason": null
+  },
+  {
+    "case": "cases/controlled/L2_03_buggy",
+    "level": 2,
+    "function": "target",
+    "mock_lines": [
+      2
+    ],
+    "mock_subject": "if (a < b) \u2227 (b < c) then 1 else 0",
+    "unsupported_reason": null
+  },
+  {
+    "case": "cases/controlled/L2_03_fixed",
+    "level": 2,
+    "function": "target",
+    "mock_lines": [],
+    "mock_subject": "if (a <= b) \u2227 (b < c) then 1 else 0",
+    "unsupported_reason": null
+  },
+  {
+    "case": "cases/controlled/L2_04_buggy",
+    "level": 2,
+    "function": "target",
+    "mock_lines": [
+      2
+    ],
+    "mock_subject": "if (a > b) \u2227 (b < c) then 1 else 0",
+    "unsupported_reason": null
+  },
+  {
+    "case": "cases/controlled/L2_04_fixed",
+    "level": 2,
+    "function": "target",
+    "mock_lines": [],
+    "mock_subject": "if (a >= b) \u2227 (b < c) then 1 else 0",
+    "unsupported_reason": null
+  },
+  {
+    "case": "cases/controlled/L2_05_buggy",
+    "level": 2,
+    "function": "target",
+    "mock_lines": [
+      2
+    ],
+    "mock_subject": "if (a <= b) \u2228 (b < c) then 1 else 0",
+    "unsupported_reason": null
+  },
+  {
+    "case": "cases/controlled/L2_05_fixed",
+    "level": 2,
+    "function": "target",
+    "mock_lines": [],
+    "mock_subject": "if (a < b) \u2228 (b < c) then 1 else 0",
+    "unsupported_reason": null
+  },
+  {
+    "case": "cases/controlled/L3_01_buggy",
+    "level": 3,
+    "function": "target",
+    "mock_lines": [
+      3
+    ],
+    "mock_subject": null,
+    "unsupported_reason": "sequence input and variable-length loop outside scalar DSL"
+  },
+  {
+    "case": "cases/controlled/L3_01_fixed",
+    "level": 3,
+    "function": "target",
+    "mock_lines": [],
+    "mock_subject": "weighted sum of all elements with multiplier 1",
+    "unsupported_reason": "sequence input and variable-length loop outside scalar DSL"
+  },
+  {
+    "case": "cases/controlled/L3_02_buggy",
+    "level": 3,
+    "function": "target",
+    "mock_lines": [
+      3
+    ],
+    "mock_subject": null,
+    "unsupported_reason": "sequence input and variable-length loop outside scalar DSL"
+  },
+  {
+    "case": "cases/controlled/L3_02_fixed",
+    "level": 3,
+    "function": "target",
+    "mock_lines": [],
+    "mock_subject": "weighted sum of all elements with multiplier 2",
+    "unsupported_reason": "sequence input and variable-length loop outside scalar DSL"
+  },
+  {
+    "case": "cases/controlled/L3_03_buggy",
+    "level": 3,
+    "function": "target",
+    "mock_lines": [
+      3
+    ],
+    "mock_subject": null,
+    "unsupported_reason": "sequence input and variable-length loop outside scalar DSL"
+  },
+  {
+    "case": "cases/controlled/L3_03_fixed",
+    "level": 3,
+    "function": "target",
+    "mock_lines": [],
+    "mock_subject": "weighted sum of all elements with multiplier 3",
+    "unsupported_reason": "sequence input and variable-length loop outside scalar DSL"
+  },
+  {
+    "case": "cases/controlled/L3_04_buggy",
+    "level": 3,
+    "function": "target",
+    "mock_lines": [
+      3
+    ],
+    "mock_subject": null,
+    "unsupported_reason": "sequence input and variable-length loop outside scalar DSL"
+  },
+  {
+    "case": "cases/controlled/L3_04_fixed",
+    "level": 3,
+    "function": "target",
+    "mock_lines": [],
+    "mock_subject": "weighted sum of all elements with multiplier 4",
+    "unsupported_reason": "sequence input and variable-length loop outside scalar DSL"
+  },
+  {
+    "case": "cases/controlled/L3_05_buggy",
+    "level": 3,
+    "function": "target",
+    "mock_lines": [
+      3
+    ],
+    "mock_subject": null,
+    "unsupported_reason": "sequence input and variable-length loop outside scalar DSL"
+  },
+  {
+    "case": "cases/controlled/L3_05_fixed",
+    "level": 3,
+    "function": "target",
+    "mock_lines": [],
+    "mock_subject": "weighted sum of all elements with multiplier 5",
+    "unsupported_reason": "sequence input and variable-length loop outside scalar DSL"
+  },
+  {
+    "case": "cases/controlled/L4_01_buggy",
+    "level": 4,
+    "function": "target",
+    "mock_lines": [
+      2
+    ],
+    "mock_subject": null,
+    "unsupported_reason": "tensor input and tensor-valued output outside scalar DSL"
+  },
+  {
+    "case": "cases/controlled/L4_01_fixed",
+    "level": 4,
+    "function": "target",
+    "mock_lines": [],
+    "mock_subject": "row-wise tensor sum plus 1",
+    "unsupported_reason": "tensor input and tensor-valued output outside scalar DSL"
+  },
+  {
+    "case": "cases/controlled/L4_02_buggy",
+    "level": 4,
+    "function": "target",
+    "mock_lines": [
+      2
+    ],
+    "mock_subject": null,
+    "unsupported_reason": "tensor input and tensor-valued output outside scalar DSL"
+  },
+  {
+    "case": "cases/controlled/L4_02_fixed",
+    "level": 4,
+    "function": "target",
+    "mock_lines": [],
+    "mock_subject": "row-wise tensor sum plus 2",
+    "unsupported_reason": "tensor input and tensor-valued output outside scalar DSL"
+  },
+  {
+    "case": "cases/controlled/L4_03_buggy",
+    "level": 4,
+    "function": "target",
+    "mock_lines": [
+      2
+    ],
+    "mock_subject": null,
+    "unsupported_reason": "tensor input and tensor-valued output outside scalar DSL"
+  },
+  {
+    "case": "cases/controlled/L4_03_fixed",
+    "level": 4,
+    "function": "target",
+    "mock_lines": [],
+    "mock_subject": "row-wise tensor sum plus 3",
+    "unsupported_reason": "tensor input and tensor-valued output outside scalar DSL"
+  },
+  {
+    "case": "cases/controlled/L4_04_buggy",
+    "level": 4,
+    "function": "target",
+    "mock_lines": [
+      2
+    ],
+    "mock_subject": null,
+    "unsupported_reason": "tensor input and tensor-valued output outside scalar DSL"
+  },
+  {
+    "case": "cases/controlled/L4_04_fixed",
+    "level": 4,
+    "function": "target",
+    "mock_lines": [],
+    "mock_subject": "row-wise tensor sum plus 4",
+    "unsupported_reason": "tensor input and tensor-valued output outside scalar DSL"
+  },
+  {
+    "case": "cases/controlled/L4_05_buggy",
+    "level": 4,
+    "function": "target",
+    "mock_lines": [
+      2
+    ],
+    "mock_subject": null,
+    "unsupported_reason": "tensor input and tensor-valued output outside scalar DSL"
+  },
+  {
+    "case": "cases/controlled/L4_05_fixed",
+    "level": 4,
+    "function": "target",
+    "mock_lines": [],
+    "mock_subject": "row-wise tensor sum plus 5",
+    "unsupported_reason": "tensor input and tensor-valued output outside scalar DSL"
+  }
+]

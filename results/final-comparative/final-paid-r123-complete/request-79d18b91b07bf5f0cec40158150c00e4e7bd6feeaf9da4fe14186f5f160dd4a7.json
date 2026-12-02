@@ -1,0 +1,51 @@
+{
+  "key": "M12-fixed-lean-1",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Also return 'expr', a single Lean 4 expression for the OBSERVED behavior of the provided code on this scope, retaining any errors. The frozen expected expression is separate. Use only the named Rat inputs, integers, arithmetic, comparisons, ∧, ∨ and if/then/else. Use 1/1000000 for 1e-6. No definitions, tactics, casts or Markdown. \nInputs in order: bound x\nScope: For scalar integer bound and scalar tensor x, both in {-1,0,1}, return 1 if the constraint accepts x and 0 otherwise.\nRequirement: An open lower bound accepts values strictly greater than the bound.\nExpected scalar observation: if x > bound then 1 else 0\nAPI description:\nConstrain to a real half line `(lower_bound, inf]`.\nNumbered Python:\n1  def check(self, value):\n2      return self.lower_bound < value",
+  "status": "received",
+  "reserved_usd": "0.067935",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 665,
+      "total_input_tokens": 310,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 310
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 61,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 61
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 294,
+      "initial_input_tokens": 310
+    },
+    "created": "2026-12-02T01:44:27Z",
+    "updated": "2026-12-02T01:44:27Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EtkJCtYJAVjVB3sK9zyEtmVq3XkfcXlFCVYCPGiAHPjUnVLwy/2CeJbB/6xrPy3mvC8g7vdA981eVA8/ft16vv8kDBSSID8l7upIAPlGyGBcssGJCPFxggZPWkw4aLS1xoLojeZHHHhk0/2yMTumAG+9KJ73rg33c4DRoTf5ma0GzeXTWeKTAQkfLtTz1k++F16fS/wsHQONh7zclwnGriyLAF9Vt59IAA68cBlVpeFSyxCgKfe/5vGo/KcvG5+vNxQzjHrO8NYPNJBtDBX5leead2AdUKrE3U9mQKpaHWOBbW6lu2VEt5wQLd61TmkJyoO0VtvezKDXHQL7X+PGsJWMLk5Vr4f/CDFgwt4Af6v1NAgSo3IMt3cfevw74rf5BFT5yHtQqkkOEOd3T51Ss8jhwldX9P4eBL3SZ3Srezf17mzFuPpXyfg5pa0L1+k9NTICqH/yT/Hg3WkUFIDdGXhoBrw3vnoh9ccMPvuySzPizLs4daCIGdlW36386lN3/A5wdStQKL3JG+sisMAKjd0DuMDZdSW3oAuiSairc7yR6ODMeatA7c8yUZvZe/nB+MXnvJ37g8cxBcmmsy0Bha0VKHXl1lrBVbI9v6gvpj21CSeHHEDi40cEC02QNn8xJXHPYAPAHwgdUpASJTmWuk6yIiEocAvJYSAppo8pkPKX2d9K3V+GYeWeZaBJ5K1897VsTUdxRlNzCTwXRkU3dNc9B1XTRdP4A0xHk0dZb024oH6/lAtpyMB/EMYY2fuV6rMAzW5T0r+odPvjTX8d0oOrFJOQRqsbLWf/muk8WpslbHHHZZnIygAB2CMM90q5c0/7KqvldUemmY1Q6pbYb4XZuFRRZRq1SXrZR7gB0V+Dcu4/EpzGAlh3FSIRW1dtXeco3QhKnqS4GOlQW2kXGrS43IssttCqj4H77fs7o5cq/lFqkiRIfwAn38a3XijFHOtOrvxAWUbpBudFt32sl7WDpt6L4XnnEr8wRm0CTH/LcB8WpCcDf711afZgcYdVcp/kV1HsPo3kEeLVzsI4G4II8wnlnadtlsKe4FOcw3ctRmMf4/Hox9RPm6geww3LrORDoa7npqH2duwD0VXOZ5ftkA19FzFJ8q8Lfm+CE4+1hCKeRe8BNl5kYnaNGdFC2Tk50bRpY2kxJ0hvSjxg4Qj0eHHjSd/ww/7anI2ALd/h07aKTudS92QfP3VPGwL9A/9gNEcXRKWNrg3ckVuMtl98f6gA3R1gXAZU2ZsY3InpFJKgilHMZGbvNnnmAxzvSFqagTQSCvmMmN2lSjlaYT84uHuxuuz0EbAb1itjU6SjsUmiIxIl5sOHHTB3/CHl82SsvpQaGv0C+XVKrfiDajD8srFqvgKNNYcXEmVk/8Nk/TeHe76dpIQ0z+N5xAYK6yxBHXy2tsgkeFAZcaaxPJKALz/H/U/e+J3C2Aa8ayBmdfvmdEJk3auMlU6s1vIoH+AbqF+swD/B1f+a1l/pFvgxRH2HM+CJHp3g233ZX7ZnkqM63rkSNY3d+9mJUYFTsViXuqbOgGu6E7lV0VX42nDNMhQZQkgxcdvM+MmPgtL7jPhVmiIDwndC8kXj/PdmMxJfZ8wYQZRwxsVqcpEVPg+TB2g1QjcqeZp+wDRGSXhpofAIWYV5nT/spGg=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [],\n  \"reason\": \"The code checks `self.lower_bound < value`, which correctly accepts values strictly greater than the lower bound.\",\n  \"expr\": \"if bound < x then 1 else 0\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.006255"
+}

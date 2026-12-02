@@ -1,0 +1,26 @@
+[
+  {
+    "case": "cases/example_boundary",
+    "repeat": 1,
+    "buggy": true,
+    "fault_lines": [
+      2
+    ],
+    "report": "results/custom-v825/paid/1796123725627503640/report.json",
+    "function": "contains",
+    "mock_lines": [
+      2
+    ],
+    "mock_subject": "if bound <= x then 1 else 0"
+  },
+  {
+    "case": "cases/example_boundary_fixed",
+    "repeat": 1,
+    "buggy": false,
+    "fault_lines": [],
+    "report": "results/custom-v825/paid/1796123768880876314/report.json",
+    "function": "contains",
+    "mock_lines": [],
+    "mock_subject": "if bound < x then 1 else 0"
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "key": "M19-fixed-python-1",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: code grad\nScope: Lower bound 0, upper bound 0.7 (Python float). code=0,1,2 selects the exactly representable bfloat16 input 0.5, 0.69921875, 0.75 respectively. grad is a bfloat16 upstream gradient in {-1,0,1}. Return the gradient value. When present, pw_cast_for_opmath promotes inputs to float32 for computation.\nRequirement: The gradient passes through strictly inside the float bounds and is zero outside.\nExpected scalar observation: if code < 2 then grad else 0\nAPI description:\nhardtanh(input, min_val=-1., max_val=1., inplace=False) -> Tensor\n\nApplies the HardTanh function element-wise. See :class:`~torch.nn.Hardtanh` for more\ndetails.\nNumbered Python:\n1  @pw_cast_for_opmath\n2  def hardtanh_backward(\n3      grad_output: Tensor, self: Tensor, min_val: float, max_val: float\n4  ):\n5      # Compare in opmath (compute) dtype to match the eager kernel, which casts\n6      # self to opmath_t before comparing against the float bounds. Comparing in\n7      # the low-precision input dtype would round the bound and misclassify\n8      # boundary values (e.g. bf16(0.7) == 0.69921875 vs max_val=0.7).\n9      return torch.where((self <= min_val) | (self >= max_val), 0.0, grad_output)",
+  "status": "received",
+  "reserved_usd": "0.069396",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1517,
+      "total_input_tokens": 495,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 495
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 92,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 92
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 930,
+      "initial_input_tokens": 495
+    },
+    "created": "2026-12-02T01:33:18Z",
+    "updated": "2026-12-02T01:33:18Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [],\n  \"reason\": \"With @pw_cast_for_opmath promoting bfloat16 inputs to float32, self=0.69921875 is strictly less than 0.7 in float32, so the gradient passes through for code 0 and 1 and is zeroed for code 2, matching the requirement.\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.016815"
+}

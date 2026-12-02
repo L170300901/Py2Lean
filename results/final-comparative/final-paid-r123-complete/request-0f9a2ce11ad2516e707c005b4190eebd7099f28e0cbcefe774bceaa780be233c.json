@@ -1,0 +1,51 @@
+{
+  "key": "M03-buggy-python-1",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: bias a0 a1 b0 b1 beta alpha\nScope: Export the operation on a row [a0,a1], a column [[b0],[b1]], and one bias element. The historical caller passes beta then alpha positionally, with inplace=False. Return the sole output entry. Scale multiplies each entry, FC uses transposed weights and adds the bias, and Gemm uses its named scalar attributes.\nRequirement: The single exported result is beta × C + alpha × (A[0] × B[0] + A[1] × B[1]).\nExpected scalar observation: beta * bias + alpha * (a0*b0 + a1*b1)\nAPI description:\naddmm(input, mat1, mat2, out_dtype=None, *, beta=1, alpha=1, out=None) -> Tensor\n\nPerforms a matrix multiplication of the matrices :attr:`mat1` and :attr:`mat2`.\nThe matrix :attr:`input` is added to the final result.\n\nIf :attr:`mat1` is a :math:`(n \\times m)` tensor, :attr:`mat2` is a\n:math:`(m \\times p)` tensor, then :attr:`input` must be\n:ref:`broadcastable <broadcasting-semantics>` with a :math:`(n \\times p)` tensor\nand :attr:`out` will be a :math:`(n \\times p)` tensor.\n\n:attr:`alpha` and :attr:`beta` are scaling factors on matrix-vector product between\n:attr:`mat1` and :attr:`mat2` and the added matrix :attr:`input` respectively.\n\n.. math::\n    \\text{out} = \\beta\\ \\text{input} + \\alpha\\ (\\text{mat1}_i \\mathbin{@} \\text{mat2}_i)\n\nIf :attr:`beta` is 0, then the content of :attr:`input` will be ignored, and `nan` and `inf` in\nit will not be propagated.\n\nFor inputs of type `FloatTensor` or `DoubleTensor`, arguments :attr:`beta` and\n:attr:`alpha` must be real numbers, otherwise they should be integers.\n\nThis operation has support for arguments with :ref:`sparse layouts<sparse-docs>`. If\n:attr:`input` is sparse the result will have the same layout and if :attr:`out`\nis provided it must have the same layout as :attr:`input`.\n\n\n.. warning::\n    Sparse support is a beta feature and some layout(s)/dtype/device combinations may not be supported,\n    or may not have autograd support. If you notice missing functionality please\n    open a feature request.\n\nThis operator supports :ref:`TensorFloat32<tf32_on_ampere>`.\n\nOn certain ROCm devices, when using float16 inputs this module will use :ref:`different precision<fp16_on_mi200>` for backward.\nNumbered Python:\n1  def symbolic(g, add_matrix, matrix1, matrix2, alpha=1, beta=1, inplace=False):\n2      if alpha != 1:\n3          matrix1 = g.op(\"Scale\", matrix1, scale_f=alpha)\n4      if beta != 1:\n5          add_matrix = g.op(\"Scale\", add_matrix, scale_f=beta)\n6      # TODO: Talk to ONNX about why their FC involves a transpose\n7      matrix2_t = g.op(\"Transpose\", matrix2)\n8      return g.op(\"FC\", matrix1, matrix2_t, add_matrix)",
+  "status": "received",
+  "reserved_usd": "0.073701",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1960,
+      "total_input_tokens": 919,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 919
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 73,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 73
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 968,
+      "initial_input_tokens": 919
+    },
+    "created": "2026-12-02T01:36:29Z",
+    "updated": "2026-12-02T01:36:29Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [1],\n  \"reason\": \"The symbolic signature declares parameters as (alpha=1, beta=1) instead of (beta=1, alpha=1), so when the caller passes beta then alpha positionally, the scaling factors for the matrix product and the bias are swapped.\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.018372"
+}

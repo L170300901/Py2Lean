@@ -1,0 +1,51 @@
+{
+  "key": "M14-fixed-lean-1",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Also return 'expr', a single Lean 4 expression for the OBSERVED behavior of the provided code on this scope, retaining any errors. The frozen expected expression is separate. Use only the named Rat inputs, integers, arithmetic, comparisons, ∧, ∨ and if/then/else. Use 1/1000000 for 1e-6. No definitions, tactics, casts or Markdown. \nInputs in order: negative magnitude\nScope: Build float32 x with sign flag negative in {0,1} and magnitude in {0,1/2,1}, preserving negative zero. Return the sign bit of the result, 1 for a negative sign and 0 otherwise.\nRequirement: Fractional part follows x minus trunc(x) in float32. On signed zero and integral inputs this gives positive zero.\nExpected scalar observation: if negative = 1 ∧ magnitude > 0 ∧ magnitude < 1 then 1 else 0\nAPI description:\nfrac(input, *, out=None) -> Tensor\n\nComputes the fractional portion of each element in :attr:`input`.\n\n.. math::\n    \\text{out}_{i} = \\text{input}_{i} - \\left\\lfloor |\\text{input}_{i}| \\right\\rfloor * \\operatorname{sgn}(\\text{input}_{i})\n\nExample::\n\n    >>> torch.frac(torch.tensor([1, 2.5, -3.2]))\n    tensor([ 0.0000,  0.5000, -0.2000])\nNumbered Python:\n1  def frac(x: TensorLikeType) -> TensorLikeType:\n2      return torch.sub(x, torch.trunc(x))",
+  "status": "received",
+  "reserved_usd": "0.069342",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1444,
+      "total_input_tokens": 480,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 480
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 111,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 111
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 853,
+      "initial_input_tokens": 480
+    },
+    "created": "2026-12-02T01:47:15Z",
+    "updated": "2026-12-02T01:47:15Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [],\n  \"reason\": \"In IEEE 754 float32 round-to-nearest-even, x - trunc(x) produces +0.0 for signed zero and integral inputs, and retains a negative sign only when x is negative with a non-zero fractional part (magnitude in (0, 1)).\",\n  \"expr\": \"if negative = 1 ∧ magnitude > 0 ∧ magnitude < 1 then 1 else 0\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.0159"
+}

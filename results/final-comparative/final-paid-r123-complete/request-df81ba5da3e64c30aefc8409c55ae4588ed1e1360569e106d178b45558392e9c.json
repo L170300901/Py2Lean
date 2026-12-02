@@ -1,0 +1,51 @@
+{
+  "key": "M17-buggy-python-3",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: keep x\nScope: CPU float32 one-element input [x], x in {-1,0,1}, no generator. Internal p is the KEEP probability keep in {0,1} (public dropout uses drop probability). Return 1 if the function returns a tensor pair and 0 for Python division by zero. Ignore tensor values and dtype-promotion wrappers for this float32 slice.\nRequirement: The decomposition returns its output and mask at either endpoint of the keep probability.\nExpected scalar observation: 1\nAPI description:\nDuring training, randomly zeroes some elements of the input tensor with probability :attr:`p`.\n\nUses samples from a Bernoulli distribution.\n\nSee :class:`~torch.nn.Dropout` for details.\nNumbered Python:\n1  def _fused_dropout_decomposition(input, p, generator=None):\n2      if generator is not None:\n3          raise AssertionError(\n4              f\"generator must be None for _fused_dropout decomposition, got {generator}\"\n5          )\n6      mask = (torch.rand_like(input) < p).to(dtype=torch.uint8)\n7      res = mask.type_as(input) * input * (1.0 / p)\n8      return (res, mask)",
+  "status": "received",
+  "reserved_usd": "0.068997",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 909,
+      "total_input_tokens": 398,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 398
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 56,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 56
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 455,
+      "initial_input_tokens": 398
+    },
+    "created": "2026-12-02T02:39:25Z",
+    "updated": "2026-12-02T02:39:25Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [7],\n  \"reason\": \"When keep probability p is 0, line 7 computes 1.0 / p, raising ZeroDivisionError instead of returning the output and mask tensor pair.\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.008859"
+}

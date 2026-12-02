@@ -1,0 +1,51 @@
+{
+  "key": "M15-buggy-python-3",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: draws batch\nScope: CPU one-hot probabilities of shape (1,batch,2), with batch in {1,2,3} and category 0 certain. draw shape is (draws,) with draws in {1,2,3}. _extended_shape prepends the draw axes to the batch shape. Return 1 for successful all-zero samples of shape (draws,1,batch), or 0 for an incompatible-view error.\nRequirement: Each requested sample has the requested draw and batch dimensions and the sole possible category.\nExpected scalar observation: 1\nAPI description:\nCreates a categorical distribution parameterized by either :attr:`probs` or\n:attr:`logits` (but not both).\n\n.. note::\n    It is equivalent to the distribution that :func:`torch.multinomial`\n    samples from.\n\nSamples are integers from :math:`\\{0, \\ldots, K-1\\}` where `K` is ``probs.size(-1)``.\n\nIf `probs` is 1-dimensional with length-`K`, each element is the relative probability\nof sampling the class at that index.\n\nIf `probs` is N-dimensional, the first N-1 dimensions are treated as a batch of\nrelative probability vectors.\n\n.. note:: The `probs` argument must be non-negative, finite and have a non-zero sum,\n          and it will be normalized to sum to 1 along the last dimension. :attr:`probs`\n          will return this normalized value.\n          The `logits` argument will be interpreted as unnormalized log probabilities\n          and can therefore be any real number. It will likewise be normalized so that\n          the resulting probabilities sum to 1 along the last dimension. :attr:`logits`\n          will return this normalized value.\n\nSee also: :func:`torch.multinomial`\n\nExample::\n\n    >>> # xdoctest: +IGNORE_WANT(\"non-deterministic\")\n    >>> m = Categorical(torch.tensor([ 0.25, 0.25, 0.25, 0.25 ]))\n    >>> m.sample()  # equal probability of 0, 1, 2, 3\n    tensor(3)\nNumbered Python:\n1  def sample(self, sample_shape=torch.Size()):\n2      sample_shape = self._extended_shape(sample_shape)\n3      param_shape = sample_shape + torch.Size((self._num_events,))\n4      probs = self.probs.expand(param_shape)\n5      if self.probs.dim() == 1 or self.probs.size(0) == 1:\n6          probs_2d = probs.view(-1, self._num_events)\n7      else:\n8          probs_2d = probs.contiguous().view(-1, self._num_events)\n9      sample_2d = torch.multinomial(probs_2d, 1, True)\n10      return sample_2d.contiguous().view(sample_shape)",
+  "status": "received",
+  "reserved_usd": "0.072792",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 2252,
+      "total_input_tokens": 784,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 784
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 124,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 124
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 1344,
+      "initial_input_tokens": 784
+    },
+    "created": "2026-12-02T02:45:03Z",
+    "updated": "2026-12-02T02:45:03Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [5, 6],\n  \"reason\": \"When self.probs has shape (1, batch, 2) with batch > 1 and draws > 1, self.probs.size(0) == 1 is True on line 5, causing line 6 to call .view(-1, self._num_events) on the expanded non-contiguous tensor of shape (draws, 1, batch, 2) with stride 0 on dim 0, which raises an incompatible-view RuntimeError.\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.024372"
+}

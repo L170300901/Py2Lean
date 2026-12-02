@@ -1,0 +1,51 @@
+{
+  "key": "M10-buggy-lean-1",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Also return 'expr', a single Lean 4 expression for the OBSERVED behavior of the provided code on this scope, retaining any errors. The frozen expected expression is separate. Use only the named Rat inputs, integers, arithmetic, comparisons, ∧, ∨ and if/then/else. Use 1/1000000 for 1e-6. No definitions, tactics, casts or Markdown. \nInputs in order: k kw n scales\nScope: Check only the packed matrix meta function. x is a supported floating tensor [1,k], w is int8 [n,kw], and q_scales is a floating vector of length scales. The return is 1 on shape acceptance, 0 on explicit validation failure. Only shape metadata is evaluated.\nRequirement: Accept only k = k2 and a scale vector of length n; the output then has shape [m,n].\nExpected scalar observation: if k = kw ∧ n = scales then 1 else 0\nAPI description:\nmm(input, mat2, out_dtype=None, *, out=None) -> Tensor\n\nPerforms a matrix multiplication of the matrices :attr:`input` and :attr:`mat2`.\n\nIf :attr:`input` is a :math:`(n \\times m)` tensor, :attr:`mat2` is a\n:math:`(m \\times p)` tensor, :attr:`out` will be a :math:`(n \\times p)` tensor.\n\n.. note:: This function does not :ref:`broadcast <broadcasting-semantics>`.\n          For broadcasting matrix products, see :func:`torch.matmul`.\n\nSupports strided and sparse 2-D tensors as inputs, autograd with\nrespect to strided inputs.\n\nThis operation has support for arguments with :ref:`sparse layouts<sparse-docs>`.\nIf :attr:`out` is provided its layout will be used. Otherwise, the result\nlayout will be deduced from that of :attr:`input`.\n\n\n.. warning::\n    Sparse support is a beta feature and some layout(s)/dtype/device combinations may not be supported,\n    or may not have autograd support. If you notice missing functionality please\n    open a feature request.\n\nThis operator supports :ref:`TensorFloat32<tf32_on_ampere>`.\n\nOn certain ROCm devices, when using float16 inputs this module will use :ref:`different precision<fp16_on_mi200>` for backward.\nNumbered Python:\n1  def meta__weight_int8pack_mm(x, w, q_scales):\n2      torch._check(x.dim() == 2, lambda: \"x must be a 2D tensor\")\n3      torch._check(\n4          x.dtype in [torch.float32, torch.float16, torch.bfloat16],\n5          lambda: f\"expected x to be f32/f16/bf16, got {x.dtype}\",\n6      )\n7      torch._check(w.dim() == 2, lambda: \"w must be a 2D tensor\")\n8      torch._check(\n9          w.dtype is torch.int8,\n10          lambda: f\"expected w to be int8, got {w.dtype}\",\n11      )\n12      return x.new_empty(x.size(0), w.size(0), dtype=x.dtype)",
+  "status": "received",
+  "reserved_usd": "0.073191",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1891,
+      "total_input_tokens": 856,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 856
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 84,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 84
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 951,
+      "initial_input_tokens": 856
+    },
+    "created": "2026-12-02T01:40:29Z",
+    "updated": "2026-12-02T01:40:29Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [12],\n  \"reason\": \"The function omits shape validation checks ensuring x.size(1) == w.size(1) (k == kw) and q_scales.size(0) == w.size(0) (scales == n) before returning the output tensor.\",\n  \"expr\": \"1\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.018093"
+}

@@ -1,0 +1,1 @@
+{"parameters":["bound","x"],"domain":{"bound":[-1,0,1],"x":[-1,0,1]},"precondition":"bound >= 0"}

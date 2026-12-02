@@ -1,0 +1,51 @@
+{
+  "key": "cases/controlled/L1_01_fixed-3-rank",
+  "prompt": "Return JSON {\"lines\": []} with up to five distinct suspicious original source line numbers; empty if correct. {\"function\": \"target\", \"source\": \"def target(a, b):\\n    return int(a < b)\\n\", \"assumptions\": {\"parameters\": [\"a\", \"b\"], \"domain\": {\"a\": [-1, 0, 1, 2], \"b\": [-1, 0, 1, 2]}, \"precondition\": \"True\"}, \"requirements\": {\"expected\": \"if a < b then 1 else 0\"}}",
+  "status": "received",
+  "reserved_usd": "0.065601",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 407,
+      "total_input_tokens": 154,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 154
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 10,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 10
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 243,
+      "initial_input_tokens": 154
+    },
+    "created": "2026-12-02T03:00:52Z",
+    "updated": "2026-12-02T03:00:52Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "ErIGCq8GAVjVB3sipVsoo7RhXKbFLOCnGbqhnSIIC23APzqirXLg9xXb45304kLTXihH8SyGkAFe2z6GS/2/SgwIzpTUMePJdmtR1wWQVqVCL7dQfVEJfv5pQJ31tRf+b2b3a2R+rXkTFSIQqKuVJ9x8pdcZ4xAPZRE3gI/JUQG6CW4kKwPShVu5Lam5AEfXN2QLO2zAdFdGgcu/lrs9LDDl4XWW7ng4mFLh97u88DnQ/2u9TWjGzMIAIZbr0jSI3EABYl9FwAuQ3Br5uuzgEaGZY2M1fn/pwX42q1oJ9pttH/h1XvK2nU8wID9yVrIP15J7877sSunL5xHSByabadwI1vHenDFm4r4vR9FAq/uye6hBwKEvpzg+pbgSKuvG+PU52CEVPYyUrPkpwDn1101Rj924h+xU3aFf66XYPcXCepCDv9iIwy6RYtZIz67TtlZDPEce04tc5vfJU3lDAycaM/9ANKSAr04SeBxSMm3xgaV7RVuqism+q+em6jRLzt5PyrOJ+XSCAk+sS1tTp73OSjXpbSh+sSiT5+etwUmDzylWfuYjQOqK8DKtCRHX3zhOvKRLgxOFcSgaSpm23h6nkXvCrA6XevBQU8vVhF3WsgCXrtUFmrf412wep1Zf2DiMPnm0AEr/X3+JhQMlCLF0mJyiFccDw7ORk0+x1EQflXYw7oLGZX/hnwu6SXiT+lsFHA4UHySAQ0Kjy8hEV4dSlfWTpWLGsvewYIZefwbLHrgsUK2rCWF2cqplIQv5jB4NwQX7pwYnV/raQm9v7/+eynbQRByh3IA3SfXOOkYWe0kxzs6oX13OMNUNLuAbkGP/t2P+Egq4m/eHpDHGlDim41KtIfcPUboebi23J3bVTZe6gipNISru/Yd3VJkkHHI7J8wVnQBMuZxxL0aM9fEABv58p1g3gI0LD7g7a22+N7WTEqd1MkJR0b/2SBbPKVY/dBS+/aV2Gdlu0g/gollDNC8mruD4mpqkSFG+dRCBzd704GXIXI+WSVjWmS8g8kBrnIObRmLIqfwBj97BSjsTZlKN6/XxHMPpUOq6Vz99e59kWojWWNYwviccOjqH+OTzeew=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\"lines\": []}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.004257"
+}

@@ -1,0 +1,51 @@
+{
+  "key": "M19-fixed-lean-3",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Also return 'expr', a single Lean 4 expression for the OBSERVED behavior of the provided code on this scope, retaining any errors. The frozen expected expression is separate. Use only the named Rat inputs, integers, arithmetic, comparisons, ∧, ∨ and if/then/else. Use 1/1000000 for 1e-6. No definitions, tactics, casts or Markdown. \nInputs in order: code grad\nScope: Lower bound 0, upper bound 0.7 (Python float). code=0,1,2 selects the exactly representable bfloat16 input 0.5, 0.69921875, 0.75 respectively. grad is a bfloat16 upstream gradient in {-1,0,1}. Return the gradient value. When present, pw_cast_for_opmath promotes inputs to float32 for computation.\nRequirement: The gradient passes through strictly inside the float bounds and is zero outside.\nExpected scalar observation: if code < 2 then grad else 0\nAPI description:\nhardtanh(input, min_val=-1., max_val=1., inplace=False) -> Tensor\n\nApplies the HardTanh function element-wise. See :class:`~torch.nn.Hardtanh` for more\ndetails.\nNumbered Python:\n1  @pw_cast_for_opmath\n2  def hardtanh_backward(\n3      grad_output: Tensor, self: Tensor, min_val: float, max_val: float\n4  ):\n5      # Compare in opmath (compute) dtype to match the eager kernel, which casts\n6      # self to opmath_t before comparing against the float bounds. Comparing in\n7      # the low-precision input dtype would round the bound and misclassify\n8      # boundary values (e.g. bf16(0.7) == 0.69921875 vs max_val=0.7).\n9      return torch.where((self <= min_val) | (self >= max_val), 0.0, grad_output)",
+  "status": "received",
+  "reserved_usd": "0.070227",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1567,
+      "total_input_tokens": 571,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 571
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 83,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 83
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 913,
+      "initial_input_tokens": 571
+    },
+    "created": "2026-12-02T02:27:46Z",
+    "updated": "2026-12-02T02:27:46Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\"lines\": [], \"reason\": \"pw_cast_for_opmath promotes inputs to float32, so 0.69921875 is strictly less than 0.7 and the gradient passes through for code < 2 and is 0 for code = 2, meeting the requirement.\", \"expr\": \"if code < 2 then grad else 0\"}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.016653"
+}

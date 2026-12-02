@@ -1,0 +1,51 @@
+{
+  "key": "M14-fixed-python-2",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: negative magnitude\nScope: Build float32 x with sign flag negative in {0,1} and magnitude in {0,1/2,1}, preserving negative zero. Return the sign bit of the result, 1 for a negative sign and 0 otherwise.\nRequirement: Fractional part follows x minus trunc(x) in float32. On signed zero and integral inputs this gives positive zero.\nExpected scalar observation: if negative = 1 ∧ magnitude > 0 ∧ magnitude < 1 then 1 else 0\nAPI description:\nfrac(input, *, out=None) -> Tensor\n\nComputes the fractional portion of each element in :attr:`input`.\n\n.. math::\n    \\text{out}_{i} = \\text{input}_{i} - \\left\\lfloor |\\text{input}_{i}| \\right\\rfloor * \\operatorname{sgn}(\\text{input}_{i})\n\nExample::\n\n    >>> torch.frac(torch.tensor([1, 2.5, -3.2]))\n    tensor([ 0.0000,  0.5000, -0.2000])\nNumbered Python:\n1  def frac(x: TensorLikeType) -> TensorLikeType:\n2      return torch.sub(x, torch.trunc(x))",
+  "status": "received",
+  "reserved_usd": "0.068511",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1484,
+      "total_input_tokens": 404,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 404
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 130,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 130
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 950,
+      "initial_input_tokens": 404
+    },
+    "created": "2026-12-02T02:19:56Z",
+    "updated": "2026-12-02T02:19:56Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [],\n  \"reason\": \"torch.sub(x, torch.trunc(x)) directly computes x - trunc(x) in float32. In IEEE 754 round-to-nearest-even arithmetic, (-0.0) - (-0.0) and (-1.0) - (-1.0) both yield +0.0 (sign bit 0), while (-0.5) - (-0.0) yields -0.5 (sign bit 1), matching the requirement on all inputs in the specified domain.\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.017412"
+}

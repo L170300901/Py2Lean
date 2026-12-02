@@ -1,0 +1,51 @@
+{
+  "key": "M02-fixed-python-2",
+  "prompt": "Assess whether this PyTorch excerpt meets the frozen requirement on the specified domain. It may already be correct. Return JSON. 'lines' is an ordered list of up to five distinct original line numbers most likely responsible for a violation, or [] if none. For an omitted check, use the next executed statement as insertion anchor. 'reason' is a short explanation. Read the supplied Python directly to produce your ranking. \nInputs in order: g noise lo hi\nScope: One CPU float64 input equal to -1. Run backward in training mode, self_is_result=False, with upstream gradient g, positive bounds lo ≤ hi and saved training slope noise between them. Return the input gradient. The public documentation describes the forward operation.\nRequirement: The input gradient equals the upstream gradient multiplied by the saved noise.\nExpected scalar observation: g * noise\nAPI description:\nApplies the randomized leaky rectified linear unit function, element-wise.\n\nMethod described in the paper:\n`Empirical Evaluation of Rectified Activations in Convolutional Network <https://arxiv.org/abs/1505.00853>`_.\n\nThe function is defined as:\n\n.. math::\n    \\text{RReLU}(x) =\n    \\begin{cases}\n        x & \\text{if } x \\geq 0 \\\\\n        ax & \\text{ otherwise }\n    \\end{cases}\n\nwhere :math:`a` is randomly sampled from uniform distribution\n:math:`\\mathcal{U}(\\text{lower}, \\text{upper})` during training while during\nevaluation :math:`a` is fixed with :math:`a = \\frac{\\text{lower} + \\text{upper}}{2}`.\nNumbered Python:\n1  def rrelu_with_noise_backward(\n2      grad_output: Tensor,\n3      self: Tensor,\n4      noise: Tensor,\n5      lower: float,\n6      upper: float,\n7      training: bool,\n8      self_is_result: bool,\n9  ) -> Tensor:\n10      if training:\n11          return grad_output.mul(noise)\n12      else:\n13          negative_slope = (lower + upper) / 2\n14          return aten.leaky_relu_backward(\n15              grad_output, self, negative_slope, self_is_result\n16          )",
+  "status": "received",
+  "reserved_usd": "0.070422",
+  "response": {
+    "status": "completed",
+    "usage": {
+      "total_tokens": 1247,
+      "total_input_tokens": 553,
+      "input_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 553
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_output_tokens": 55,
+      "output_tokens_by_modality": [
+        {
+          "modality": "text",
+          "tokens": 55
+        }
+      ],
+      "total_tool_use_tokens": 0,
+      "total_thought_tokens": 639,
+      "initial_input_tokens": 553
+    },
+    "created": "2026-12-02T02:30:56Z",
+    "updated": "2026-12-02T02:30:56Z",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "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",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "```json\n{\n  \"lines\": [],\n  \"reason\": \"In training mode, the function executes line 11 and returns grad_output.mul(noise), which directly satisfies the requirement g * noise on the specified domain.\"\n}\n```",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "object": "interaction",
+    "model": "gemini-4-neon"
+  },
+  "cost_usd": "0.012069"
+}
